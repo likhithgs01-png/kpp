@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPP 18: Motion in a Straight Line | NTA CBT Mode</title>
+<style>
+  :root {
+    --bg-main: #0b1120;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --bg-card-hover: #263449;
+    --border: #2e3d54;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-bright: #f8fafc;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.14);
+    --purple: #a855f7;
+    --purple-bg: rgba(168, 85, 247, 0.16);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --grey: #475569;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.15s ease;
+  }
+
+  /* Math Typography (100% Offline, No CDN) */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 0.92em;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 1px; }
+  .frac .den { padding: 1px 4px 0; }
+  .sqrt-wrap { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 2px; }
+  .sqrt-rad { font-size: 1.15em; line-height: 1; margin-right: 1px; }
+  .sqrt-body { border-top: 1.5px solid currentColor; padding: 0 3px; line-height: 1.25; }
+  .math { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 1.05em; letter-spacing: 0.01em; }
+  sup, sub { font-size: 0.72em; line-height: 0; }
+
+  /* Group Brand & Credit */
+  .group-brand-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 4px 11px 4px 5px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text-bright);
+    flex-shrink: 0;
+  }
+  .group-logo-sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--accent);
+    background: #fff;
+  }
+  .group-name-sm {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text-bright);
+    letter-spacing: 0.02em;
+  }
+  .page-credit {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(148, 163, 184, 0.38);
+    margin-top: 20px;
+    padding: 6px 0;
+    letter-spacing: 0.04em;
+    user-select: none;
+  }
+  .page-credit b { color: inherit; font-weight: 600; }
+  .test-credit-bar {
+    background: #090e1a;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 10.5px;
+    color: rgba(148, 163, 184, 0.35);
+    padding: 3px 10px;
+    user-select: none;
+  }
+  .test-credit-bar b { color: inherit; font-weight: 600; }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .badge-blue { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3); }
+  .badge-purple { background: var(--purple-bg); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
+  .badge-green { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+  .badge-red { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .badge-amber { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+
+  /* ================= START SCREEN ================= */
+  #start-screen {
+    max-width: 920px;
+    margin: 32px auto;
+    padding: 0 18px 40px;
+  }
+  .start-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+  }
+  .start-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+  .start-title h1 { font-size: 26px; color: var(--text-bright); margin-bottom: 4px; }
+  .start-title p { color: var(--text-muted); font-size: 14px; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .meta-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .meta-box .lbl { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .meta-box .val { font-size: 19px; font-weight: 700; color: var(--text-bright); margin-top: 2px; }
+
+  .config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .config-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .config-item label { display: block; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+  .config-item input[type="number"], .config-item select {
+    width: 100%;
+    background: var(--bg-panel);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .toggle-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--text-muted); }
+  .toggle-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+  .legend-box {
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+  .legend-box h3 { font-size: 14px; color: var(--text-bright); margin-bottom: 12px; }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 10px; }
+
+  .start-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(37,99,235,0.35);
+  }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .btn-secondary:hover { background: var(--bg-card-hover); }
+
+  /* ================= NTA PALETTE SHAPES ================= */
+  .nta-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    position: relative;
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .st-not-visited {
+    background: #334155;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    border-radius: 6px;
+  }
+  .st-not-answered {
+    background: #dc2626;
+    color: #fff;
+    border-radius: 6px 6px 14px 14px;
+  }
+  .st-answered {
+    background: #16a34a;
+    color: #fff;
+    border-radius: 14px 14px 6px 6px;
+  }
+  .st-marked {
+    background: #9333ea;
+    color: #fff;
+    border-radius: 50%;
+  }
+  .st-ans-marked {
+    background: #9333ea;
+    color: #fff;
+    border-radius: 50%;
+  }
+  .st-ans-marked::after {
+    content: "✓";
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 15px;
+    height: 15px;
+    background: #22c55e;
+    color: #052e16;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #0b1120;
+  }
+  .nta-btn.current-q {
+    box-shadow: 0 0 0 2.5px #38bdf8, 0 0 12px rgba(56,189,248,0.65);
+    transform: scale(1.06);
+  }
+
+  /* ================= CBT TEST SCREEN ================= */
+  #test-screen {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  .top-bar {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    z-index: 20;
+  }
+  .top-left { display: flex; align-items: center; gap: 12px; }
+  .brand-pill {
+    background: linear-gradient(135deg, #0284c7, #6366f1);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.04em;
+  }
+  .top-title { font-weight: 700; font-size: 15px; color: var(--text-bright); }
+  .top-sub { font-size: 12px; color: var(--text-muted); }
+
+  .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .timer-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-box.low-time { border-color: var(--red); background: var(--red-bg); color: #fca5a5; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+  .timer-val { font-size: 17px; font-weight: 800; color: var(--text-bright); }
+  .tool-btn {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tool-btn:hover { background: var(--bg-card-hover); }
+  .btn-submit-top {
+    background: #16a34a;
+    color: #fff;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .btn-submit-top:hover { background: #15803d; }
+
+  .cbt-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+  }
+  .q-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .q-header {
+    background: rgba(17, 24, 39, 0.85);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-num-title { font-size: 16px; font-weight: 700; color: var(--text-bright); display: flex; align-items: center; gap: 10px; }
+  .q-meta-right { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-muted); }
+  .q-timer-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 26px 28px;
+    font-size: var(--q-font-size);
+  }
+  .q-text {
+    color: var(--text-bright);
+    margin-bottom: 18px;
+    max-width: 860px;
+  }
+  .q-exam-tag {
+    display: inline-block;
+    font-size: 12px;
+    color: #93c5fd;
+    background: rgba(59,130,246,0.14);
+    border: 1px solid rgba(59,130,246,0.3);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .q-diagram {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 14px 0 20px;
+    max-width: 480px;
+    display: flex;
+    justify-content: center;
+  }
+  .q-diagram svg { max-width: 100%; height: auto; }
+
+  /* MCQ Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 760px;
+  }
+  .opt-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-card:hover { background: var(--bg-card-hover); border-color: #475569; }
+  .opt-card.selected {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(56,189,248,0.4);
+  }
+  .opt-radio {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .opt-card.selected .opt-radio {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b1120;
+  }
+
+  /* Numerical Input & Virtual Keypad */
+  .num-wrap {
+    max-width: 360px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .num-label { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+  .num-input {
+    width: 100%;
+    background: #0b1120;
+    border: 2px solid var(--accent-dark);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  .num-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .kp-btn {
+    background: var(--bg-card);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .kp-btn:hover { background: var(--bg-card-hover); }
+  .kp-btn.kp-act { background: #334155; font-size: 13px; }
+  .kp-btn.kp-clear { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.35); }
+
+  /* Bottom Action Bar */
+  .q-footer {
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-nta {
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .btn-save { background: #16a34a; color: #fff; }
+  .btn-save:hover { background: #15803d; }
+  .btn-save-mark { background: #d97706; color: #fff; }
+  .btn-save-mark:hover { background: #b45309; }
+  .btn-mark { background: #9333ea; color: #fff; }
+  .btn-mark:hover { background: #7e22ce; }
+  .btn-clear { background: var(--bg-card); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .btn-clear:hover { background: var(--red-bg); }
+  .btn-nav { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
+  .btn-nav:hover { background: var(--bg-card-hover); }
+
+  /* Prominent Top Questions Button */
+  .btn-qgrid-top {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-qgrid-top:hover { background: rgba(56, 189, 248, 0.26); color: #e0f2fe; }
+
+  /* Mobile Backdrop for Palette Drawer */
+  .palette-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    z-index: 70;
+    backdrop-filter: blur(2px);
+  }
+  .palette-backdrop.show { display: block; }
+
+  /* Right Question Palette */
+  .palette-pane {
+    width: 310px;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, width 0.2s ease;
+    flex-shrink: 0;
+  }
+  .palette-pane.collapsed { width: 0; overflow: hidden; border-left: none; }
+  .palette-drawer-head {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    background: #0f172a;
+    border-bottom: 1px solid var(--border);
+  }
+  .palette-drawer-head span { font-size: 15px; font-weight: 700; color: var(--text-bright); }
+  .btn-close-drawer {
+    background: var(--bg-card);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .btn-close-drawer:hover { background: var(--red-bg); color: #fca5a5; border-color: var(--red); }
+  .palette-stats {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .p-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+  }
+  .p-stat .nta-btn { width: 24px; height: 24px; font-size: 11px; }
+  .palette-title {
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-bright);
+    background: rgba(30,41,59,0.5);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+  }
+  .palette-grid {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    overflow-y: auto;
+    align-content: start;
+    flex: 1;
+  }
+  .palette-footer {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 480px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+  }
+  .modal-card h2 { font-size: 20px; color: var(--text-bright); margin-bottom: 10px; }
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 14px;
+  }
+  .summary-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .summary-table td:last-child { text-align: right; font-weight: 700; color: var(--text-bright); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  /* ================= ANALYTICS DASHBOARD ================= */
+  #result-screen {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+  .res-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .res-header h1 { font-size: 25px; color: var(--text-bright); }
+  .res-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .score-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .score-card .sc-lbl { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .score-card .sc-val { font-size: 28px; font-weight: 800; color: var(--text-bright); margin-top: 4px; }
+  .score-card .sc-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .dash-section {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .dash-section h2 {
+    font-size: 17px;
+    color: var(--text-bright);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* 4-Quadrant Matrix */
+  .quad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .quad-box {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 14px;
+    border-left: 4px solid var(--grey);
+  }
+  .q-fc { border-left-color: var(--green); }
+  .q-sc { border-left-color: var(--accent); }
+  .q-fw { border-left-color: var(--amber); }
+  .q-sw { border-left-color: var(--red); }
+  .quad-title { font-size: 14px; font-weight: 700; color: var(--text-bright); margin-bottom: 4px; }
+  .quad-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .q-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .q-chip {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .q-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Sub-topic Table */
+  .topic-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .topic-table th, .topic-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  .topic-table th { color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
+  .bar-track { width: 120px; height: 8px; background: #0b1120; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .sw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .sw-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .sw-card h3 { font-size: 14px; margin-bottom: 8px; }
+  .sw-card ul { padding-left: 18px; font-size: 13px; color: var(--text-main); }
+  .sw-card li { margin-bottom: 5px; }
+
+  /* Guidance */
+  .guidance-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .guidance-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+
+  /* Solution Review Cards */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .filter-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .filter-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+
+  .rev-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .rev-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rev-ans-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 12px 0;
+    padding: 10px 14px;
+    background: var(--bg-panel);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .sol-box {
+    background: rgba(11, 17, 32, 0.75);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .sol-box .formula-pill {
+    display: inline-block;
+    background: rgba(56,189,248,0.12);
+    color: #7dd3fc;
+    border: 1px solid rgba(56,189,248,0.3);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .mistake-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .mtag-btn {
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  .mtag-btn.active { background: var(--red-bg); color: #fca5a5; border-color: var(--red); font-weight: 700; }
+
+  @media (max-width: 860px) {
+    #test-screen { height: 100dvh; }
+    .top-bar { padding: 8px 12px; gap: 8px; }
+    .top-left { gap: 8px; flex: 1 1 auto; min-width: 0; }
+    .top-title { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-sub { display: none; }
+    .brand-pill { font-size: 11px; padding: 4px 7px; }
+    .top-right { width: 100%; justify-content: space-between; gap: 6px; }
+    .timer-box { padding: 5px 9px; gap: 5px; }
+    .timer-val { font-size: 14px; }
+    .btn-qgrid-top { padding: 6px 10px; font-size: 12px; }
+    .btn-submit-top { padding: 6px 11px; font-size: 12px; }
+    .hide-mobile { display: none !important; }
+
+    /* Palette becomes a clean slide-over drawer, CLOSED by default on phone */
+    .palette-pane {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(88vw, 340px) !important;
+      z-index: 80;
+      box-shadow: -12px 0 35px rgba(0,0,0,0.75);
+      transform: translateX(0);
+      border-left: 1px solid var(--border);
+    }
+    .palette-pane.collapsed {
+      width: min(88vw, 340px) !important;
+      transform: translateX(105%);
+      pointer-events: none;
+    }
+    .palette-drawer-head { display: flex; }
+
+    .q-header { padding: 8px 14px; }
+    .q-num-title { font-size: 14px; gap: 6px; }
+    .q-scroll { padding: 14px 14px 22px; }
+    .q-footer { padding: 10px 12px; gap: 8px; }
+    .footer-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-nta { padding: 9px 8px; font-size: 12px; text-align: center; }
+    .btn-save { grid-column: span 2; }
+  }
+
+  @media print {
+    body { background: #fff !important; color: #111 !important; }
+    #start-screen, #test-screen, .res-actions, .filter-bar, .mistake-row { display: none !important; }
+    .dash-section, .score-card, .rev-card, .sol-box, .quad-box, .sw-card {
+      background: #fff !important;
+      color: #111 !important;
+      border: 1px solid #cbd5e1 !important;
+      break-inside: avoid;
+    }
+    .sc-val, h1, h2, h3, .q-text { color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== START SCREEN ==================== -->
+<div id="start-screen">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+    <div class="group-brand-sm">
+      <img src="data:image/jpeg;base64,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" alt="BishwasMedDiaries" class="group-logo-sm">
+      <span class="group-name-sm">BishwasMedDiaries</span>
+    </div>
+    <a href="index.html" style="font-size:12.5px; color:var(--accent); text-decoration:none; font-weight:600;">← All KPPs</a>
+  </div>
+  <div class="start-card">
+    <div class="start-header">
+      <div class="start-title">
+        <span class="badge badge-blue" style="margin-bottom:8px;">YAKEEN 2.0 2027 • OFFLINE CBT MODE</span>
+        <h1>KPP 18: Motion in a Straight Line (By Saleem Bhaiya)</h1>
+        <p>Exact 104-question NTA NEET/JEE CBT Simulator • 104 One-Liner NEET Speed Drill • Phone & Laptop Ready</p>
+      </div>
+      <span class="badge badge-green">Zero Internet Required</span>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <div class="lbl">Total Questions</div>
+        <div class="val">104 (104 MCQ + 0 Num)</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Official KPP Time</div>
+        <div class="val">90 Minutes</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Maximum Marks</div>
+        <div class="val">416 Marks</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Marking Scheme</div>
+        <div class="val">+4 / −1 (MCQ)</div>
+      </div>
+    </div>
+
+    <div class="config-grid">
+      <div class="config-item">
+        <label for="cfg-time">Test Duration (Minutes)</label>
+        <input type="number" id="cfg-time" value="90" min="5" max="180">
+        <div class="toggle-row">
+          <input type="checkbox" id="cfg-stopwatch">
+          <span>Stopwatch Mode (count up, no auto-submit)</span>
+        </div>
+      </div>
+      <div class="config-item">
+        <label for="cfg-num-neg">Numerical Question Marking</label>
+        <select id="cfg-num-neg">
+          <option value="0">+4 Correct / 0 Wrong (Standard JEE Numerical)</option>
+          <option value="-1">+4 Correct / −1 Wrong (Strict NTA Negative)</option>
+        </select>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">
+          Keyboard shortcuts: <b>1–4</b> select option, <b>Enter</b> Save &amp; Next, <b>M</b> Mark for Review.
+        </div>
+      </div>
+    </div>
+
+    <div class="legend-box">
+      <h3>NTA Question Palette Status Legend</h3>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="nta-btn st-not-visited">1</span> Not Visited yet</div>
+        <div class="legend-item"><span class="nta-btn st-not-answered">2</span> Visited, Not Answered</div>
+        <div class="legend-item"><span class="nta-btn st-answered">3</span> Answered (Evaluated)</div>
+        <div class="legend-item"><span class="nta-btn st-marked">4</span> Marked for Review</div>
+        <div class="legend-item"><span class="nta-btn st-ans-marked">5</span> Answered &amp; Marked (Evaluated)</div>
+      </div>
+    </div>
+
+    <div class="start-actions">
+      <button class="btn-primary" onclick="startTest(false)">Start KPP 18 Test</button>
+      <button class="btn-secondary hidden" id="btn-resume" onclick="startTest(true)">Resume Saved Session</button>
+      <button class="btn-secondary hidden" id="btn-reset-save" onclick="clearSavedSession()">Clear Saved Data</button>
+    </div>
+  </div>
+  <div class="page-credit">by likhith</div>
+</div>
+
+<!-- ==================== TEST SCREEN ==================== -->
+<div id="test-screen" class="hidden">
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="group-brand-sm">
+        <img src="data:image/jpeg;base64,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" alt="BishwasMedDiaries" class="group-logo-sm">
+        <span class="group-name-sm">BishwasMedDiaries</span>
+      </div>
+      <div>
+        <div class="top-title">KPP 18: Motion in a Straight Line — Saleem Bhaiya</div>
+        <div class="top-sub">Yakeen 2.0 2027 • 104 Questions</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="timer-box" id="timer-box">
+        <span style="font-size:12px; color:var(--text-muted);" id="timer-label">Time Left</span>
+        <span class="timer-val" id="main-timer">90:00</span>
+      </div>
+      <button class="btn-qgrid-top" onclick="togglePalette()" title="View All Question Numbers">☰ Questions (104)</button>
+      <button class="tool-btn hide-mobile" onclick="changeFont(-1)" title="Decrease Font">A−</button>
+      <button class="tool-btn hide-mobile" onclick="changeFont(1)" title="Increase Font">A+</button>
+      <button class="tool-btn hide-mobile" onclick="toggleFullscreen()">Fullscreen</button>
+      <button class="btn-submit-top" onclick="openSubmitModal()">Submit</button>
+    </div>
+  </div>
+
+  <div class="cbt-body">
+    <div class="q-pane">
+      <div class="q-header">
+        <div class="q-num-title">
+          <span id="q-number-lbl">Question 1 of 104</span>
+          <span class="badge badge-blue" id="q-type-badge">Numerical</span>
+          <span class="badge badge-purple" id="q-topic-badge">Continuity</span>
+        </div>
+        <div class="q-meta-right">
+          <span id="q-marks-lbl">Marks: +4 / 0</span>
+          <span class="q-timer-pill" id="q-time-lbl">⏱ 00:00</span>
+        </div>
+      </div>
+
+      <div class="q-scroll" id="q-scroll-area">
+        <div class="q-text" id="q-text"></div>
+        <div class="q-diagram hidden" id="q-diagram"></div>
+        <div id="q-interaction"></div>
+      </div>
+
+      <div class="q-footer">
+        <div class="footer-group">
+          <button class="btn-nta btn-nav" onclick="goPrev()">← Previous</button>
+          <button class="btn-nta btn-clear" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <div class="footer-group">
+          <button class="btn-nta btn-mark" onclick="markAndNext()">Mark for Review &amp; Next</button>
+          <button class="btn-nta btn-save-mark" onclick="saveAndMark()">Save &amp; Mark for Review</button>
+          <button class="btn-nta btn-save" onclick="saveAndNext()">Save &amp; Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="palette-backdrop" id="palette-backdrop" onclick="closePalette()"></div>
+    <div class="palette-pane" id="palette-pane">
+      <div class="palette-drawer-head">
+        <span>All Questions (1–104)</span>
+        <button class="btn-close-drawer" onclick="closePalette()">✕ Close</button>
+      </div>
+      <div class="palette-stats">
+        <div class="p-stat"><span class="nta-btn st-answered" id="cnt-ans">0</span> Answered</div>
+        <div class="p-stat"><span class="nta-btn st-not-answered" id="cnt-not-ans">0</span> Not Answered</div>
+        <div class="p-stat"><span class="nta-btn st-not-visited" id="cnt-not-vis">104</span> Not Visited</div>
+        <div class="p-stat"><span class="nta-btn st-marked" id="cnt-marked">0</span> Marked</div>
+        <div class="p-stat" style="grid-column: span 2;"><span class="nta-btn st-ans-marked" id="cnt-ans-marked">0</span> Answered &amp; Marked (Evaluated)</div>
+      </div>
+      <div class="palette-title">
+        <span>Question Palette</span>
+        <span style="color:var(--text-muted); font-weight:500;">KPP 18 (Q1–Q104)</span>
+      </div>
+      <div class="palette-grid" id="palette-grid"></div>
+      <div class="palette-footer">
+        Auto-saved locally in Chrome. Safe against accidental refresh.
+      </div>
+    </div>
+  </div>
+  <div class="test-credit-bar">by likhith</div>
+</div>
+
+<!-- ==================== SUBMIT CONFIRM MODAL ==================== -->
+<div id="submit-modal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <h2>Submit KPP 18 Test?</h2>
+    <p style="font-size:13px; color:var(--text-muted);">Review your attempt summary before generating the detailed analytics dashboard.</p>
+    <table class="summary-table">
+      <tr><td>Total Questions</td><td id="m-total">104</td></tr>
+      <tr><td>Answered (incl. Answered &amp; Marked)</td><td id="m-ans" style="color:var(--green);">0</td></tr>
+      <tr><td>Not Answered</td><td id="m-not-ans" style="color:var(--red);">0</td></tr>
+      <tr><td>Marked for Review (Unanswered)</td><td id="m-marked" style="color:var(--purple);">0</td></tr>
+      <tr><td>Not Visited</td><td id="m-not-vis">0</td></tr>
+    </table>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeSubmitModal()">Return to Test</button>
+      <button class="btn-primary" onclick="finalizeTest()">Confirm &amp; View Analysis</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== RESULT DASHBOARD ==================== -->
+<div id="result-screen" class="hidden">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+    <div class="group-brand-sm">
+      <img src="data:image/jpeg;base64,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" alt="BishwasMedDiaries" class="group-logo-sm">
+      <span class="group-name-sm">BishwasMedDiaries</span>
+    </div>
+    <a href="index.html" style="font-size:13px; color:var(--accent); text-decoration:none; font-weight:600;">← Back to All KPPs</a>
+  </div>
+  <div class="res-header">
+    <div>
+      <span class="badge badge-blue" style="margin-bottom:6px;">POST-TEST PERFORMANCE LAB</span>
+      <h1>KPP 18: Motion in a Straight Line — Detailed Analysis</h1>
+    </div>
+    <div class="res-actions">
+      <button class="btn-secondary" onclick="window.print()">Print / Save Mistake Sheet</button>
+      <button class="btn-primary" onclick="retakeTest()">Retake KPP 18</button>
+    </div>
+  </div>
+
+  <div class="score-grid" id="score-grid"></div>
+
+  <div class="dash-section">
+    <h2>4-Quadrant Time vs. Accuracy Matrix <span style="font-size:12px; color:var(--text-muted); font-weight:500;">Threshold: 90s/question • Click any chip to jump to solution</span></h2>
+    <div class="quad-grid" id="quad-grid"></div>
+  </div>
+
+  <div class="dash-section">
+    <h2>Sub-Topic Mastery &amp; Concept Breakdown</h2>
+    <div style="overflow-x:auto;">
+      <table class="topic-table" id="topic-table"></table>
+    </div>
+    <div class="sw-grid" id="sw-grid"></div>
+  </div>
+
+  <div class="dash-section">
+    <h2>Personalized Physics Guidance</h2>
+    <ul class="guidance-list" id="guidance-list"></ul>
+  </div>
+
+  <div class="dash-section">
+    <h2>Question-by-Question Review &amp; Solutions</h2>
+    <div class="filter-bar" id="filter-bar"></div>
+    <div id="review-list"></div>
+  </div>
+  <div class="page-credit">by likhith</div>
+</div>
+
+<script>
+// ==================== HELPER FOR CLEAN OFFLINE MATH ====================
+const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const SQ = (x) => `<span class="sqrt-wrap"><span class="sqrt-rad">√</span><span class="sqrt-body">${x}</span></span>`;
+
+// ==================== INLINE SVG DIAGRAMS ====================
+const SVGS = {};
+const QUESTIONS = [
+{"id": 1, "type": "mcq", "exam": "KCET/AFMC", "topic": "Distance & Displacement", "text": "A man goes 10 m towards north, then 20 m towards east. Then displacement is:", "options": ["22.5 m", "25 m", "25.5 m", "30 m"], "answer": 1, "formula": "√(10²+20²)", "solution": "R = √500 ≈ 22.36 m ≈ <b>22.5 m</b>."},
+{"id": 2, "type": "mcq", "exam": "J&K CET 2004", "topic": "Distance & Displacement", "text": "A person moves 30 m north, then 20 m east, and finally 30√2 m south-west. Displacement from origin is:", "options": ["10 m along north", "10 m along south", "10 m along west", "Zero"], "answer": 3, "formula": "Δr = Σr_i", "solution": "30√2 m SW = −30î − 30ĵ ⇒ Δr = −10î = <b>10 m west</b>."},
+{"id": 3, "type": "mcq", "exam": "AFMC 2004", "topic": "Distance & Displacement", "text": "An aeroplane flies 400 m north, 300 m south, and then 1200 m upwards. Net displacement is:", "options": ["1200 m", "1300 m", "1400 m", "1500 m"], "answer": 1, "formula": "√(100²+1200²)", "solution": "√(100² + 1200²) = 1204 m ≈ <b>1200 m</b>."},
+{"id": 4, "type": "mcq", "exam": "NCERT 1990", "topic": "Distance & Displacement", "text": "An athlete completes one round of a circular track of radius R in 40 s. Displacement at the end of 2 min 20 s is:", "options": ["Zero", "2R", "2πR", "7πR"], "answer": 2, "formula": "140/40 = 3.5 rounds", "solution": "After 3.5 rounds, diametrically opposite ⇒ <b>2R</b>."},
+{"id": 5, "type": "mcq", "exam": "Kerala PMT 2011", "topic": "v–t Graph", "text": "The area under a velocity-time curve between t₁ and t₂ gives:", "options": ["Momentum", "Displacement", "Acceleration", "Change in velocity"], "answer": 2, "formula": "Area = ∫v dt", "solution": "Area under v–t graph = <b>Displacement</b>."},
+{"id": 6, "type": "mcq", "exam": "BCECE 2005", "topic": "Distance & Displacement", "text": "A wheel of radius 1 m rolls forward half a revolution on horizontal ground. Magnitude of displacement of the initial contact point is:", "options": ["2π", "√2 π", "√(π² + 4)", "π"], "answer": 3, "formula": "√((πR)² + (2R)²)", "solution": "Horizontal = π(1), Vertical = 2(1) ⇒ <b>√(π² + 4)</b>."},
+{"id": 7, "type": "mcq", "exam": "AIEEE 2004", "topic": "Stopping Distance", "text": "A car at 60 km/h brakes to stop in 20 m. At 120 km/h, stopping distance will be:", "options": ["20 m", "40 m", "60 m", "80 m"], "answer": 4, "formula": "s ∝ u²", "solution": "Speed doubled ⇒ s = 20 × 2² = <b>80 m</b>."},
+{"id": 8, "type": "mcq", "exam": "Kerala PMT 2010", "topic": "Stopping Distance", "text": "Stopping distance of a moving vehicle is directly proportional to:", "options": ["Square of initial velocity", "Square of initial acceleration", "Initial velocity", "Initial acceleration"], "answer": 1, "formula": "s = u²/(2a)", "solution": "s ∝ <b>u²</b>."},
+{"id": 9, "type": "mcq", "exam": "MP PET 2010", "topic": "Vectors & Displacement", "text": "Initial and final position vectors are (−3î + 2ĵ + 8k̂) m and (9î + 2ĵ − 8k̂) m. Displacement is:", "options": ["6î + 4ĵ + 16k̂ m", "6î m", "12î − 16k̂ m", "12î m"], "answer": 3, "formula": "r_f − r_i", "solution": "(9−(−3))î + (2−2)ĵ + (−8−8)k̂ = <b>12î − 16k̂ m</b>."},
+{"id": 10, "type": "mcq", "exam": "JEE Main 2018", "topic": "Kinematics Graphs", "text": "Among four graphs intended to represent the same motion (x–t, v–t, v–x, distance–t), which one is incorrect?", "options": ["Position–Time", "Velocity–Time", "Velocity–Position", "Distance–Time (decreasing curve)"], "answer": 4, "formula": "Distance never decreases", "solution": "Distance–Time cannot decrease with time ⇒ <b>Option D</b>."},
+{"id": 11, "type": "mcq", "exam": "JEE Main 2019", "topic": "v–t Graph", "text": "A particle starts from origin at t=0. Its v–t graph rises from 0 to 2 m/s (0–2 s), stays 2 m/s (2–4 s), and jumps to 3 m/s (4–8 s). Position at t = 5 s is:", "options": ["6 m", "9 m", "3 m", "16 m"], "answer": 2, "formula": "Area(0 to 5 s)", "solution": "½(2)(2) + (2)(2) + (1)(3) = 2 + 4 + 3 = <b>9 m</b>."},
+{"id": 12, "type": "mcq", "exam": "J&K CET 2008", "topic": "Uniform Motion", "text": "A body moves along a straight line with constant velocity. Distance is S and displacement is D. Then:", "options": ["D < S", "D > S", "D = S", "D ≤ S"], "answer": 3, "formula": "Straight line, no reversal", "solution": "<b>D = S</b>."},
+{"id": 13, "type": "mcq", "exam": "CPMT/MP PET", "topic": "x–t Graph", "text": "Displacement-time graphs for A and B are straight lines at 30° and 60° with time axis. Ratio V_A : V_B is:", "options": ["1 : 2", "1 : √3", "√3 : 1", "1 : 3"], "answer": 4, "formula": "tan 30° / tan 60°", "solution": "(1/√3) / √3 = <b>1 : 3</b>."},
+{"id": 14, "type": "mcq", "exam": "BHU 2004", "topic": "Distance & Displacement", "text": "The numerical ratio of displacement to distance covered is always:", "options": ["Less than one", "Equal to one", "Equal to or less than one", "Equal to or greater than one"], "answer": 3, "formula": "|Δr| ≤ Distance", "solution": "Always <b>≤ 1</b>."},
+{"id": 15, "type": "mcq", "exam": "MP PET 2002", "topic": "Average Velocity", "text": "The ratio of numerical values of average velocity and average speed is always:", "options": ["Unity", "Unity or less", "Unity or more", "Less than unity"], "answer": 2, "formula": "|v_avg| ≤ Avg speed", "solution": "Always <b>unity or less</b>."},
+{"id": 16, "type": "mcq", "exam": "CBSE PMT 2001", "topic": "Uniform Motion", "text": "Which of the following is a one-dimensional motion?", "options": ["Landing of an aircraft", "Earth revolving around sun", "Motion of wheels of train", "Train running on a straight track"], "answer": 4, "formula": "1D = straight line", "solution": "<b>Train running on a straight track</b>."},
+{"id": 17, "type": "mcq", "exam": "CBSE PMT 2001", "topic": "Uniform Motion", "text": "A 150 m long train moves at 45 km/h. Time taken to cross an 850 m bridge is:", "options": ["56 s", "68 s", "80 s", "92 s"], "answer": 3, "formula": "t = (L₁+L₂)/v", "solution": "1000 / 12.5 = <b>80 s</b>."},
+{"id": 18, "type": "mcq", "exam": "CBSE PMT 2000", "topic": "Uniform Motion", "text": "A particle moves on a straight line and returns to start in 10 s covering 30 m. Which statement is FALSE?", "options": ["Displacement is zero", "Average speed is 3 m/s", "Displacement is 30 m", "Both (1) and (2)"], "answer": 3, "formula": "Returns to start ⇒ Δx = 0", "solution": "Displacement is 0, not 30 m ⇒ <b>Option C is false</b>."},
+{"id": 19, "type": "mcq", "exam": "DCE 2004", "topic": "x–t Graph", "text": "A t–x graph starts at O (x=0) and returns to D (x=0). Which statement is correct?", "options": ["Constantly increasing velocity OA", "Velocity increases uniformly", "Average velocity is zero", "Graph is impossible"], "answer": 3, "formula": "x_f = x_i = 0", "solution": "Net displacement = 0 ⇒ <b>Average velocity is zero</b>."},
+{"id": 20, "type": "mcq", "exam": "RPET/BHU", "topic": "Average Velocity", "text": "A person travels for first half time with v₁ and next half time with v₂. Mean velocity V is:", "options": ["2/V = 1/v₁ + 1/v₂", "V = (v₁ + v₂)/2", "V = √(v₁v₂)", "V = √(v₁/v₂)"], "answer": 2, "formula": "Equal time intervals", "solution": "V = <b>(v₁ + v₂)/2</b>."},
+{"id": 21, "type": "mcq", "exam": "Kerala Engg 2001", "topic": "Average Velocity", "text": "A particle moves along a semicircle of radius 10 m in 5 s. Average velocity is:", "options": ["2π m/s", "4π m/s", "2 m/s", "4 m/s"], "answer": 4, "formula": "2R / t", "solution": "20 / 5 = <b>4 m/s</b>."},
+{"id": 22, "type": "mcq", "exam": "AMU Med 2002", "topic": "Average Speed", "text": "A man walks 2.5 km to market at 5 km/h and returns at 7.5 km/h. Average speed over 0 to 40 min is:", "options": ["5 km/h", "25/4 km/h", "30/4 km/h", "45/8 km/h"], "answer": 4, "formula": "Total dist / (40/60 h)", "solution": "30 min to market (2.5 km) + 10 min back (1.25 km) = 3.75 km in 2/3 h ⇒ <b>45/8 km/h</b>."},
+{"id": 23, "type": "mcq", "exam": "MH CET 2004", "topic": "Average Velocity", "text": "A particle moves for 20 s at 3 m/s, 20 s at 4 m/s, and 20 s at 5 m/s. Average velocity is:", "options": ["3 m/s", "4 m/s", "5 m/s", "Zero"], "answer": 2, "formula": "(3+4+5)/3", "solution": "Equal time intervals ⇒ <b>4 m/s</b>."},
+{"id": 24, "type": "mcq", "exam": "JIPMER 1999", "topic": "Average Speed", "text": "A train runs at 60 km/h for 1 h and 40 km/h for 0.5 h. Average speed (km/h) is:", "options": ["50", "53.33", "48", "70"], "answer": 2, "formula": "(60 + 20) / 1.5", "solution": "80 / 1.5 = <b>53.33 km/h</b>."},
+{"id": 25, "type": "mcq", "exam": "CBSE PMT 2007", "topic": "Average Speed", "text": "A cat moves X to Y at v_u and returns at v_d. Average speed for the round trip is:", "options": ["2v_u v_d / (v_u + v_d)", "√(v_u v_d)", "v_u v_d / (v_u + v_d)", "(v_u + v_d)/2"], "answer": 1, "formula": "Equal distances", "solution": "Harmonic mean = <b>2v_u v_d / (v_u + v_d)</b>."},
+{"id": 26, "type": "mcq", "exam": "CPMT/Kerala PET", "topic": "Average Speed", "text": "A car covers 1/3 distance at 20 km/h and remaining 2/3 at 60 km/h. Average speed is:", "options": ["40 km/h", "80 km/h", "46⅔ km/h", "36 km/h"], "answer": 4, "formula": "3 / (1/20 + 2/60)", "solution": "3 / (1/20 + 1/30) = <b>36 km/h</b>."},
+{"id": 27, "type": "mcq", "exam": "Kerala PET 2011", "topic": "Average Speed", "text": "A car covers first half of 200 m at 60 km/h and second half at v. If average speed is 40 km/h, v is:", "options": ["30 km/h", "13 km/h", "60 km/h", "40 km/h"], "answer": 1, "formula": "40 = 2(60)v/(60+v)", "solution": "2400 + 40v = 120v ⇒ <b>v = 30 km/h</b>."},
+{"id": 28, "type": "mcq", "exam": "AMU Med 2010", "topic": "Kinematics Concepts", "text": "Select incorrect statements: S1: Avg velocity = path length/time; S2: Speed ≥ |avg vel|; S3: Non-zero velocity can have zero speed; S4: |Avg velocity| = avg speed.", "options": ["S2 and S3", "S1 and S4", "S1, S3 and S4", "All four"], "answer": 3, "formula": "Definitions of speed & velocity", "solution": "S1, S3, and S4 are incorrect ⇒ <b>Option C</b>."},
+{"id": 29, "type": "mcq", "exam": "CBSE PMT 2009", "topic": "Uniform Acceleration", "text": "Starting from rest under constant force, distance in first 10 s is S₁ and in first 20 s is S₂. Then:", "options": ["S₂ = 2S₁", "S₂ = 3S₁", "S₂ = 4S₁", "S₂ = S₁"], "answer": 3, "formula": "S ∝ t²", "solution": "S₂/S₁ = (20/10)² = 4 ⇒ <b>S₂ = 4S₁</b>."},
+{"id": 30, "type": "mcq", "exam": "CBSE PMT 2008", "topic": "Uniform Acceleration", "text": "A particle changes velocity from 10 m/s to 20 m/s over 135 m with constant acceleration in t s. Find t:", "options": ["12", "9", "10", "1.8"], "answer": 2, "formula": "s = ((u+v)/2) t", "solution": "135 = 15t ⇒ <b>t = 9 s</b>."},
+{"id": 31, "type": "mcq", "exam": "WB-JEE 2008", "topic": "Uniform Acceleration", "text": "A bullet emerges from a 1.2 m barrel at 640 m/s from rest. Approximate time in barrel is:", "options": ["4 ms", "40 ms", "400 μs", "1 s"], "answer": 1, "formula": "t = 2s / v", "solution": "2.4 / 640 = 3.75 ms ≈ <b>4 ms</b>."},
+{"id": 32, "type": "mcq", "exam": "Kerala PMT 2009", "topic": "Uniform Acceleration", "text": "A car accelerates uniformly from rest to 180 km/h in 10 s. Distance covered is:", "options": ["500 m", "250 m", "100 m", "200 m"], "answer": 2, "formula": "s = (v/2) t", "solution": "v = 50 m/s ⇒ s = 25 × 10 = <b>250 m</b>."},
+{"id": 33, "type": "mcq", "exam": "CPMT/BHU", "topic": "Calculus in Kinematics", "text": "Initial velocity is u and acceleration f = at. Valid relation is:", "options": ["v = u + at²", "v = u + at²/2", "v = u + at", "v = u"], "answer": 2, "formula": "v = u + ∫at dt", "solution": "<b>v = u + at²/2</b>."},
+{"id": 34, "type": "mcq", "exam": "AFMC 2005", "topic": "Kinematics Concepts", "text": "What determines the nature of the path followed by a particle?", "options": ["Speed", "Velocity", "Acceleration", "Both (2) and (3)"], "answer": 4, "formula": "Initial v⃗ and a⃗", "solution": "Both <b>velocity and acceleration</b>."},
+{"id": 35, "type": "mcq", "exam": "CBSE PMT 1998", "topic": "Stopping Distance", "text": "A car at 40 km/h stops in 2 m. At 80 km/h, minimum stopping distance is:", "options": ["8 m", "2 m", "4 m", "6 m"], "answer": 1, "formula": "s ∝ u²", "solution": "2 × 2² = <b>8 m</b>."},
+{"id": 36, "type": "mcq", "exam": "AIEEE 2002", "topic": "Stopping Distance", "text": "Speeds of two identical cars are u and 4u. Ratio of stopping distances is:", "options": ["1 : 1", "1 : 4", "1 : 8", "1 : 16"], "answer": 4, "formula": "s ∝ u²", "solution": "1² : 4² = <b>1 : 16</b>."},
+{"id": 37, "type": "mcq", "exam": "EAMCET/SCRA", "topic": "Uniform Acceleration", "text": "A body moves from rest with a = 5 m/s². Speed after 10 s (in m/s) is:", "options": ["50", "5", "2", "0.5"], "answer": 1, "formula": "v = at", "solution": "5 × 10 = <b>50 m/s</b>."},
+{"id": 38, "type": "mcq", "exam": "CBSE PMT 1997", "topic": "Uniform Acceleration", "text": "A car accelerates from rest to 144 km/h in 20 s. Distance covered is:", "options": ["20 m", "400 m", "1440 m", "2880 m"], "answer": 2, "formula": "s = (v/2) t", "solution": "v = 40 m/s ⇒ s = 20 × 20 = <b>400 m</b>."},
+{"id": 39, "type": "mcq", "exam": "MP PMT 2004", "topic": "Uniform Acceleration", "text": "A train at 72 km/h stops in 200 m. Its retardation is:", "options": ["20 m/s²", "10 m/s²", "2 m/s²", "1 m/s²"], "answer": 4, "formula": "a = u² / (2s)", "solution": "u = 20 m/s ⇒ a = 400/400 = <b>1 m/s²</b>."},
+{"id": 40, "type": "mcq", "exam": "RPET 1999", "topic": "Relative Motion (1D)", "text": "Car A starts with uniform velocity 40 m/s and B from rest with a = 4 m/s² from same point. B catches A after:", "options": ["10 s", "20 s", "30 s", "35 s"], "answer": 2, "formula": "40t = ½(4)t²", "solution": "2t² = 40t ⇒ <b>t = 20 s</b>."},
+{"id": 41, "type": "mcq", "exam": "RPMT 2000", "topic": "Kinematics Concepts", "text": "Acceleration of a particle occurs when:", "options": ["Direction of velocity changes", "Magnitude of velocity changes", "Both of above", "Speed changes"], "answer": 3, "formula": "a = dv⃗/dt", "solution": "Change in magnitude or direction ⇒ <b>Both of above</b>."},
+{"id": 42, "type": "mcq", "exam": "MP PMT", "topic": "Stopping Distance", "text": "A bullet at 200 cm/s stops after 4 cm in wood. Velocity needed to travel 9 cm is:", "options": ["100 cm/s", "136.2 cm/s", "300 cm/s", "250 cm/s"], "answer": 3, "formula": "u ∝ √s", "solution": "200 × √(9/4) = <b>300 cm/s</b>."},
+{"id": 43, "type": "mcq", "exam": "AMU Engg 2001", "topic": "Uniform Acceleration", "text": "Positions at t = 0, 1, 2, 3 s are x = −2, 0, 6, 16 m. The motion is:", "options": ["Uniform, accelerated", "Uniform, decelerated", "Non-uniform, accelerated", "Not enough data"], "answer": 3, "formula": "Δx = 2, 6, 10 m", "solution": "Velocity increases by 4 m/s each second ⇒ <b>Non-uniform, accelerated</b>."},
+{"id": 44, "type": "mcq", "exam": "AMU Engg 2001", "topic": "Motion Under Gravity", "text": "A tennis ball falls and bounces back. Directions of which quantities change?", "options": ["Velocity only", "Displacement and velocity", "Acceleration, velocity and displacement", "Displacement and acceleration"], "answer": 2, "formula": "g is always downward", "solution": "<b>Displacement and velocity</b> change direction; g stays downward."},
+{"id": 45, "type": "mcq", "exam": "Pb PET 2003", "topic": "Uniform Acceleration", "text": "A uniformly accelerated body covers 40 m in first 5 s and 65 m in next 5 s. Initial velocity is:", "options": ["4 m/s", "2.5 m/s", "5.5 m/s", "11 m/s"], "answer": 3, "formula": "ΔS = aT²", "solution": "a = (65−40)/25 = 1 m/s²; 40 = 5u + 12.5 ⇒ <b>u = 5.5 m/s</b>."},
+{"id": 46, "type": "mcq", "exam": "AIIMS 2001", "topic": "Uniform Acceleration", "text": "Bullet slows from 200 m/s to 100 m/s in 10 cm of wood. Retardation is:", "options": ["10×10⁴ m/s²", "12×10⁴ m/s²", "13.5×10⁴ m/s²", "15×10⁴ m/s²"], "answer": 4, "formula": "a = (u²−v²)/(2s)", "solution": "(40000−10000)/0.2 = <b>15×10⁴ m/s²</b>."},
+{"id": 47, "type": "mcq", "exam": "BCECE 2004", "topic": "Uniform Acceleration", "text": "Object accelerates from rest to 27.5 m/s in 10 s. Distance in next 10 s is:", "options": ["550 m", "137.5 m", "412.5 m", "275 m"], "answer": 3, "formula": "S₂ = 3 S₁", "solution": "S₁ = ½(27.5)(10) = 137.5 m ⇒ S₂ = 3×137.5 = <b>412.5 m</b>."},
+{"id": 48, "type": "mcq", "exam": "Odisha JEE 2011", "topic": "Uniform Acceleration", "text": "Body with u = 10 m/s covers 20 m in 2 s. Acceleration is:", "options": ["Zero", "10 m/s²", "5 m/s²", "2 m/s²"], "answer": 1, "formula": "20 = 10(2) + ½a(4)", "solution": "2a = 0 ⇒ <b>a = 0</b>."},
+{"id": 49, "type": "mcq", "exam": "J&K CET 2012", "topic": "Kinematics Concepts", "text": "If a particle moves with an acceleration, which can remain constant?", "options": ["Both speed and velocity", "Neither speed nor velocity", "Only velocity", "Only speed"], "answer": 4, "formula": "Uniform circular motion", "solution": "<b>Only the speed</b>."},
+{"id": 50, "type": "mcq", "exam": "RPET 2000", "topic": "Uniform Acceleration", "text": "A detached boggy stops with uniform retardation while train moves uniformly. Ratio of distance of boggy to train in same time:", "options": ["Equal", "First is half of second", "First is 1/4 of second", "No definite ratio"], "answer": 2, "formula": "s_b = ut/2, s_t = ut", "solution": "<b>First will be half of second</b>."},
+{"id": 51, "type": "mcq", "exam": "AMU Engg 2000", "topic": "Uniform Acceleration", "text": "Starting from rest, distances in 1st 5 s, 2nd 5 s, 3rd 5 s are S₁, S₂, S₃. Relation is:", "options": ["S₁ = S₂ = S₃", "5S₁ = 3S₂ = S₃", "S₁ = S₂/3 = S₃/5", "S₁ = S₂/5 = S₃/3"], "answer": 3, "formula": "Galileo's odd ratio 1:3:5", "solution": "<b>S₁ = S₂/3 = S₃/5</b>."},
+{"id": 52, "type": "mcq", "exam": "RPET 1997", "topic": "Uniform Acceleration", "text": "Particle travels 10 m in first 5 s and 10 m in next 3 s. Distance in next 2 s is:", "options": ["8.3 m", "9.3 m", "10.3 m", "None"], "answer": 1, "formula": "a = 1/3 m/s², u = 7/6 m/s", "solution": "S(8 to 10 s) = 25/3 = <b>8.3 m</b>."},
+{"id": 53, "type": "mcq", "exam": "AIEEE 2009", "topic": "2D Uniform Acceleration", "text": "Initial velocity 3î + 4ĵ and acceleration 0.4î + 0.3ĵ. Speed after 10 s is:", "options": ["10 units", "7√2 units", "7 units", "8.5 units"], "answer": 2, "formula": "v⃗ = u⃗ + a⃗t", "solution": "v⃗ = 7î + 7ĵ ⇒ |v⃗| = <b>7√2 units</b>."},
+{"id": 54, "type": "mcq", "exam": "CBSE PMT 2008", "topic": "nth Second Distance", "text": "Distance travelled from rest with a = 4/3 m/s² in the 3rd second is:", "options": ["10/3 m", "19/3 m", "6 m", "4 m"], "answer": 1, "formula": "S_n = (a/2)(2n−1)", "solution": "(2/3)(5) = <b>10/3 m</b>."},
+{"id": 55, "type": "mcq", "exam": "Kerala PET 2005", "topic": "nth Second Distance", "text": "Starting from rest, ratio of distance in 5th sec to total in 5 sec is:", "options": ["9/25", "3/5", "25/9", "1/25"], "answer": 1, "formula": "(2n−1)/n²", "solution": "(10−1)/25 = <b>9/25</b>."},
+{"id": 56, "type": "mcq", "exam": "CBSE PMT 2003", "topic": "Motion Under Gravity", "text": "Ball thrown up with speed u. Distance covered in last t seconds of ascent is:", "options": ["½gt²", "ut − ½gt²", "(u − gt)t", "ut"], "answer": 1, "formula": "Symmetry with free fall from rest", "solution": "Same as falling from rest for t s = <b>½gt²</b>."},
+{"id": 57, "type": "mcq", "exam": "IIT-JEE 2004", "topic": "nth Second Distance", "text": "Block slides from rest on smooth incline. Ratio S_n / S_(n+1) is:", "options": ["(2n−1)/(2n)", "(2n+1)/(2n−1)", "(2n−1)/(2n+1)", "2n/(2n+1)"], "answer": 3, "formula": "S_n ∝ (2n−1)", "solution": "<b>(2n − 1) / (2n + 1)</b>."},
+{"id": 58, "type": "mcq", "exam": "MP PMT 1994", "topic": "nth Second Distance", "text": "u = 7 m/s, a = 4 m/s². Distance in 5th second is:", "options": ["25 m", "35 m", "50 m", "85 m"], "answer": 1, "formula": "u + (a/2)(2n−1)", "solution": "7 + 2(9) = <b>25 m</b>."},
+{"id": 59, "type": "mcq", "exam": "CBSE PMT 1993", "topic": "nth Second Distance", "text": "Starting from rest, ratio of distance in 4th and 3rd second is:", "options": ["7/5", "5/7", "7/3", "3/7"], "answer": 1, "formula": "(2×4−1)/(2×3−1)", "solution": "<b>7/5</b>."},
+{"id": 60, "type": "mcq", "exam": "AFMC 1997", "topic": "nth Second Distance", "text": "Starting from rest, body travels 120 cm in 6th second. Acceleration is:", "options": ["0.20 m/s²", "0.027 m/s²", "0.218 m/s²", "0.03 m/s²"], "answer": 3, "formula": "1.2 = (a/2)(11)", "solution": "a = 2.4/11 = <b>0.218 m/s²</b>."},
+{"id": 61, "type": "mcq", "exam": "AIIMS 2001", "topic": "nth Second Distance", "text": "A starts from rest (a₁); 2 s later B starts (a₂). Equal distances in 5th sec of A ⇒ a₁ : a₂ is:", "options": ["5 : 9", "5 : 7", "9 : 5", "9 : 7"], "answer": 1, "formula": "9a₁/2 = 5a₂/2", "solution": "5th sec of A = 3rd sec of B ⇒ a₁/a₂ = <b>5 : 9</b>."},
+{"id": 62, "type": "mcq", "exam": "AIIMS 2002", "topic": "Multi-Stage 1D Motion", "text": "Starts from rest, a = 2 m/s² for 10 s, constant speed for 30 s, decelerates at 4 m/s² to stop. Total distance:", "options": ["750 m", "800 m", "700 m", "850 m"], "answer": 1, "formula": "S₁ + S₂ + S₃", "solution": "100 + 600 + 50 = <b>750 m</b>."},
+{"id": 63, "type": "mcq", "exam": "MP PMT 2004", "topic": "Multi-Stage 1D Motion", "text": "Starts from rest, accelerates at a for time T, then decelerates to rest. Average speed is:", "options": ["aT/4", "3aT/2", "aT/2", "aT"], "answer": 3, "formula": "v_avg = v_max / 2", "solution": "Triangular v–t graph ⇒ v<sub>avg</sub> = <b>aT/2</b>."},
+{"id": 64, "type": "mcq", "exam": "AIEEE 2005", "topic": "Multi-Stage 1D Motion", "text": "Car accelerates at f over S, constant speed for t, decelerates at f/2 to rest. Total distance 15S ⇒ S is:", "options": ["½ft²", "¼ft²", "(1/72)ft²", "(1/6)ft²"], "answer": 3, "formula": "S + vt + 2S = 15S", "solution": "vt = 12S, v = √(2fS) ⇒ <b>S = (1/72)ft²</b>."},
+{"id": 65, "type": "mcq", "exam": "AIEEE 2005", "topic": "Stopping Distance", "text": "Bullet loses half its velocity after penetrating 3 cm. Further penetration before rest:", "options": ["1.5 cm", "1.0 cm", "3.0 cm", "2.0 cm"], "answer": 2, "formula": "x = 3 / (2² − 1)", "solution": "v² drops by 3/4 in 3 cm ⇒ remaining 1/4 takes <b>1.0 cm</b>."},
+{"id": 66, "type": "mcq", "exam": "AFMC 2006", "topic": "Calculus in Kinematics", "text": "x = 40 + 12t − t³. Distance travelled before coming to rest is:", "options": ["24 m", "40 m", "56 m", "16 m"], "answer": 4, "formula": "v = 12 − 3t² = 0 ⇒ t = 2 s", "solution": "x(2) − x(0) = 56 − 40 = <b>16 m</b>."},
+{"id": 67, "type": "mcq", "exam": "DCE 2009", "topic": "Calculus in Kinematics", "text": "Starting from rest, a = αt + β. Velocity after time t is:", "options": ["αt²/2 + β", "αt²/2 + βt", "αt² + βt/2", "(αt² + β)/2"], "answer": 2, "formula": "v = ∫a dt", "solution": "<b>αt²/2 + βt</b>."},
+{"id": 68, "type": "mcq", "exam": "", "topic": "Calculus in Kinematics", "text": "x = (k/b)(1 − e^(−bt)). Velocity is:", "options": ["k e^(−bt)", "k / (b² e^(−bt))", "kb e^(−bt)", "None"], "answer": 1, "formula": "v = dx/dt", "solution": "<b>k e<sup>−bt</sup></b>."},
+{"id": 69, "type": "mcq", "exam": "Kerala PET 2010", "topic": "Average Speed", "text": "Aeroplane flies around a 1000 km square at 250, 500, 200, 100 km/h. Average speed (km/h) is:", "options": ["225.5", "175.5", "125.5", "190.5"], "answer": 4, "formula": "4000 / (4+2+5+10)", "solution": "4000 / 21 = <b>190.5 km/h</b>."},
+{"id": 70, "type": "mcq", "exam": "", "topic": "1D Kinematics", "text": "Passes O at 6 m/s with retardation 2 m/s² for 4 s, then constant velocity. Returns to O after:", "options": ["3 s", "8 s", "Never", "4 s"], "answer": 2, "formula": "s(4) = 8 m, v(4) = −2 m/s", "solution": "Return time = 8/2 = 4 s ⇒ total = <b>8 s</b>."},
+{"id": 71, "type": "mcq", "exam": "", "topic": "Motion Under Gravity", "text": "Stone dropped from h; simultaneously another thrown up reaching 4h. They cross after time:", "options": ["√(h/(8g))", "√(8gh)", "√(2gh)", "√(h/(2g))"], "answer": 1, "formula": "t = h / u", "solution": "u = √(8gh) ⇒ t = h / √(8gh) = <b>√(h / 8g)</b>."},
+{"id": 72, "type": "mcq", "exam": "J&K CET 2005", "topic": "Calculus in Kinematics", "text": "x = 4(t−2) + a(t−2)². Which is true?", "options": ["Initial velocity is 4", "Acceleration is 2a", "At origin at t=0", "None"], "answer": 2, "formula": "d²x/dt² = 2a", "solution": "Acceleration = <b>2a</b>."},
+{"id": 73, "type": "mcq", "exam": "MNR/UPSEAT", "topic": "Calculus in Kinematics", "text": "v = 20 + 0.1t². The body is undergoing:", "options": ["Uniform acceleration", "Uniform retardation", "Non-uniform acceleration", "Zero acceleration"], "answer": 3, "formula": "a = 0.2t", "solution": "Acceleration varies with t ⇒ <b>Non-uniform acceleration</b>."},
+{"id": 74, "type": "mcq", "exam": "CPMT/RPMT", "topic": "Calculus in Kinematics", "text": "y = a + bt + ct² − dt⁴. Initial velocity and acceleration are:", "options": ["b, −4d", "−b, 2c", "b, 2c", "2c, −4d"], "answer": 3, "formula": "v(0)=b, a(0)=2c", "solution": "<b>b, 2c</b>."},
+{"id": 75, "type": "mcq", "exam": "CBSE PMT 1997", "topic": "Calculus in Kinematics", "text": "x = at² − bt³. Acceleration is zero at time t equal to:", "options": ["a/b", "2a/(3b)", "a/(3b)", "Zero"], "answer": 3, "formula": "2a − 6bt = 0", "solution": "<b>t = a/(3b)</b>."},
+{"id": 76, "type": "mcq", "exam": "SCRA 1998", "topic": "Calculus in Kinematics", "text": "s = 6t² − t³. Time when velocity becomes zero again is:", "options": ["2", "4", "6", "8"], "answer": 2, "formula": "12t − 3t² = 0", "solution": "<b>t = 4 s</b>."},
+{"id": 77, "type": "mcq", "exam": "AMU Med 2000", "topic": "Calculus in Kinematics", "text": "x = a + bt² (a=15 cm, b=3 cm/s²). Velocity at t = 3 s is:", "options": ["36 cm/s", "18 cm/s", "16 cm/s", "32 cm/s"], "answer": 2, "formula": "v = 2bt", "solution": "2(3)(3) = <b>18 cm/s</b>."},
+{"id": 78, "type": "mcq", "exam": "RPET/RPMT", "topic": "Uniform Acceleration", "text": "Distance travelled is proportional to t². Particle travels with:", "options": ["Uniform acceleration", "Uniform velocity", "Increasing acceleration", "Decreasing velocity"], "answer": 1, "formula": "s = kt² ⇒ a = 2k", "solution": "<b>Uniform acceleration</b>."},
+{"id": 79, "type": "mcq", "exam": "DCE 2000", "topic": "Calculus in Kinematics", "text": "v = at. Distance travelled in first 4 seconds is:", "options": ["4a", "12a", "6a", "8a"], "answer": 4, "formula": "s = ½a(4)²", "solution": "<b>8a</b>."},
+{"id": 80, "type": "mcq", "exam": "CPMT/NEET", "topic": "Calculus in Kinematics", "text": "3t = √(3x) + 6. Displacement when velocity is zero is:", "options": ["24 m", "12 m", "5 m", "Zero"], "answer": 4, "formula": "x = 3(t−2)²", "solution": "v = 0 at t = 2 s ⇒ x = <b>Zero</b>."},
+{"id": 81, "type": "mcq", "exam": "CBSE PMT 2000", "topic": "Calculus in Kinematics", "text": "s = 3t³ + 7t² + 14t + 8. Acceleration at t = 1 s is:", "options": ["10 m/s²", "16 m/s²", "25 m/s²", "32 m/s²"], "answer": 4, "formula": "a = 18t + 14", "solution": "18(1) + 14 = <b>32 m/s²</b>."},
+{"id": 82, "type": "mcq", "exam": "RPET 2002", "topic": "Calculus in Kinematics", "text": "Starting from rest, a = 2(t − 1). Velocity at t = 5 s is:", "options": ["15 m/s", "25 m/s", "5 m/s", "None"], "answer": 1, "formula": "v = ∫₀⁵ 2(t−1) dt", "solution": "[t² − 2t]₀⁵ = 25 − 10 = <b>15 m/s</b>."},
+{"id": 83, "type": "mcq", "exam": "MNR/MP PET", "topic": "Calculus in Kinematics", "text": "x = 2 − 5t + 6t². Initial velocity is:", "options": ["−5 m/s", "6 m/s", "−3 m/s", "3 m/s"], "answer": 1, "formula": "v(0) = dx/dt|₀", "solution": "<b>−5 m/s</b>."},
+{"id": 84, "type": "mcq", "exam": "Pb PET 2001", "topic": "Calculus in Kinematics", "text": "Displacement is proportional to t³. Acceleration depends on time as:", "options": ["a ∝ t²", "a ∝ 2t", "a ∝ t³", "a ∝ 6t"], "answer": 4, "formula": "s = kt³ ⇒ a = 6kt", "solution": "<b>a ∝ 6t</b>."},
+{"id": 85, "type": "mcq", "exam": "NCERT Exemplar", "topic": "Calculus in Kinematics", "text": "x = (t − 2)². Distance covered in first 4 seconds is:", "options": ["4 m", "8 m", "12 m", "16 m"], "answer": 2, "formula": "Turns around at t = 2 s", "solution": "x(0)=4 → x(2)=0 → x(4)=4 ⇒ Distance = 4 + 4 = <b>8 m</b>."},
+{"id": 86, "type": "mcq", "exam": "CBSE PMT 2012", "topic": "Calculus in Kinematics", "text": "x = 8 + 12t − t³. Retardation when velocity becomes zero is:", "options": ["24 m/s²", "Zero", "6 m/s²", "12 m/s²"], "answer": 4, "formula": "v = 0 at t = 2 s; a = −6t", "solution": "|a| = 6(2) = <b>12 m/s²</b>."},
+{"id": 87, "type": "mcq", "exam": "AMU Engg 2012", "topic": "Calculus in Kinematics", "text": "S = 6t + 3t². Velocity after 2 seconds is:", "options": ["6", "12", "18", "24"], "answer": 3, "formula": "v = 6 + 6t", "solution": "6 + 12 = <b>18 m/s</b>."},
+{"id": 88, "type": "mcq", "exam": "MP PMT 1993", "topic": "Motion Under Gravity", "text": "Two bodies dropped from heights a and b. Ratio of times taken is:", "options": ["a : b", "b : a", "√a : √b", "a² : b²"], "answer": 3, "formula": "t = √(2h/g)", "solution": "<b>√a : √b</b>."},
+{"id": 89, "type": "mcq", "exam": "NCERT 1981", "topic": "Motion Under Gravity", "text": "Object projected upwards at 100 m/s strikes ground after (approx):", "options": ["10 s", "20 s", "15 s", "5 s"], "answer": 2, "formula": "T = 2u/g", "solution": "200 / 10 = <b>20 s</b>."},
+{"id": 90, "type": "mcq", "exam": "NCERT 1981", "topic": "Motion Under Gravity", "text": "Body released from height h takes t s to reach ground. Position from ground after t/2 s is:", "options": ["h/2", "h/4", "Depends on mass", "3h/4"], "answer": 4, "formula": "Falls h/4 in t/2 s", "solution": "Height from ground = h − h/4 = <b>3h/4</b>."},
+{"id": 91, "type": "mcq", "exam": "Kerala PET 2010", "topic": "Motion Under Gravity", "text": "Free fall of an object (in vacuum) is a case of motion with:", "options": ["Uniform velocity", "Uniform acceleration", "Variable acceleration", "Constant momentum"], "answer": 2, "formula": "a = g = constant", "solution": "<b>Uniform acceleration</b>."},
+{"id": 92, "type": "mcq", "exam": "MP PET/Kerala", "topic": "Motion Under Gravity", "text": "Distances covered in 1st, 2nd, and 3rd second of free fall are in ratio:", "options": ["1 : 3 : 5", "1 : 2 : 3", "1 : 4 : 9", "1 : 5 : 6"], "answer": 1, "formula": "Galileo's odd-number law", "solution": "<b>1 : 3 : 5</b>."},
+{"id": 93, "type": "mcq", "exam": "CBSE PMT 1996", "topic": "Motion Under Gravity", "text": "Dropped from h, body hits ground at 3 km/h. Another thrown down from h at 4 km/h hits at:", "options": ["3 km/h", "4 km/h", "5 km/h", "12 km/h"], "answer": 3, "formula": "v = √(u² + 2gh)", "solution": "√(4² + 3²) = <b>5 km/h</b>."},
+{"id": 94, "type": "mcq", "exam": "AFMC 1999", "topic": "Motion Under Gravity", "text": "Stone thrown upward at 4.9 m/s from a bridge hits water after 2 s. Height of bridge is:", "options": ["4.9 m", "9.8 m", "19.8 m", "24.7 m"], "answer": 2, "formula": "−H = 4.9(2) − 4.9(4)", "solution": "H = <b>9.8 m</b>."},
+{"id": 95, "type": "mcq", "exam": "AMU Engg 1999", "topic": "Motion Under Gravity", "text": "Stone shot upward at 20 m/s from a 200 m tower strikes ground at (approx):", "options": ["60 m/s", "65 m/s", "70 m/s", "75 m/s"], "answer": 2, "formula": "v = √(20² + 2×10×200)", "solution": "√4400 = 66.3 ≈ <b>65 m/s</b>."},
+{"id": 96, "type": "mcq", "exam": "BHU 1999", "topic": "Motion Under Gravity", "text": "Freely falling body has velocity v after falling h. Total distance to fall for velocity 2v is:", "options": ["2h", "4h", "6h", "8h"], "answer": 2, "formula": "h ∝ v²", "solution": "(2v/v)² h = <b>4h</b>."},
+{"id": 97, "type": "mcq", "exam": "AIIMS 1999", "topic": "Motion Under Gravity", "text": "Speed of a body on returning to the point from which it was projected upwards with u is:", "options": ["v = 0", "v = 2u", "v = 0.5u", "v = u"], "answer": 4, "formula": "v² = u² + 2a(0)", "solution": "<b>v = u</b>."},
+{"id": 98, "type": "mcq", "exam": "KCET 1999", "topic": "Motion Under Gravity", "text": "Body projected vertically up returns in 4 s (g = 10 m/s²). Value of u is:", "options": ["5 m/s", "10 m/s", "15 m/s", "20 m/s"], "answer": 4, "formula": "T = 2u/g", "solution": "u = 10×4/2 = <b>20 m/s</b>."},
+{"id": 99, "type": "mcq", "exam": "RPMT 1999", "topic": "Motion Under Gravity", "text": "Ratio of times taken to fall freely through heights h₁ and h₂ is:", "options": ["h₁ : h₂", "√h₁ : √h₂", "h₁ : 2h₂", "2h₁ : h₂"], "answer": 2, "formula": "t ∝ √h", "solution": "<b>√h₁ : √h₂</b>."},
+{"id": 100, "type": "mcq", "exam": "Pb PMT 2000", "topic": "Motion Under Gravity", "text": "Body thrown up reaches 100 m in 5 s. Time to reach ground from maximum height is:", "options": ["1.2 s", "5 s", "10 s", "25 s"], "answer": 2, "formula": "t_descent = t_ascent", "solution": "<b>5 s</b>."},
+{"id": 101, "type": "mcq", "exam": "CBSE PMT 2001", "topic": "Motion Under Gravity", "text": "Velocity at half of maximum height is 10 m/s (g = 10 m/s²). Maximum height is:", "options": ["8 m", "10 m", "12 m", "16 m"], "answer": 2, "formula": "10² = 2g(H/2) = gH", "solution": "H = 100/10 = <b>10 m</b>."},
+{"id": 102, "type": "mcq", "exam": "KCET 2001", "topic": "Motion Under Gravity", "text": "Body thrown up reaches 20 m. Another with double mass and double speed reaches:", "options": ["200 m", "16 m", "80 m", "40 m"], "answer": 3, "formula": "H ∝ u² (independent of m)", "solution": "20 × 2² = <b>80 m</b>."},
+{"id": 103, "type": "mcq", "exam": "AIIMS 2002", "topic": "Motion Under Gravity", "text": "Three masses m₁, m₂, m₃ fall from rest from same point O along three smooth paths. Ratio of speeds at ground:", "options": ["m₁ : m₂ : m₃", "m₁ : 2m₂ : 3m₃", "1 : 1 : 1", "1/m₁ : 1/m₂ : 1/m₃"], "answer": 3, "formula": "v = √(2gh)", "solution": "Independent of mass & path ⇒ <b>1 : 1 : 1</b>."},
+{"id": 104, "type": "mcq", "exam": "AIEEE 2002", "topic": "Motion Under Gravity", "text": "From top of building, A is thrown up with V and B thrown down with V. At ground:", "options": ["v_A > v_B", "v_B > v_A", "Both strike with same velocity", "None"], "answer": 3, "formula": "v² = (±V)² + 2gh", "solution": "<b>Both strike with same velocity</b>."}
+];
+// ==================== STATE & STORAGE ====================
+const STORAGE_KEY = "kpp18_msl_v1";
+const MISTAKE_KEY = "kpp18_msl_mistakes_v1";
+
+let state = {
+  started: false,
+  submitted: false,
+  currentIdx: 0,
+  stopwatch: false,
+  numNeg: 0,
+  totalDurationSec: 90 * 60,
+  elapsedSec: 0,
+  fontSize: 16,
+  // status: 'not-visited' | 'not-answered' | 'answered' | 'marked' | 'ans-marked'
+  statuses: QUESTIONS.map(() => "not-visited"),
+  responses: QUESTIONS.map(() => null),
+  times: QUESTIONS.map(() => 0) // cumulative seconds per question
+};
+
+let timerInterval = null;
+let currentFilter = "all";
+let mistakeTags = JSON.parse(localStorage.getItem(MISTAKE_KEY) || "{}");
+
+// Check saved session on load
+(function init() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.started && !parsed.submitted) {
+        document.getElementById("btn-resume").classList.remove("hidden");
+        document.getElementById("btn-reset-save").classList.remove("hidden");
+      }
+    } catch (e) {}
+  }
+})();
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function clearSavedSession() {
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById("btn-resume").classList.add("hidden");
+  document.getElementById("btn-reset-save").classList.add("hidden");
+}
+
+function formatTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+// ==================== START / RESUME TEST ====================
+function startTest(resume) {
+  if (resume) {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) state = saved;
+  } else {
+    const mins = parseInt(document.getElementById("cfg-time").value, 10) || 90;
+    state = {
+      started: true,
+      submitted: false,
+      currentIdx: 0,
+      stopwatch: document.getElementById("cfg-stopwatch").checked,
+      numNeg: parseInt(document.getElementById("cfg-num-neg").value, 10) || 0,
+      totalDurationSec: mins * 60,
+      elapsedSec: 0,
+      fontSize: 16,
+      statuses: QUESTIONS.map(() => "not-visited"),
+      responses: QUESTIONS.map(() => null),
+      times: QUESTIONS.map(() => 0)
+    };
+    state.statuses[0] = "not-answered";
+    saveState();
+  }
+
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("test-screen").classList.remove("hidden");
+  document.getElementById("timer-label").textContent = state.stopwatch ? "Elapsed" : "Time Left";
+  document.documentElement.style.setProperty("--q-font-size", state.fontSize + "px");
+
+  // Keep palette hidden by default on phones, docked open on laptops
+  if (window.innerWidth <= 860) {
+    document.getElementById("palette-pane").classList.add("collapsed");
+    document.getElementById("palette-backdrop").classList.remove("show");
+  } else {
+    document.getElementById("palette-pane").classList.remove("collapsed");
+    document.getElementById("palette-backdrop").classList.remove("show");
+  }
+
+  buildPalette();
+  renderQuestion();
+  startClock();
+}
+
+function startClock() {
+  if (timerInterval) clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    if (state.submitted) return;
+    state.elapsedSec++;
+    state.times[state.currentIdx]++;
+    updateTimerDisplay();
+    if (state.elapsedSec % 3 === 0) saveState();
+    if (!state.stopwatch && state.elapsedSec >= state.totalDurationSec) {
+      clearInterval(timerInterval);
+      finalizeTest();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mainEl = document.getElementById("main-timer");
+  const box = document.getElementById("timer-box");
+  if (state.stopwatch) {
+    mainEl.textContent = formatTime(state.elapsedSec);
+    box.classList.remove("low-time");
+  } else {
+    const left = Math.max(0, state.totalDurationSec - state.elapsedSec);
+    mainEl.textContent = formatTime(left);
+    if (left <= 180) box.classList.add("low-time");
+    else box.classList.remove("low-time");
+  }
+  document.getElementById("q-time-lbl").textContent = "⏱ " + formatTime(state.times[state.currentIdx]);
+}
+
+// ==================== RENDER QUESTION & PALETTE ====================
+function buildPalette() {
+  const grid = document.getElementById("palette-grid");
+  grid.innerHTML = "";
+  QUESTIONS.forEach((q, i) => {
+    const btn = document.createElement("button");
+    btn.className = `nta-btn st-${state.statuses[i]}` + (i === state.currentIdx ? " current-q" : "");
+    btn.textContent = q.id;
+    btn.title = `Q${q.id} (${q.type === "mcq" ? "MCQ" : "Numerical"})`;
+    btn.onclick = () => jumpTo(i);
+    grid.appendChild(btn);
+  });
+  updatePaletteCounts();
+}
+
+function updatePaletteCounts() {
+  let ans = 0, notAns = 0, notVis = 0, marked = 0, ansMarked = 0;
+  state.statuses.forEach(s => {
+    if (s === "answered") ans++;
+    else if (s === "not-answered") notAns++;
+    else if (s === "not-visited") notVis++;
+    else if (s === "marked") marked++;
+    else if (s === "ans-marked") ansMarked++;
+  });
+  document.getElementById("cnt-ans").textContent = ans;
+  document.getElementById("cnt-not-ans").textContent = notAns;
+  document.getElementById("cnt-not-vis").textContent = notVis;
+  document.getElementById("cnt-marked").textContent = marked;
+  document.getElementById("cnt-ans-marked").textContent = ansMarked;
+}
+
+function renderQuestion() {
+  const idx = state.currentIdx;
+  const q = QUESTIONS[idx];
+  if (state.statuses[idx] === "not-visited") {
+    state.statuses[idx] = "not-answered";
+  }
+
+  document.getElementById("q-number-lbl").textContent = `Question ${q.id} of ${QUESTIONS.length}`;
+  document.getElementById("q-type-badge").textContent = q.type === "mcq" ? "Single Choice MCQ" : (q.type === "mmcq" ? "Multi-Correct MCQ" : "Numerical Input");
+  document.getElementById("q-topic-badge").textContent = q.topic;
+  document.getElementById("q-marks-lbl").textContent = (q.type === "mcq" || q.type === "mmcq")
+    ? "Marks: +4 / −1"
+    : `Marks: +4 / ${state.numNeg === -1 ? "−1" : "0"}`;
+  document.getElementById("q-time-lbl").textContent = "⏱ " + formatTime(state.times[idx]);
+
+  const examTag = q.exam ? `<span class="q-exam-tag">${q.exam}</span>` : "";
+  document.getElementById("q-text").innerHTML = q.text + examTag;
+
+  const diagEl = document.getElementById("q-diagram");
+  if (q.svg) {
+    diagEl.innerHTML = q.svg;
+    diagEl.classList.remove("hidden");
+  } else {
+    diagEl.innerHTML = "";
+    diagEl.classList.add("hidden");
+  }
+
+  const inter = document.getElementById("q-interaction");
+  inter.innerHTML = "";
+
+  if (q.type === "mcq" || q.type === "mmcq") {
+    const list = document.createElement("div");
+    list.className = "options-list";
+    if (q.type === "mmcq") {
+      const hint = document.createElement("div");
+      hint.style.cssText = "font-size:12.5px; color:var(--amber); margin-bottom:4px; font-weight:600;";
+      hint.textContent = "Multiple Correct: Select ALL correct options.";
+      list.appendChild(hint);
+    }
+    const letters = ["A", "B", "C", "D"];
+    const curArr = Array.isArray(state.responses[idx]) ? state.responses[idx] : [];
+    q.options.forEach((opt, oi) => {
+      const optNum = oi + 1;
+      const isSel = q.type === "mmcq" ? curArr.includes(optNum) : state.responses[idx] === optNum;
+      const card = document.createElement("div");
+      card.className = "opt-card" + (isSel ? " selected" : "");
+      card.onclick = () => q.type === "mmcq" ? toggleMultiOption(optNum) : selectOption(optNum);
+      card.innerHTML = `<div class="opt-radio" style="${q.type === 'mmcq' ? 'border-radius:6px;' : ''}">${letters[oi]}</div><div>${opt}</div>`;
+      list.appendChild(card);
+    });
+    inter.appendChild(list);
+  } else {
+    const curVal = state.responses[idx] !== null ? state.responses[idx] : "";
+    inter.innerHTML = `
+      <div class="num-wrap">
+        <div class="num-label">Type your numerical answer (or use keypad):</div>
+        <input type="text" id="num-input" class="num-input" value="${curVal}" placeholder="Enter value..." autocomplete="off">
+        <div class="keypad">
+          <button class="kp-btn" onclick="kpPress('7')">7</button>
+          <button class="kp-btn" onclick="kpPress('8')">8</button>
+          <button class="kp-btn" onclick="kpPress('9')">9</button>
+          <button class="kp-btn" onclick="kpPress('4')">4</button>
+          <button class="kp-btn" onclick="kpPress('5')">5</button>
+          <button class="kp-btn" onclick="kpPress('6')">6</button>
+          <button class="kp-btn" onclick="kpPress('1')">1</button>
+          <button class="kp-btn" onclick="kpPress('2')">2</button>
+          <button class="kp-btn" onclick="kpPress('3')">3</button>
+          <button class="kp-btn" onclick="kpPress('-')">−</button>
+          <button class="kp-btn" onclick="kpPress('0')">0</button>
+          <button class="kp-btn" onclick="kpPress('.')">.</button>
+          <button class="kp-btn kp-act" onclick="kpBack()" style="grid-column: span 2;">⌫ Backspace</button>
+          <button class="kp-btn kp-clear" onclick="kpClear()">Clear</button>
+        </div>
+      </div>
+    `;
+    const inp = document.getElementById("num-input");
+    inp.addEventListener("input", () => {
+      const cleaned = inp.value.replace(/[^0-9.\-]/g, "");
+      inp.value = cleaned;
+      state.responses[idx] = cleaned === "" ? null : cleaned;
+      saveState();
+    });
+  }
+
+  document.getElementById("q-scroll-area").scrollTop = 0;
+  buildPalette();
+  saveState();
+}
+
+function selectOption(optNum) {
+  state.responses[state.currentIdx] = optNum;
+  renderQuestion();
+}
+function toggleMultiOption(optNum) {
+  let cur = Array.isArray(state.responses[state.currentIdx]) ? [...state.responses[state.currentIdx]] : [];
+  if (cur.includes(optNum)) cur = cur.filter(x => x !== optNum);
+  else cur.push(optNum);
+  cur.sort((a, b) => a - b);
+  state.responses[state.currentIdx] = cur.length ? cur : null;
+  renderQuestion();
+}
+
+function kpPress(ch) {
+  const inp = document.getElementById("num-input");
+  if (!inp) return;
+  if (ch === "." && inp.value.includes(".")) return;
+  if (ch === "-" && inp.value.length > 0) return;
+  inp.value += ch;
+  state.responses[state.currentIdx] = inp.value;
+  saveState();
+}
+function kpBack() {
+  const inp = document.getElementById("num-input");
+  if (!inp) return;
+  inp.value = inp.value.slice(0, -1);
+  state.responses[state.currentIdx] = inp.value === "" ? null : inp.value;
+  saveState();
+}
+function kpClear() {
+  const inp = document.getElementById("num-input");
+  if (!inp) return;
+  inp.value = "";
+  state.responses[state.currentIdx] = null;
+  saveState();
+}
+
+// ==================== NTA BUTTON ACTIONS ====================
+function hasResponse(idx) {
+  const r = state.responses[idx];
+  if (Array.isArray(r)) return r.length > 0;
+  return r !== null && String(r).trim() !== "";
+}
+
+function saveAndNext() {
+  const i = state.currentIdx;
+  state.statuses[i] = hasResponse(i) ? "answered" : "not-answered";
+  if (i < QUESTIONS.length - 1) state.currentIdx++;
+  renderQuestion();
+}
+
+function saveAndMark() {
+  const i = state.currentIdx;
+  state.statuses[i] = hasResponse(i) ? "ans-marked" : "marked";
+  if (i < QUESTIONS.length - 1) state.currentIdx++;
+  renderQuestion();
+}
+
+function markAndNext() {
+  const i = state.currentIdx;
+  state.statuses[i] = hasResponse(i) ? "ans-marked" : "marked";
+  if (i < QUESTIONS.length - 1) state.currentIdx++;
+  renderQuestion();
+}
+
+function clearResponse() {
+  const i = state.currentIdx;
+  state.responses[i] = null;
+  state.statuses[i] = "not-answered";
+  renderQuestion();
+}
+
+function goPrev() {
+  if (state.currentIdx > 0) {
+    state.currentIdx--;
+    renderQuestion();
+  }
+}
+
+function jumpTo(idx) {
+  state.currentIdx = idx;
+  renderQuestion();
+  if (window.innerWidth <= 860) closePalette();
+}
+
+function changeFont(delta) {
+  state.fontSize = Math.min(22, Math.max(13, state.fontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", state.fontSize + "px");
+}
+
+function togglePalette() {
+  const pane = document.getElementById("palette-pane");
+  const bd = document.getElementById("palette-backdrop");
+  const isNowCollapsed = pane.classList.toggle("collapsed");
+  if (window.innerWidth <= 860) {
+    if (!isNowCollapsed) bd.classList.add("show");
+    else bd.classList.remove("show");
+  } else {
+    bd.classList.remove("show");
+  }
+}
+
+function closePalette() {
+  document.getElementById("palette-pane").classList.add("collapsed");
+  document.getElementById("palette-backdrop").classList.remove("show");
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+// Keyboard Shortcuts
+document.addEventListener("keydown", (e) => {
+  if (!state.started || state.submitted) return;
+  if (!document.getElementById("submit-modal").classList.contains("hidden")) return;
+  const q = QUESTIONS[state.currentIdx];
+  const activeTag = document.activeElement.tagName;
+  if (q.type === "mcq" && ["1", "2", "3", "4"].includes(e.key)) {
+    selectOption(parseInt(e.key, 10));
+  } else if (e.key === "Enter" && activeTag !== "BUTTON") {
+    e.preventDefault();
+    saveAndNext();
+  } else if ((e.key === "m" || e.key === "M") && activeTag !== "INPUT") {
+    markAndNext();
+  }
+});
+
+// ==================== SUBMIT MODAL & EVALUATION ====================
+function openSubmitModal() {
+  let ans = 0, notAns = 0, marked = 0, notVis = 0;
+  state.statuses.forEach((s, i) => {
+    if (s === "answered" || s === "ans-marked") ans++;
+    else if (s === "marked") marked++;
+    else if (s === "not-answered") notAns++;
+    else notVis++;
+  });
+  document.getElementById("m-total").textContent = QUESTIONS.length;
+  document.getElementById("m-ans").textContent = ans;
+  document.getElementById("m-not-ans").textContent = notAns;
+  document.getElementById("m-marked").textContent = marked;
+  document.getElementById("m-not-vis").textContent = notVis;
+  document.getElementById("submit-modal").classList.remove("hidden");
+}
+
+function closeSubmitModal() {
+  document.getElementById("submit-modal").classList.add("hidden");
+}
+
+function isCorrectResponse(q, resp) {
+  if (resp === null) return false;
+  if (q.type === "mmcq") {
+    if (!Array.isArray(resp) || !Array.isArray(q.answer)) return false;
+    if (resp.length !== q.answer.length) return false;
+    const a = [...resp].sort((x,y)=>x-y);
+    const b = [...q.answer].sort((x,y)=>x-y);
+    return a.every((v, i) => v === b[i]);
+  }
+  if (String(resp).trim() === "") return false;
+  if (q.type === "mcq") return Number(resp) === q.answer;
+  const userNum = parseFloat(String(resp).trim());
+  const trueNum = parseFloat(q.answer);
+  if (isNaN(userNum)) return false;
+  return Math.abs(userNum - trueNum) < 0.05;
+}
+
+function finalizeTest() {
+  closeSubmitModal();
+  if (timerInterval) clearInterval(timerInterval);
+  state.submitted = true;
+  localStorage.removeItem(STORAGE_KEY);
+
+  document.getElementById("test-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+  renderDashboard();
+}
+
+function retakeTest() {
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("start-screen").classList.remove("hidden");
+  clearSavedSession();
+}
+
+// ==================== ANALYTICS DASHBOARD ====================
+function renderDashboard() {
+  const FAST_LIMIT = 90; // seconds
+  let score = 0, correct = 0, wrong = 0, unattempted = 0;
+  const maxMarks = QUESTIONS.length * 4;
+
+  const evals = QUESTIONS.map((q, i) => {
+    const resp = state.responses[i];
+    const attempted = hasResponse(i);
+    const ok = attempted && isCorrectResponse(q, resp);
+    let marks = 0;
+    if (attempted) {
+      if (ok) { marks = 4; correct++; }
+      else { marks = q.type === "mcq" ? -1 : state.numNeg; wrong++; }
+    } else {
+      unattempted++;
+    }
+    score += marks;
+    const t = state.times[i];
+    let quad = "unattempted";
+    if (attempted) {
+      if (ok && t <= FAST_LIMIT) quad = "fc";
+      else if (ok && t > FAST_LIMIT) quad = "sc";
+      else if (!ok && t <= FAST_LIMIT) quad = "fw";
+      else quad = "sw";
+    }
+    return { q, i, resp, attempted, ok, marks, t, quad, marked: state.statuses[i] === "marked" || state.statuses[i] === "ans-marked" };
+  });
+
+  const attemptedTotal = correct + wrong;
+  const accuracy = attemptedTotal > 0 ? Math.round((correct / attemptedTotal) * 100) : 0;
+  const pct = Math.round((score / maxMarks) * 100);
+  const avgTime = Math.round(state.elapsedSec / QUESTIONS.length);
+
+  // 1. Scoreboard
+  document.getElementById("score-grid").innerHTML = `
+    <div class="score-card"><div class="sc-lbl">Total Score</div><div class="sc-val" style="color:var(--accent);">${score} / ${maxMarks}</div><div class="sc-sub">${pct}% of max marks</div></div>
+    <div class="score-card"><div class="sc-lbl">Accuracy</div><div class="sc-val" style="color:${accuracy >= 75 ? 'var(--green)' : accuracy >= 50 ? 'var(--amber)' : 'var(--red)'};">${accuracy}%</div><div class="sc-sub">${correct} correct out of ${attemptedTotal} attempted</div></div>
+    <div class="score-card"><div class="sc-lbl">Correct / Wrong / Skip</div><div class="sc-val"><span style="color:var(--green);">${correct}</span> / <span style="color:var(--red);">${wrong}</span> / <span style="color:var(--text-muted);">${unattempted}</span></div><div class="sc-sub">Total 104 questions</div></div>
+    <div class="score-card"><div class="sc-lbl">Total Time Taken</div><div class="sc-val">${formatTime(state.elapsedSec)}</div><div class="sc-sub">Avg ${avgTime}s per question</div></div>
+  `;
+
+  // 2. 4-Quadrant Matrix
+  const quads = { fc: [], sc: [], fw: [], sw: [] };
+  evals.forEach(e => { if (quads[e.quad]) quads[e.quad].push(e); });
+
+  const makeChips = arr => arr.length === 0
+    ? `<span style="font-size:12px; color:var(--text-muted);">None</span>`
+    : arr.map(e => `<button class="q-chip" onclick="jumpToReview(${e.q.id})">Q${e.q.id} (${e.t}s)</button>`).join("");
+
+  document.getElementById("quad-grid").innerHTML = `
+    <div class="quad-box q-fc">
+      <div class="quad-title">⚡ Fast &amp; Correct (${quads.fc.length})</div>
+      <div class="quad-desc">Strong concepts + exam speed. Keep it locked!</div>
+      <div class="q-chips">${makeChips(quads.fc)}</div>
+    </div>
+    <div class="quad-box q-sc">
+      <div class="quad-title">🐢 Slow &amp; Correct (${quads.sc.length})</div>
+      <div class="quad-desc">Concept clear, but took &gt;90s. Build calculation speed.</div>
+      <div class="q-chips">${makeChips(quads.sc)}</div>
+    </div>
+    <div class="quad-box q-fw">
+      <div class="quad-title">⚠️ Fast &amp; Wrong (${quads.fw.length})</div>
+      <div class="quad-desc">Silly mistakes, unit errors, or impulsive guessing.</div>
+      <div class="q-chips">${makeChips(quads.fw)}</div>
+    </div>
+    <div class="quad-box q-sw">
+      <div class="quad-title">🔥 Slow &amp; Wrong (${quads.sw.length})</div>
+      <div class="quad-desc">Ego traps / concept gaps. Highest rank-killer bucket.</div>
+      <div class="q-chips">${makeChips(quads.sw)}</div>
+    </div>
+  `;
+
+  // 3. Sub-Topic Breakdown
+  const topics = {};
+  evals.forEach(e => {
+    const t = e.q.topic;
+    if (!topics[t]) topics[t] = { total: 0, correct: 0, wrong: 0, time: 0 };
+    topics[t].total++;
+    topics[t].time += e.t;
+    if (e.ok) topics[t].correct++;
+    else if (e.attempted) topics[t].wrong++;
+  });
+
+  const topicArr = Object.entries(topics).map(([name, d]) => ({
+    name,
+    ...d,
+    acc: Math.round((d.correct / d.total) * 100),
+    avgT: Math.round(d.time / d.total)
+  })).sort((a, b) => a.acc - b.acc);
+
+  document.getElementById("topic-table").innerHTML = `
+    <thead>
+      <tr><th>Sub-Topic</th><th>Questions</th><th>Correct</th><th>Wrong</th><th>Avg Time</th><th>Mastery</th></tr>
+    </thead>
+    <tbody>
+      ${topicArr.map(t => {
+        const col = t.acc >= 75 ? "var(--green)" : t.acc >= 45 ? "var(--amber)" : "var(--red)";
+        return `<tr>
+          <td><b>${t.name}</b></td>
+          <td>${t.total}</td>
+          <td style="color:var(--green);">${t.correct}</td>
+          <td style="color:var(--red);">${t.wrong}</td>
+          <td>${t.avgT}s</td>
+          <td><span class="bar-track"><span class="bar-fill" style="width:${t.acc}%; background:${col};"></span></span><b>${t.acc}%</b></td>
+        </tr>`;
+      }).join("")}
+    </tbody>
+  `;
+
+  const strongTopics = topicArr.filter(t => t.acc >= 70);
+  const weakTopics = topicArr.filter(t => t.acc < 60);
+
+  document.getElementById("sw-grid").innerHTML = `
+    <div class="sw-card">
+      <h3 style="color:var(--green);">✅ Strong Concepts</h3>
+      <ul>${strongTopics.length ? strongTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% mastery (${t.correct}/${t.total})</li>`).join("") : "<li>No topic crossed 70% yet — revise core Motion in a Straight Line & Graphs notes and re-attempt.</li>"}</ul>
+    </div>
+    <div class="sw-card">
+      <h3 style="color:var(--red);">🎯 Weak Points to Fix First</h3>
+      <ul>${weakTopics.length ? weakTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% (${t.correct}/${t.total}, avg ${t.avgT}s)</li>`).join("") : "<li>Solid all-round performance across all Motion in a Straight Line sub-topics!</li>"}</ul>
+    </div>
+  `;
+
+  // 4. Personalized Guidance
+  const tips = [];
+  if (weakTopics.length > 0) {
+    tips.push(`<b>Priority Revision:</b> Focus first on <b>${weakTopics.slice(0, 2).map(t => t.name).join(" & ")}</b>. Re-solve the wrong/skipped questions in these topics without looking at the solution.`);
+  }
+  if (quads.fw.length >= 2) {
+    tips.push(`<b>Cut Silly / Unit Errors (${quads.fw.length} Fast &amp; Wrong):</b> In Kinematics graphs, 90% of fast mistakes come from confusing <i>x–t</i> vs <i>v–t</i> axes or distance (sum of |area|) vs displacement (signed area). Always check the Y-axis label first.`);
+  }
+  if (quads.sw.length >= 1) {
+    tips.push(`<b>Avoid Ego Traps (${quads.sw.length} Slow &amp; Wrong):</b> You spent &gt;90s on Q${quads.sw.map(e => e.q.id).join(", Q")} and still lost marks. In real NEET/JEE, mark and skip if no clean equation forms within 60 seconds.`);
+  }
+  if (quads.sc.length >= 2) {
+    tips.push(`<b>Speed Upgrade (${quads.sc.length} Slow &amp; Correct):</b> Your concepts are right—use slope = derivative and area = integral directly on graphs to shave 20–30 seconds per question.`);
+  }
+  if (unattempted >= 5) {
+    tips.push(`<b>Attempt Rate:</b> You skipped ${unattempted} questions. Do a rapid Round 1 of direct conceptual &amp; single-step graph MCQs in under 5 minutes to bank easy marks first.`);
+  }
+  if (tips.length === 0) {
+    tips.push(`<b>Top-Tier Kinematics Execution:</b> High accuracy with controlled timing. Re-attempt this KPP in 20 minutes next week to push into AIIMS/top-rank speed.`);
+  }
+  document.getElementById("guidance-list").innerHTML = tips.map(t => `<li class="guidance-item">${t}</li>`).join("");
+
+  // 5. Filterable Solutions
+  window._evals = evals;
+  renderFilterBar();
+  renderReviewList();
+}
+
+function renderFilterBar() {
+  const evals = window._evals;
+  const counts = {
+    all: evals.length,
+    wrong: evals.filter(e => e.attempted && !e.ok).length,
+    unattempted: evals.filter(e => !e.attempted).length,
+    correct: evals.filter(e => e.ok).length,
+    marked: evals.filter(e => e.marked).length,
+    traps: evals.filter(e => e.t > 90).length
+  };
+  const tabs = [
+    ["all", `All (${counts.all})`],
+    ["wrong", `Wrong (${counts.wrong})`],
+    ["unattempted", `Unattempted (${counts.unattempted})`],
+    ["correct", `Correct (${counts.correct})`],
+    ["marked", `Marked (${counts.marked})`],
+    ["traps", `Time Traps >90s (${counts.traps})`]
+  ];
+  document.getElementById("filter-bar").innerHTML = tabs.map(([k, lbl]) =>
+    `<button class="filter-btn ${currentFilter === k ? "active" : ""}" onclick="setFilter('${k}')">${lbl}</button>`
+  ).join("");
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  renderFilterBar();
+  renderReviewList();
+}
+
+function jumpToReview(qId) {
+  currentFilter = "all";
+  renderFilterBar();
+  renderReviewList();
+  const el = document.getElementById("rev-q-" + qId);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function toggleMistakeTag(qId, tag) {
+  if (mistakeTags[qId] === tag) delete mistakeTags[qId];
+  else mistakeTags[qId] = tag;
+  localStorage.setItem(MISTAKE_KEY, JSON.stringify(mistakeTags));
+  renderReviewList();
+}
+
+function renderReviewList() {
+  const letters = ["", "A", "B", "C", "D"];
+  let list = window._evals;
+  if (currentFilter === "wrong") list = list.filter(e => e.attempted && !e.ok);
+  else if (currentFilter === "unattempted") list = list.filter(e => !e.attempted);
+  else if (currentFilter === "correct") list = list.filter(e => e.ok);
+  else if (currentFilter === "marked") list = list.filter(e => e.marked);
+  else if (currentFilter === "traps") list = list.filter(e => e.t > 90);
+
+  if (list.length === 0) {
+    document.getElementById("review-list").innerHTML = `<div style="color:var(--text-muted); padding:16px;">No questions in this filter.</div>`;
+    return;
+  }
+
+  const mOptions = ["Silly Error", "Concept Gap", "Formula Forgot", "Calculation / Unit"];
+
+  document.getElementById("review-list").innerHTML = list.map(e => {
+    const q = e.q;
+    const statusBadge = !e.attempted
+      ? `<span class="badge badge-amber">Unattempted (0)</span>`
+      : e.ok
+        ? `<span class="badge badge-green">Correct (+4)</span>`
+        : `<span class="badge badge-red">Wrong (${e.marks})</span>`;
+
+    const userAnsText = !e.attempted
+      ? `<span style="color:var(--text-muted);">Not Attempted</span>`
+      : q.type === "mmcq"
+        ? `Options ${e.resp.map(n => letters[n]).join(", ")}`
+        : q.type === "mcq"
+          ? `Option ${letters[e.resp]} (${q.options[e.resp - 1]})`
+          : `<b>${e.resp}</b>`;
+
+    const corrAnsText = q.type === "mmcq"
+      ? `Options ${q.answer.map(n => letters[n]).join(", ")}`
+      : q.type === "mcq"
+        ? `Option ${letters[q.answer]} (${q.options[q.answer - 1]})`
+        : `<b>${q.answer}</b>`;
+
+    const curTag = mistakeTags[q.id] || "";
+
+    return `
+      <div class="rev-card" id="rev-q-${q.id}">
+        <div class="rev-top">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <b style="font-size:16px; color:var(--text-bright);">Q${q.id}.</b>
+            ${statusBadge}
+            <span class="badge badge-purple">${q.topic}</span>
+            ${q.exam ? `<span class="badge badge-blue">${q.exam}</span>` : ""}
+          </div>
+          <span style="font-size:13px; color:var(--accent); font-weight:700;">⏱ Time: ${e.t}s</span>
+        </div>
+
+        <div class="q-text" style="margin-bottom:10px; font-size:15px;">${q.text}</div>
+        ${q.svg ? `<div class="q-diagram">${q.svg}</div>` : ""}
+
+        <div class="rev-ans-row">
+          <div><span style="color:var(--text-muted);">Your Answer:</span> ${userAnsText}</div>
+          <div><span style="color:var(--text-muted);">Correct Answer:</span> <span style="color:var(--green);">${corrAnsText}</span></div>
+        </div>
+
+        <div class="sol-box">
+          <div class="formula-pill">Key Concept: ${q.formula}</div>
+          <div>${q.solution}</div>
+        </div>
+
+        <div class="mistake-row">
+          <span>Tag Mistake:</span>
+          ${mOptions.map(m => `<button class="mtag-btn ${curTag === m ? "active" : ""}" onclick="toggleMistakeTag(${q.id}, '${m}')">${m}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+</script>
+<script data-goatcounter="https://likhith.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
