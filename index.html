@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saleem Sir KPP CBT Portal | Yakeen 2.0 2027</title>
+<style>
+  :root {
+    --bg-main: #0b1120;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --bg-card-hover: #263449;
+    --border: #2e3d54;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-bright: #f8fafc;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.14);
+    --purple: #a855f7;
+    --purple-bg: rgba(168, 85, 247, 0.16);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  .wrap {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 26px 16px 60px;
+  }
+
+  /* Header / Hero */
+  .hero {
+    background: linear-gradient(145deg, #111827 0%, #0f172a 60%, #172554 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .pill-blue { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+  .pill-green { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+  .pill-purple { background: var(--purple-bg); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
+  .pill-amber { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+
+  .hero h1 {
+    font-size: clamp(22px, 4vw, 30px);
+    color: var(--text-bright);
+    margin: 8px 0 4px;
+    letter-spacing: -0.01em;
+  }
+  .hero p {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 650px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .stat-box {
+    background: rgba(11, 17, 32, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+  }
+  .stat-box .lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-box .val { font-size: 20px; font-weight: 800; color: var(--text-bright); margin-top: 2px; }
+
+  /* Controls: Search & Chapter Filters */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .search-wrap {
+    position: relative;
+  }
+  .search-input {
+    width: 100%;
+    background: var(--bg-panel);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px 12px 42px;
+    font-size: 15px;
+    color: var(--text-bright);
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 16px;
+    pointer-events: none;
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip:hover { background: var(--bg-card); color: var(--text-bright); }
+  .chip.active {
+    background: var(--accent);
+    color: #0b1120;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Chapter Sections */
+  .chapter-block {
+    margin-bottom: 28px;
+  }
+  .chapter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-head h2 {
+    font-size: 18px;
+    color: var(--text-bright);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chapter-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .kpp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
+  .kpp-card {
+    background: var(--bg-panel);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .kpp-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    background: #151f33;
+  }
+
+  .kpp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .kpp-num {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 11px;
+    border-radius: 8px;
+    letter-spacing: 0.03em;
+  }
+  .kpp-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 4px;
+  }
+  .kpp-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .kpp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .meta-tag {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-weight: 600;
+  }
+
+  .btn-start {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: rgba(56, 189, 248, 0.15);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.15s ease;
+  }
+  .kpp-card:hover .btn-start {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--bg-panel);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    color: var(--text-muted);
+  }
+
+  .footer-note {
+    margin-top: 34px;
+    padding: 14px 16px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 12px;
+    font-size: 13px;
+    color: #fde68a;
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 16px 12px 48px; }
+    .hero { padding: 18px 16px; }
+    .kpp-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <span class="pill pill-blue">YAKEEN 2.0 2027 • PHYSICS BY SALEEM BHAIYA</span>
+        <h1>NTA CBT Mode — KPP Practice Portal</h1>
+        <p>Eye-care dark mode CBT tests with per-question timer, 4-quadrant analytics, weak-point guidance &amp; 1-tap mistake sheet.</p>
+      </div>
+      <span class="pill pill-green">🌙 Dark Mode • Phone &amp; Laptop</span>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="lbl">KPPs Available</div>
+        <div class="val" id="stat-kpps">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="lbl">Chapters</div>
+        <div class="val" id="stat-chapters">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="lbl">Total Questions</div>
+        <div class="val" id="stat-qs">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" class="search-input" placeholder="Search by KPP number or chapter (e.g. 47, Fluids, Thermal)...">
+    </div>
+    <div class="filter-chips" id="chapter-filters"></div>
+  </div>
+
+  <div id="portal-content"></div>
+
+  <div class="footer-note">
+    ⚠️ Strictly for our Telegram study group members only. Do not share these links outside the group.
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// HOW TO ADD A NEW KPP (Takes 10 seconds inside GitHub Edit):
+// Just copy one { ... }, block below and paste it inside the KPPS list!
+// Make sure "file" matches the exact filename you uploaded to GitHub.
+// =========================================================================
+const KPPS = [
+  {
+    kppNo: 47,
+    chapter: "Fluids",
+    title: "Fluid Statics, Continuity & Bernoulli",
+    questions: 23,
+    timeMin: 25,
+    marks: 92,
+    file: "kpp47fluids.html",
+    storageKey: "kpp47_fluids_offline_v1",
+    isNew: true
+  },
+  {
+    kppNo: 46,
+    chapter: "Thermal Properties of Matter",
+    title: "Calorimetry, Heating Curves & Phase Change",
+    questions: 20,
+    timeMin: 30,
+    marks: 80,
+    file: "kpp46thermal.html",
+    storageKey: "kpp46_thermal_offline_v1",
+    isNew: true
+  }
+  // Example for your next upload:
+  // ,{
+  //   kppNo: 48,
+  //   chapter: "Fluids",
+  //   title: "Surface Tension & Viscosity",
+  //   questions: 20,
+  //   timeMin: 25,
+  //   marks: 80,
+  //   file: "kpp48surface.html",
+  //   storageKey: "kpp48_surface_offline_v1",
+  //   isNew: true
+  // }
+];
+
+let selectedChapter = "All";
+let searchQuery = "";
+
+function hasSavedProgress(key) {
+  if (!key) return false;
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    return !!(data && data.started && !data.submitted);
+  } catch (e) { return false; }
+}
+
+function renderStats() {
+  const chapters = new Set(KPPS.map(k => k.chapter));
+  const totalQs = KPPS.reduce((acc, k) => acc + k.questions, 0);
+  document.getElementById("stat-kpps").textContent = KPPS.length;
+  document.getElementById("stat-chapters").textContent = chapters.size;
+  document.getElementById("stat-qs").textContent = totalQs;
+}
+
+function renderFilters() {
+  const chapters = ["All", ...Array.from(new Set(KPPS.map(k => k.chapter)))];
+  const container = document.getElementById("chapter-filters");
+  container.innerHTML = chapters.map(ch => `
+    <button class="chip ${selectedChapter === ch ? "active" : ""}" onclick="setChapter('${ch.replace(/'/g, "\\'")}')">
+      ${ch === "All" ? "All Chapters" : ch}
+    </button>
+  `).join("");
+}
+
+function setChapter(ch) {
+  selectedChapter = ch;
+  renderFilters();
+  renderPortal();
+}
+
+function renderPortal() {
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = KPPS.filter(item => {
+    const matchChapter = selectedChapter === "All" || item.chapter === selectedChapter;
+    const matchSearch = !q ||
+      String(item.kppNo).includes(q) ||
+      ("kpp " + item.kppNo).includes(q) ||
+      ("kpp" + item.kppNo).includes(q) ||
+      item.chapter.toLowerCase().includes(q) ||
+      item.title.toLowerCase().includes(q);
+    return matchChapter && matchSearch;
+  });
+
+  const host = document.getElementById("portal-content");
+  if (filtered.length === 0) {
+    host.innerHTML = `<div class="empty-state">No KPPs found for "<b>${searchQuery}</b>". Try searching a KPP number like 46 or 47.</div>`;
+    return;
+  }
+
+  // Group by chapter
+  const grouped = {};
+  filtered.forEach(item => {
+    if (!grouped[item.chapter]) grouped[item.chapter] = [];
+    grouped[item.chapter].push(item);
+  });
+
+  // Sort KPPs inside each chapter by KPP number descending (latest first)
+  Object.values(grouped).forEach(arr => arr.sort((a, b) => b.kppNo - a.kppNo));
+
+  host.innerHTML = Object.entries(grouped).map(([chapter, items]) => `
+    <section class="chapter-block">
+      <div class="chapter-head">
+        <h2>📘 ${chapter}</h2>
+        <span class="chapter-count">${items.length} ${items.length === 1 ? "KPP" : "KPPs"}</span>
+      </div>
+      <div class="kpp-grid">
+        ${items.map(item => {
+          const inProgress = hasSavedProgress(item.storageKey);
+          return `
+            <a class="kpp-card" href="${item.file}">
+              <div>
+                <div class="kpp-top">
+                  <span class="kpp-num">KPP ${item.kppNo}</span>
+                  ${inProgress
+                    ? `<span class="pill pill-amber">Resume Saved</span>`
+                    : item.isNew
+                      ? `<span class="pill pill-purple">Latest</span>`
+                      : ``}
+                </div>
+                <div class="kpp-title">${item.title}</div>
+                <div class="kpp-sub">${item.chapter}</div>
+              </div>
+              <div>
+                <div class="kpp-meta" style="margin-bottom:12px;">
+                  <span class="meta-tag">📝 ${item.questions} Qs</span>
+                  <span class="meta-tag">⏱ ${item.timeMin} min</span>
+                  <span class="meta-tag">🎯 ${item.marks} Marks</span>
+                </div>
+                <div class="btn-start">${inProgress ? "Continue Test →" : "Open CBT Test →"}</div>
+              </div>
+            </a>
+          `;
+        }).join("")}
+      </div>
+    </section>
+  `).join("");
+}
+
+document.getElementById("search-input").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderPortal();
+});
+
+renderStats();
+renderFilters();
+renderPortal();
+</script>
+<script data-goatcounter="https://likhith.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
