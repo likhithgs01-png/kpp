@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPP 24: Newton's Laws of Motion | NTA CBT Mode</title>
+<style>
+  :root {
+    --bg-main: #0b1120;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --bg-card-hover: #263449;
+    --border: #2e3d54;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-bright: #f8fafc;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.14);
+    --purple: #a855f7;
+    --purple-bg: rgba(168, 85, 247, 0.16);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --grey: #475569;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.15s ease;
+  }
+
+  /* Math Typography (100% Offline, No CDN) */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 0.92em;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 1px; }
+  .frac .den { padding: 1px 4px 0; }
+  .sqrt-wrap { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 2px; }
+  .sqrt-rad { font-size: 1.15em; line-height: 1; margin-right: 1px; }
+  .sqrt-body { border-top: 1.5px solid currentColor; padding: 0 3px; line-height: 1.25; }
+  .math { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 1.05em; letter-spacing: 0.01em; }
+  sup, sub { font-size: 0.72em; line-height: 0; }
+
+  /* Group Brand & Credit */
+  .group-brand-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 4px 11px 4px 5px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text-bright);
+    flex-shrink: 0;
+  }
+  .group-logo-sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--accent);
+    background: #fff;
+  }
+  .group-name-sm {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text-bright);
+    letter-spacing: 0.02em;
+  }
+  .page-credit {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(148, 163, 184, 0.38);
+    margin-top: 20px;
+    padding: 6px 0;
+    letter-spacing: 0.04em;
+    user-select: none;
+  }
+  .page-credit b { color: inherit; font-weight: 600; }
+  .test-credit-bar {
+    background: #090e1a;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 10.5px;
+    color: rgba(148, 163, 184, 0.35);
+    padding: 3px 10px;
+    user-select: none;
+  }
+  .test-credit-bar b { color: inherit; font-weight: 600; }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .badge-blue { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3); }
+  .badge-purple { background: var(--purple-bg); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
+  .badge-green { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+  .badge-red { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .badge-amber { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+
+  /* ================= START SCREEN ================= */
+  #start-screen {
+    max-width: 920px;
+    margin: 32px auto;
+    padding: 0 18px 40px;
+  }
+  .start-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+  }
+  .start-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+  .start-title h1 { font-size: 26px; color: var(--text-bright); margin-bottom: 4px; }
+  .start-title p { color: var(--text-muted); font-size: 14px; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .meta-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .meta-box .lbl { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .meta-box .val { font-size: 19px; font-weight: 700; color: var(--text-bright); margin-top: 2px; }
+
+  .config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .config-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .config-item label { display: block; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+  .config-item input[type="number"], .config-item select {
+    width: 100%;
+    background: var(--bg-panel);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .toggle-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--text-muted); }
+  .toggle-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+  .legend-box {
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+  .legend-box h3 { font-size: 14px; color: var(--text-bright); margin-bottom: 12px; }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 10px; }
+
+  .start-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(37,99,235,0.35);
+  }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .btn-secondary:hover { background: var(--bg-card-hover); }
+
+  /* ================= NTA PALETTE SHAPES ================= */
+  .nta-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    position: relative;
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .st-not-visited {
+    background: #334155;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    border-radius: 6px;
+  }
+  .st-not-answered {
+    background: #dc2626;
+    color: #fff;
+    border-radius: 6px 6px 14px 14px;
+  }
+  .st-answered {
+    background: #16a34a;
+    color: #fff;
+    border-radius: 14px 14px 6px 6px;
+  }
+  .st-marked {
+    background: #9333ea;
+    color: #fff;
+    border-radius: 50%;
+  }
+  .st-ans-marked {
+    background: #9333ea;
+    color: #fff;
+    border-radius: 50%;
+  }
+  .st-ans-marked::after {
+    content: "✓";
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 15px;
+    height: 15px;
+    background: #22c55e;
+    color: #052e16;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #0b1120;
+  }
+  .nta-btn.current-q {
+    box-shadow: 0 0 0 2.5px #38bdf8, 0 0 12px rgba(56,189,248,0.65);
+    transform: scale(1.06);
+  }
+
+  /* ================= CBT TEST SCREEN ================= */
+  #test-screen {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  .top-bar {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    z-index: 20;
+  }
+  .top-left { display: flex; align-items: center; gap: 12px; }
+  .brand-pill {
+    background: linear-gradient(135deg, #0284c7, #6366f1);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.04em;
+  }
+  .top-title { font-weight: 700; font-size: 15px; color: var(--text-bright); }
+  .top-sub { font-size: 12px; color: var(--text-muted); }
+
+  .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .timer-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-box.low-time { border-color: var(--red); background: var(--red-bg); color: #fca5a5; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+  .timer-val { font-size: 17px; font-weight: 800; color: var(--text-bright); }
+  .tool-btn {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tool-btn:hover { background: var(--bg-card-hover); }
+  .btn-submit-top {
+    background: #16a34a;
+    color: #fff;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .btn-submit-top:hover { background: #15803d; }
+
+  .cbt-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+  }
+  .q-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .q-header {
+    background: rgba(17, 24, 39, 0.85);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-num-title { font-size: 16px; font-weight: 700; color: var(--text-bright); display: flex; align-items: center; gap: 10px; }
+  .q-meta-right { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-muted); }
+  .q-timer-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 26px 28px;
+    font-size: var(--q-font-size);
+  }
+  .q-text {
+    color: var(--text-bright);
+    margin-bottom: 18px;
+    max-width: 860px;
+  }
+  .q-exam-tag {
+    display: inline-block;
+    font-size: 12px;
+    color: #93c5fd;
+    background: rgba(59,130,246,0.14);
+    border: 1px solid rgba(59,130,246,0.3);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .q-diagram {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 14px 0 20px;
+    max-width: 480px;
+    display: flex;
+    justify-content: center;
+  }
+  .q-diagram svg { max-width: 100%; height: auto; }
+
+  /* MCQ Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 760px;
+  }
+  .opt-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-card:hover { background: var(--bg-card-hover); border-color: #475569; }
+  .opt-card.selected {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(56,189,248,0.4);
+  }
+  .opt-radio {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .opt-card.selected .opt-radio {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b1120;
+  }
+
+  /* Numerical Input & Virtual Keypad */
+  .num-wrap {
+    max-width: 360px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .num-label { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+  .num-input {
+    width: 100%;
+    background: #0b1120;
+    border: 2px solid var(--accent-dark);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  .num-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .kp-btn {
+    background: var(--bg-card);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .kp-btn:hover { background: var(--bg-card-hover); }
+  .kp-btn.kp-act { background: #334155; font-size: 13px; }
+  .kp-btn.kp-clear { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.35); }
+
+  /* Bottom Action Bar */
+  .q-footer {
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-nta {
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .btn-save { background: #16a34a; color: #fff; }
+  .btn-save:hover { background: #15803d; }
+  .btn-save-mark { background: #d97706; color: #fff; }
+  .btn-save-mark:hover { background: #b45309; }
+  .btn-mark { background: #9333ea; color: #fff; }
+  .btn-mark:hover { background: #7e22ce; }
+  .btn-clear { background: var(--bg-card); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .btn-clear:hover { background: var(--red-bg); }
+  .btn-nav { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
+  .btn-nav:hover { background: var(--bg-card-hover); }
+
+  /* Prominent Top Questions Button */
+  .btn-qgrid-top {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-qgrid-top:hover { background: rgba(56, 189, 248, 0.26); color: #e0f2fe; }
+
+  /* Mobile Backdrop for Palette Drawer */
+  .palette-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    z-index: 70;
+    backdrop-filter: blur(2px);
+  }
+  .palette-backdrop.show { display: block; }
+
+  /* Right Question Palette */
+  .palette-pane {
+    width: 310px;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, width 0.2s ease;
+    flex-shrink: 0;
+  }
+  .palette-pane.collapsed { width: 0; overflow: hidden; border-left: none; }
+  .palette-drawer-head {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    background: #0f172a;
+    border-bottom: 1px solid var(--border);
+  }
+  .palette-drawer-head span { font-size: 15px; font-weight: 700; color: var(--text-bright); }
+  .btn-close-drawer {
+    background: var(--bg-card);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .btn-close-drawer:hover { background: var(--red-bg); color: #fca5a5; border-color: var(--red); }
+  .palette-stats {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .p-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+  }
+  .p-stat .nta-btn { width: 24px; height: 24px; font-size: 11px; }
+  .palette-title {
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-bright);
+    background: rgba(30,41,59,0.5);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+  }
+  .palette-grid {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    overflow-y: auto;
+    align-content: start;
+    flex: 1;
+  }
+  .palette-footer {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 480px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+  }
+  .modal-card h2 { font-size: 20px; color: var(--text-bright); margin-bottom: 10px; }
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 14px;
+  }
+  .summary-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .summary-table td:last-child { text-align: right; font-weight: 700; color: var(--text-bright); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  /* ================= ANALYTICS DASHBOARD ================= */
+  #result-screen {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+  .res-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .res-header h1 { font-size: 25px; color: var(--text-bright); }
+  .res-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .score-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .score-card .sc-lbl { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .score-card .sc-val { font-size: 28px; font-weight: 800; color: var(--text-bright); margin-top: 4px; }
+  .score-card .sc-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .dash-section {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .dash-section h2 {
+    font-size: 17px;
+    color: var(--text-bright);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* 4-Quadrant Matrix */
+  .quad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .quad-box {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 14px;
+    border-left: 4px solid var(--grey);
+  }
+  .q-fc { border-left-color: var(--green); }
+  .q-sc { border-left-color: var(--accent); }
+  .q-fw { border-left-color: var(--amber); }
+  .q-sw { border-left-color: var(--red); }
+  .quad-title { font-size: 14px; font-weight: 700; color: var(--text-bright); margin-bottom: 4px; }
+  .quad-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .q-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .q-chip {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .q-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Sub-topic Table */
+  .topic-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .topic-table th, .topic-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  .topic-table th { color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
+  .bar-track { width: 120px; height: 8px; background: #0b1120; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .sw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .sw-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .sw-card h3 { font-size: 14px; margin-bottom: 8px; }
+  .sw-card ul { padding-left: 18px; font-size: 13px; color: var(--text-main); }
+  .sw-card li { margin-bottom: 5px; }
+
+  /* Guidance */
+  .guidance-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .guidance-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+
+  /* Solution Review Cards */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .filter-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .filter-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+
+  .rev-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .rev-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rev-ans-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 12px 0;
+    padding: 10px 14px;
+    background: var(--bg-panel);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .sol-box {
+    background: rgba(11, 17, 32, 0.75);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .sol-box .formula-pill {
+    display: inline-block;
+    background: rgba(56,189,248,0.12);
+    color: #7dd3fc;
+    border: 1px solid rgba(56,189,248,0.3);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .mistake-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .mtag-btn {
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  .mtag-btn.active { background: var(--red-bg); color: #fca5a5; border-color: var(--red); font-weight: 700; }
+
+  @media (max-width: 860px) {
+    #test-screen { height: 100dvh; }
+    .top-bar { padding: 8px 12px; gap: 8px; }
+    .top-left { gap: 8px; flex: 1 1 auto; min-width: 0; }
+    .top-title { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-sub { display: none; }
+    .brand-pill { font-size: 11px; padding: 4px 7px; }
+    .top-right { width: 100%; justify-content: space-between; gap: 6px; }
+    .timer-box { padding: 5px 9px; gap: 5px; }
+    .timer-val { font-size: 14px; }
+    .btn-qgrid-top { padding: 6px 10px; font-size: 12px; }
+    .btn-submit-top { padding: 6px 11px; font-size: 12px; }
+    .hide-mobile { display: none !important; }
+
+    /* Palette becomes a clean slide-over drawer, CLOSED by default on phone */
+    .palette-pane {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(88vw, 340px) !important;
+      z-index: 80;
+      box-shadow: -12px 0 35px rgba(0,0,0,0.75);
+      transform: translateX(0);
+      border-left: 1px solid var(--border);
+    }
+    .palette-pane.collapsed {
+      width: min(88vw, 340px) !important;
+      transform: translateX(105%);
+      pointer-events: none;
+    }
+    .palette-drawer-head { display: flex; }
+
+    .q-header { padding: 8px 14px; }
+    .q-num-title { font-size: 14px; gap: 6px; }
+    .q-scroll { padding: 14px 14px 22px; }
+    .q-footer { padding: 10px 12px; gap: 8px; }
+    .footer-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-nta { padding: 9px 8px; font-size: 12px; text-align: center; }
+    .btn-save { grid-column: span 2; }
+  }
+
+  @media print {
+    body { background: #fff !important; color: #111 !important; }
+    #start-screen, #test-screen, .res-actions, .filter-bar, .mistake-row { display: none !important; }
+    .dash-section, .score-card, .rev-card, .sol-box, .quad-box, .sw-card {
+      background: #fff !important;
+      color: #111 !important;
+      border: 1px solid #cbd5e1 !important;
+      break-inside: avoid;
+    }
+    .sc-val, h1, h2, h3, .q-text { color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== START SCREEN ==================== -->
+<div id="start-screen">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+    <div class="group-brand-sm">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABgcFCAABBAMC/8QAPxAAAgEDAwIDBgEKBQMFAAAAAQIDBAURAAYHEiETMUEIFCJRYXGBFSMkMkJSgpGhsRYlMzRyU2KDF3OSosH/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQIDBP/EACQRAAICAgIBAwUAAAAAAAAAAAABAhEhMQMSUUFx8AQTYaGx/9oADAMBAAIRAxEAPwC13nrNZ89bA9BoEaAJ+evoIfM4A1x368Wnb9qkul6uFNQUcX68879Kg/IfM/QZOq38k85cj7rrBauDNqXGut8mYjffyc0nVL+0Iy35tABj4mye/ppZeg7RuvUsrcayhttvnuFxrIKSjp0Mk088gSONR5szHsBqN2nunbG7aKSt2xfLfeKeJ/DlekmD9DeeGHmPxHf00koeNeV96+zTdNmb8vKx7mmuXvVJLVVQm64kKssUzpnsW68Yzj4fQYHr7IvCu6OLqq+XTdFbRia4wx08VJSTGVQqt1dbtgDPoAM4BPz1JRYExIR5Y+x15tTnuUkIP1GvfWaLYEdPJJTjM6dK/vDuP56xJlbBB1IkZ7eh9DqEultnhBqbWPiHdqfPZv8Aj8j9PI/TVKQV4O8EHWj9NQtpvMNWuASHBwynsQR5gj0OpZXDDtqkSdnmQND/ACTvKz7B2lU7hvUuI4h0xRBsPPIR2Rf7k+gBOiOME+Xc+g+uq11cS84+0PJQ1OZ9mbP+OWM/qVUvVhVPzDupJ/7I8euhK8vSMuWbVRjt/Gzp2HsO+8xXKn5D5YMv5Ff85ZtugskRiPdZJB5hD5hfN/NjggGxFHSQ0dLFR0dPHTU8KhI4YowiRqP2Qo7AD5DQndae4bj3bXWRb1cbRarbSQNKttkEM9TLN1kZlwWRFVOwTBJPngAaEdscGpYONt37Kpt8XyVNxzGVa2QDxaXy7D4vjLYw5yvUPlqHKzWEFBUhwdgcEYOsOlTa9oVXE2wqSa0bqvt0itPhCqpbhUCSCpjaRVk6EIJib4iV6WwMYOc6azgByuc4JGpLNHvrQ1s61nvpkmxrDrNZoGBfINpmp1bclrU+PAOqsiUf60Y/b/5KP5j7a1tm+Q3GmSRHByM9jo0Pl6fiNJG6xvszkCa2R5S31P6TRjPYIx7p/C2R9saaYNWMXlm//wCF+M77ekfomhpGWFvlI/wL/InP4aCPZD26LPxBS3WVP0y/1Elxmc+ZQnoiH4Kuf4jrh9tSuek4bWFDgVVwiRvqFR2/uBpocb0aUHHu3KGMAJBaaVBj/wBpdaSxx+7OWOfqG/CS+fo5JpBbeVqcN2ivlpaMH5z0z9QH3Mcrf/HRXkar57aP5YtNq2fvSy3CWiqLNdSokyTHE0ihkkZfI94mU/MMR66L6Tkfe1JTpR3riLclZdCvwT2SSGe31Pbs6Ss4ManscMMgH11n1xZ097dBNyTIKwWLbaZL3e6ReKAfKngPjSn7fAq/xal943KptG1bxeaSGGeooaGerSKUkI5jRn6SR3GenGRpAcW1u797e1PdLnuhYKM7WoZYPcqKoMkNMZAEWEv2EjdTylz5Fk7dlGrA7qtUl82xdbLHVCka4UctJ4/h+J4YkQoW6cjJAJx389KqCMuwAbV5Ulu1tuNVLDYWWjS24qYrg8dO01WQGgJdSwdARggFXLKuVOcTO8OQ7ZaRQSWusoq6I32nttxJEhMKSNIhZOkYZg8TLgdQyGHmNRFw4qqK5HqbluhGqkt9DbopY7csUaU1LUpUDqXxCWZmjUFiwCjqwBknX3TcfRRVX5b/AMW0yUJvVNemSKBUpDJE0pZh+dKI0hlHWy4BKA9OSSQeQnXf2zPcxVtuW3JB7k1eZJHKAU6y+E0hyBgLIQhz3DdiBrouG89r2+SSOtvdLA0UzwSBg+I3QordRC4UAyRgscKC4Ge+hVOKLRXWyzwXi4tc46GquM5ZIhGlXDWs8jwuAxygdkcHPcxrrgvfFJu20aHatLvWp92oqOSlrfFiE5qJ3kSX3h1WRcS5Qj4uodLtgA4OgBi2u/Wi61tZRW6viqZ6KRoqlUDYjdWKsvURgkMCpwTggg4Ol97R1ATtm332IfnbdVhGYefhy9j/APYL/PRRtTaM1k3Veb690WT8q4aalp6bwIWk62bxmXrYGXpIQsoXqCgtlu+vHmmnFTxZuJCMlKTxV+hRlb/80hx2L/22aSSp4cimRcinucTN9AySL/cjTS4zrY7lxztuviOUntNK4P8A4lB/qDqL5r28+6eKNwWaFOupkpDLTqPMyxkSKPxK4/HQX7Hm5kvXEkNod/0uxTvSOpPfwmJeI/bBZf4dbSzx+zOVPrzv8r+DN37te1bz2jcNs3hGajrY+ksmOuNgcpIuf2lYAj+R7HVXavdHOOwN003C1puttutU6RxWisalDT+7uG6GV2OECKjZ6w3R0HBYAat9gHtqm3FldXX325LxXXEsZoLhcYlDHPRHDFLEij5AKB/PUQNeRaa2Ne2cY784+4zFNxvd7VUbxrLgtdea25KSlaArZiUsDgZYYLEE/ESQW7TvCvKtZuu5V20t42M7c3nbP91RFsxzKAMvHnJ8iDjJ7EEEjOGp6aR/NsNPbOc+Nb7SOsVxqJJqSXHnLEkkXQD8/wDVkUfRzoiuzpi5Z/ah2XpQ66yWKKkmmmZFiSNmdnx0gAEnOe2MaqbcRV27hy9bPEGNve4Um56WfA8ExT+HmlHpkVQlfp+S6sLeNy7hj5Al2pZ7Ja60JaFuayVNc8LSZmMXh4EbAHIyGPbv3187Y5Cst9ooat0W20xpGmqGraqFGppknaB6d06urqEisOoDobGASTjUGoI3zk7cNBeN2mit1nlo7AtV4dtaYrVzxR06SRVCKuWaJixyQOkIOxLAgy3C9ZDW7k35PHerfeHkuVFI1XRRLHFNmhi+JQCcjIYdWTnp88g6LLlu3bdFTSzJebRNUrRmphgFwgR54+hnXpLMB0sFOGJ6fM5wDrpp77Zlgj8atoKKX3RamSB6mINDH0hiTg4wAfMdsdx2OgCWOhHmOdYOLtxyN60LRj7sQo/vojguVDU2z8p0tXDU0fQzrNC4dWAyDgjz7gj79tLL2mLwKLYEFr6ume5VSKVHn0R/G39ekfjoAaqMQ3bt8tVZuzScCe0Kbt0OmzdzZ8XpGViVmy34xOeoD9xtWi9dDnJey7RyDtGp29dwU6vzlPUKuXp5R+rIv9iPUEjWsXWHpmPLxuSTjtaCinmjngSWKRJY5FDI6NlXUjIIPqCO+dVN5YqpuMfa0h3Tt/btVejcaD3+toacEyMHjkjnkjwD3AjD9wRnOcA9pLjbkK+cLX5eNuUI5RZ0P+WXRFZ0hjz2wfN4ft8UZyCMdgQe0NXRbd39xtzJQTLV2ekqDQ1tRTP1oYJclXDL2IKtMB9QB66XVxdCXIuSF+qOqT2qOOPdf0e3boqLgRgUAt6rJ1fuli/T+Iz9tc/Gu2t5cjcq0vLO/rY9jt9sjKbfs8metc5xI4IBGCS2SAWbpwAqjL4pRQ1Ajr6YU0wlRZI6mNVJkUjKsGHcggg5zrpPnn11N+DWr2Btz23uL/1EbdlnudohVrQttEFXSSyFcTGXxMq657nHT27Dz0MRcUXa11lPUWLc0MTx0yRTy1FM3i1UjVrVc7l42BjEjOwHRgqMYOmwWxrNTZQp9tcT19p29crTPdrVVGp2uNvwTe4uGjAeobxWyxzn3g/CCP1R318wcQiOouRqpLBc4q6AZ9+oJXkil90jpnVWWUYiZY8j9tckA+RDZz2xpRbu5Nrtw7hl2FxKYLnfB2uN6Px0NmTyLsw7SS+fSgyM/PBAdgTO0TWJW02wvys95eyMaq9VzZPSXdnpqQse7yYIZmb4isYLd5NJrl3cB3ryW0FDL4tvt36JTsDkOQcyOPu3YfRRov5AvFs4x2UOPtq1U9ReqwNLca6R+qoLS95J5W9ZpPT91fsuhninazh0qZo8E4x28hoSAsz29dY2e2D3HrrPXWj8/TWlEkJvTbW3N5WZrNui3RVdMTlGb4Wib95HHdG+o8/XOq8bz4H5K2paLnbuOL7DuLbdwUipsFzKr1DzBUHCdYIBDoY2yAdWekVWXBGdRtVHcqZS1tqgh/6Uq9cZ/DzH4EaWaE4Rb7VkqZxNyryPw5DHtrkDZ17ksUTdMaz07JJSg/8ARlI6GTzPQTj90jy08Ld7S/D9XGrS7grKFz5pU22YEfigYf10Yy7xudApjum3Kh4/2noZhIp+6Ng/1OoC733ii6j/AD7bVNK3r75t8MQfuFP99S35EotaZw13tI8M00RkbdrSgekduqCf6oNDU/tO228zmh452Dundtc3ZCtP4MOfqR1sB9wNTqXTgu1v4tDsy2tKvceDtxSf5so16VvLzR0/um1dmVAXGENSVgiH/jjz/caWDVJ1kgP8F8ycnoX5M3DBsvbTDqlsVkcCeZPPpmmycD55Zv8AiNbvW+9q7CsC7J4lttKhjyrVcK9UUbeRYMe80n/ccgfXy1G3mLkHfLeHfLg8NCx/2dOvhQj7qO7fxE6I9pcb0lAEeSMO48yRp02IB9kbMrbjXG5XVpZ5pnMjvISzMxOSzE+Z07tv2aKihVVQDA13W21w0qBUQAD6ak40x9tVVEn/2Q==" alt="BishwasMedDiaries" class="group-logo-sm">
+      <span class="group-name-sm">BishwasMedDiaries</span>
+    </div>
+    <a href="index.html" style="font-size:12.5px; color:var(--accent); text-decoration:none; font-weight:600;">← All KPPs</a>
+  </div>
+  <div class="start-card">
+    <div class="start-header">
+      <div class="start-title">
+        <span class="badge badge-blue" style="margin-bottom:8px;">YAKEEN 2.0 2027 • OFFLINE CBT MODE</span>
+        <h1>KPP 24: Newton's Laws of Motion (By Saleem Bhaiya)</h1>
+        <p>Exact 26-question NTA NEET/JEE CBT Simulator • Pulleys, Constraints & Tension • Phone & Laptop Ready</p>
+      </div>
+      <span class="badge badge-green">Zero Internet Required</span>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <div class="lbl">Total Questions</div>
+        <div class="val">26 (22 MCQ + 4 Num)</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Official KPP Time</div>
+        <div class="val">60 Minutes</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Maximum Marks</div>
+        <div class="val">104 Marks</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Marking Scheme</div>
+        <div class="val">+4 / −1 (MCQ)</div>
+      </div>
+    </div>
+
+    <div class="config-grid">
+      <div class="config-item">
+        <label for="cfg-time">Test Duration (Minutes)</label>
+        <input type="number" id="cfg-time" value="60" min="5" max="180">
+        <div class="toggle-row">
+          <input type="checkbox" id="cfg-stopwatch">
+          <span>Stopwatch Mode (count up, no auto-submit)</span>
+        </div>
+      </div>
+      <div class="config-item">
+        <label for="cfg-num-neg">Numerical Question Marking</label>
+        <select id="cfg-num-neg">
+          <option value="0">+4 Correct / 0 Wrong (Standard JEE Numerical)</option>
+          <option value="-1">+4 Correct / −1 Wrong (Strict NTA Negative)</option>
+        </select>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">
+          Keyboard shortcuts: <b>1–4</b> select option, <b>Enter</b> Save &amp; Next, <b>M</b> Mark for Review.
+        </div>
+      </div>
+    </div>
+
+    <div class="legend-box">
+      <h3>NTA Question Palette Status Legend</h3>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="nta-btn st-not-visited">1</span> Not Visited yet</div>
+        <div class="legend-item"><span class="nta-btn st-not-answered">2</span> Visited, Not Answered</div>
+        <div class="legend-item"><span class="nta-btn st-answered">3</span> Answered (Evaluated)</div>
+        <div class="legend-item"><span class="nta-btn st-marked">4</span> Marked for Review</div>
+        <div class="legend-item"><span class="nta-btn st-ans-marked">5</span> Answered &amp; Marked (Evaluated)</div>
+      </div>
+    </div>
+
+    <div class="start-actions">
+      <button class="btn-primary" onclick="startTest(false)">Start KPP 24 Test</button>
+      <button class="btn-secondary hidden" id="btn-resume" onclick="startTest(true)">Resume Saved Session</button>
+      <button class="btn-secondary hidden" id="btn-reset-save" onclick="clearSavedSession()">Clear Saved Data</button>
+    </div>
+  </div>
+  <div class="page-credit">by likhith</div>
+</div>
+
+<!-- ==================== TEST SCREEN ==================== -->
+<div id="test-screen" class="hidden">
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="group-brand-sm">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABgcFCAABBAMC/8QAPxAAAgEDAwIDBgEKBQMFAAAAAQIDBAURAAYHEiETMUEIFCJRYXGBFSMkMkJSgpGhsRYlMzRyU2KDF3OSosH/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQIDBP/EACQRAAICAgIBAwUAAAAAAAAAAAABAhEhMQMSUUFx8AQTYaGx/9oADAMBAAIRAxEAPwC13nrNZ89bA9BoEaAJ+evoIfM4A1x368Wnb9qkul6uFNQUcX68879Kg/IfM/QZOq38k85cj7rrBauDNqXGut8mYjffyc0nVL+0Iy35tABj4mye/ppZeg7RuvUsrcayhttvnuFxrIKSjp0Mk088gSONR5szHsBqN2nunbG7aKSt2xfLfeKeJ/DlekmD9DeeGHmPxHf00koeNeV96+zTdNmb8vKx7mmuXvVJLVVQm64kKssUzpnsW68Yzj4fQYHr7IvCu6OLqq+XTdFbRia4wx08VJSTGVQqt1dbtgDPoAM4BPz1JRYExIR5Y+x15tTnuUkIP1GvfWaLYEdPJJTjM6dK/vDuP56xJlbBB1IkZ7eh9DqEultnhBqbWPiHdqfPZv8Aj8j9PI/TVKQV4O8EHWj9NQtpvMNWuASHBwynsQR5gj0OpZXDDtqkSdnmQND/ACTvKz7B2lU7hvUuI4h0xRBsPPIR2Rf7k+gBOiOME+Xc+g+uq11cS84+0PJQ1OZ9mbP+OWM/qVUvVhVPzDupJ/7I8euhK8vSMuWbVRjt/Gzp2HsO+8xXKn5D5YMv5Ff85ZtugskRiPdZJB5hD5hfN/NjggGxFHSQ0dLFR0dPHTU8KhI4YowiRqP2Qo7AD5DQndae4bj3bXWRb1cbRarbSQNKttkEM9TLN1kZlwWRFVOwTBJPngAaEdscGpYONt37Kpt8XyVNxzGVa2QDxaXy7D4vjLYw5yvUPlqHKzWEFBUhwdgcEYOsOlTa9oVXE2wqSa0bqvt0itPhCqpbhUCSCpjaRVk6EIJib4iV6WwMYOc6azgByuc4JGpLNHvrQ1s61nvpkmxrDrNZoGBfINpmp1bclrU+PAOqsiUf60Y/b/5KP5j7a1tm+Q3GmSRHByM9jo0Pl6fiNJG6xvszkCa2R5S31P6TRjPYIx7p/C2R9saaYNWMXlm//wCF+M77ekfomhpGWFvlI/wL/InP4aCPZD26LPxBS3WVP0y/1Elxmc+ZQnoiH4Kuf4jrh9tSuek4bWFDgVVwiRvqFR2/uBpocb0aUHHu3KGMAJBaaVBj/wBpdaSxx+7OWOfqG/CS+fo5JpBbeVqcN2ivlpaMH5z0z9QH3Mcrf/HRXkar57aP5YtNq2fvSy3CWiqLNdSokyTHE0ihkkZfI94mU/MMR66L6Tkfe1JTpR3riLclZdCvwT2SSGe31Pbs6Ss4ManscMMgH11n1xZ097dBNyTIKwWLbaZL3e6ReKAfKngPjSn7fAq/xal943KptG1bxeaSGGeooaGerSKUkI5jRn6SR3GenGRpAcW1u797e1PdLnuhYKM7WoZYPcqKoMkNMZAEWEv2EjdTylz5Fk7dlGrA7qtUl82xdbLHVCka4UctJ4/h+J4YkQoW6cjJAJx389KqCMuwAbV5Ulu1tuNVLDYWWjS24qYrg8dO01WQGgJdSwdARggFXLKuVOcTO8OQ7ZaRQSWusoq6I32nttxJEhMKSNIhZOkYZg8TLgdQyGHmNRFw4qqK5HqbluhGqkt9DbopY7csUaU1LUpUDqXxCWZmjUFiwCjqwBknX3TcfRRVX5b/AMW0yUJvVNemSKBUpDJE0pZh+dKI0hlHWy4BKA9OSSQeQnXf2zPcxVtuW3JB7k1eZJHKAU6y+E0hyBgLIQhz3DdiBrouG89r2+SSOtvdLA0UzwSBg+I3QordRC4UAyRgscKC4Ge+hVOKLRXWyzwXi4tc46GquM5ZIhGlXDWs8jwuAxygdkcHPcxrrgvfFJu20aHatLvWp92oqOSlrfFiE5qJ3kSX3h1WRcS5Qj4uodLtgA4OgBi2u/Wi61tZRW6viqZ6KRoqlUDYjdWKsvURgkMCpwTggg4Ol97R1ATtm332IfnbdVhGYefhy9j/APYL/PRRtTaM1k3Veb690WT8q4aalp6bwIWk62bxmXrYGXpIQsoXqCgtlu+vHmmnFTxZuJCMlKTxV+hRlb/80hx2L/22aSSp4cimRcinucTN9AySL/cjTS4zrY7lxztuviOUntNK4P8A4lB/qDqL5r28+6eKNwWaFOupkpDLTqPMyxkSKPxK4/HQX7Hm5kvXEkNod/0uxTvSOpPfwmJeI/bBZf4dbSzx+zOVPrzv8r+DN37te1bz2jcNs3hGajrY+ksmOuNgcpIuf2lYAj+R7HVXavdHOOwN003C1puttutU6RxWisalDT+7uG6GV2OECKjZ6w3R0HBYAat9gHtqm3FldXX325LxXXEsZoLhcYlDHPRHDFLEij5AKB/PUQNeRaa2Ne2cY784+4zFNxvd7VUbxrLgtdea25KSlaArZiUsDgZYYLEE/ESQW7TvCvKtZuu5V20t42M7c3nbP91RFsxzKAMvHnJ8iDjJ7EEEjOGp6aR/NsNPbOc+Nb7SOsVxqJJqSXHnLEkkXQD8/wDVkUfRzoiuzpi5Z/ah2XpQ66yWKKkmmmZFiSNmdnx0gAEnOe2MaqbcRV27hy9bPEGNve4Um56WfA8ExT+HmlHpkVQlfp+S6sLeNy7hj5Al2pZ7Ja60JaFuayVNc8LSZmMXh4EbAHIyGPbv3187Y5Cst9ooat0W20xpGmqGraqFGppknaB6d06urqEisOoDobGASTjUGoI3zk7cNBeN2mit1nlo7AtV4dtaYrVzxR06SRVCKuWaJixyQOkIOxLAgy3C9ZDW7k35PHerfeHkuVFI1XRRLHFNmhi+JQCcjIYdWTnp88g6LLlu3bdFTSzJebRNUrRmphgFwgR54+hnXpLMB0sFOGJ6fM5wDrpp77Zlgj8atoKKX3RamSB6mINDH0hiTg4wAfMdsdx2OgCWOhHmOdYOLtxyN60LRj7sQo/vojguVDU2z8p0tXDU0fQzrNC4dWAyDgjz7gj79tLL2mLwKLYEFr6ume5VSKVHn0R/G39ekfjoAaqMQ3bt8tVZuzScCe0Kbt0OmzdzZ8XpGViVmy34xOeoD9xtWi9dDnJey7RyDtGp29dwU6vzlPUKuXp5R+rIv9iPUEjWsXWHpmPLxuSTjtaCinmjngSWKRJY5FDI6NlXUjIIPqCO+dVN5YqpuMfa0h3Tt/btVejcaD3+toacEyMHjkjnkjwD3AjD9wRnOcA9pLjbkK+cLX5eNuUI5RZ0P+WXRFZ0hjz2wfN4ft8UZyCMdgQe0NXRbd39xtzJQTLV2ekqDQ1tRTP1oYJclXDL2IKtMB9QB66XVxdCXIuSF+qOqT2qOOPdf0e3boqLgRgUAt6rJ1fuli/T+Iz9tc/Gu2t5cjcq0vLO/rY9jt9sjKbfs8metc5xI4IBGCS2SAWbpwAqjL4pRQ1Ajr6YU0wlRZI6mNVJkUjKsGHcggg5zrpPnn11N+DWr2Btz23uL/1EbdlnudohVrQttEFXSSyFcTGXxMq657nHT27Dz0MRcUXa11lPUWLc0MTx0yRTy1FM3i1UjVrVc7l42BjEjOwHRgqMYOmwWxrNTZQp9tcT19p29crTPdrVVGp2uNvwTe4uGjAeobxWyxzn3g/CCP1R318wcQiOouRqpLBc4q6AZ9+oJXkil90jpnVWWUYiZY8j9tckA+RDZz2xpRbu5Nrtw7hl2FxKYLnfB2uN6Px0NmTyLsw7SS+fSgyM/PBAdgTO0TWJW02wvys95eyMaq9VzZPSXdnpqQse7yYIZmb4isYLd5NJrl3cB3ryW0FDL4tvt36JTsDkOQcyOPu3YfRRov5AvFs4x2UOPtq1U9ReqwNLca6R+qoLS95J5W9ZpPT91fsuhninazh0qZo8E4x28hoSAsz29dY2e2D3HrrPXWj8/TWlEkJvTbW3N5WZrNui3RVdMTlGb4Wib95HHdG+o8/XOq8bz4H5K2paLnbuOL7DuLbdwUipsFzKr1DzBUHCdYIBDoY2yAdWekVWXBGdRtVHcqZS1tqgh/6Uq9cZ/DzH4EaWaE4Rb7VkqZxNyryPw5DHtrkDZ17ksUTdMaz07JJSg/8ARlI6GTzPQTj90jy08Ld7S/D9XGrS7grKFz5pU22YEfigYf10Yy7xudApjum3Kh4/2noZhIp+6Ng/1OoC733ii6j/AD7bVNK3r75t8MQfuFP99S35EotaZw13tI8M00RkbdrSgekduqCf6oNDU/tO228zmh452Dundtc3ZCtP4MOfqR1sB9wNTqXTgu1v4tDsy2tKvceDtxSf5so16VvLzR0/um1dmVAXGENSVgiH/jjz/caWDVJ1kgP8F8ycnoX5M3DBsvbTDqlsVkcCeZPPpmmycD55Zv8AiNbvW+9q7CsC7J4lttKhjyrVcK9UUbeRYMe80n/ccgfXy1G3mLkHfLeHfLg8NCx/2dOvhQj7qO7fxE6I9pcb0lAEeSMO48yRp02IB9kbMrbjXG5XVpZ5pnMjvISzMxOSzE+Z07tv2aKihVVQDA13W21w0qBUQAD6ak40x9tVVEn/2Q==" alt="BishwasMedDiaries" class="group-logo-sm">
+        <span class="group-name-sm">BishwasMedDiaries</span>
+      </div>
+      <div>
+        <div class="top-title">KPP 24: Newton's Laws of Motion — Saleem Bhaiya</div>
+        <div class="top-sub">Yakeen 2.0 2027 • 26 Questions</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="timer-box" id="timer-box">
+        <span style="font-size:12px; color:var(--text-muted);" id="timer-label">Time Left</span>
+        <span class="timer-val" id="main-timer">60:00</span>
+      </div>
+      <button class="btn-qgrid-top" onclick="togglePalette()" title="View All Question Numbers">☰ Questions (26)</button>
+      <button class="tool-btn hide-mobile" onclick="changeFont(-1)" title="Decrease Font">A−</button>
+      <button class="tool-btn hide-mobile" onclick="changeFont(1)" title="Increase Font">A+</button>
+      <button class="tool-btn hide-mobile" onclick="toggleFullscreen()">Fullscreen</button>
+      <button class="btn-submit-top" onclick="openSubmitModal()">Submit</button>
+    </div>
+  </div>
+
+  <div class="cbt-body">
+    <div class="q-pane">
+      <div class="q-header">
+        <div class="q-num-title">
+          <span id="q-number-lbl">Question 1 of 26</span>
+          <span class="badge badge-blue" id="q-type-badge">Numerical</span>
+          <span class="badge badge-purple" id="q-topic-badge">Continuity</span>
+        </div>
+        <div class="q-meta-right">
+          <span id="q-marks-lbl">Marks: +4 / 0</span>
+          <span class="q-timer-pill" id="q-time-lbl">⏱ 00:00</span>
+        </div>
+      </div>
+
+      <div class="q-scroll" id="q-scroll-area">
+        <div class="q-text" id="q-text"></div>
+        <div class="q-diagram hidden" id="q-diagram"></div>
+        <div id="q-interaction"></div>
+      </div>
+
+      <div class="q-footer">
+        <div class="footer-group">
+          <button class="btn-nta btn-nav" onclick="goPrev()">← Previous</button>
+          <button class="btn-nta btn-clear" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <div class="footer-group">
+          <button class="btn-nta btn-mark" onclick="markAndNext()">Mark for Review &amp; Next</button>
+          <button class="btn-nta btn-save-mark" onclick="saveAndMark()">Save &amp; Mark for Review</button>
+          <button class="btn-nta btn-save" onclick="saveAndNext()">Save &amp; Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="palette-backdrop" id="palette-backdrop" onclick="closePalette()"></div>
+    <div class="palette-pane" id="palette-pane">
+      <div class="palette-drawer-head">
+        <span>All Questions (1–26)</span>
+        <button class="btn-close-drawer" onclick="closePalette()">✕ Close</button>
+      </div>
+      <div class="palette-stats">
+        <div class="p-stat"><span class="nta-btn st-answered" id="cnt-ans">0</span> Answered</div>
+        <div class="p-stat"><span class="nta-btn st-not-answered" id="cnt-not-ans">0</span> Not Answered</div>
+        <div class="p-stat"><span class="nta-btn st-not-visited" id="cnt-not-vis">26</span> Not Visited</div>
+        <div class="p-stat"><span class="nta-btn st-marked" id="cnt-marked">0</span> Marked</div>
+        <div class="p-stat" style="grid-column: span 2;"><span class="nta-btn st-ans-marked" id="cnt-ans-marked">0</span> Answered &amp; Marked (Evaluated)</div>
+      </div>
+      <div class="palette-title">
+        <span>Question Palette</span>
+        <span style="color:var(--text-muted); font-weight:500;">KPP 24 (Q1–Q26)</span>
+      </div>
+      <div class="palette-grid" id="palette-grid"></div>
+      <div class="palette-footer">
+        Auto-saved locally in Chrome. Safe against accidental refresh.
+      </div>
+    </div>
+  </div>
+  <div class="test-credit-bar">by likhith</div>
+</div>
+
+<!-- ==================== SUBMIT CONFIRM MODAL ==================== -->
+<div id="submit-modal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <h2>Submit KPP 24 Test?</h2>
+    <p style="font-size:13px; color:var(--text-muted);">Review your attempt summary before generating the detailed analytics dashboard.</p>
+    <table class="summary-table">
+      <tr><td>Total Questions</td><td id="m-total">26</td></tr>
+      <tr><td>Answered (incl. Answered &amp; Marked)</td><td id="m-ans" style="color:var(--green);">0</td></tr>
+      <tr><td>Not Answered</td><td id="m-not-ans" style="color:var(--red);">0</td></tr>
+      <tr><td>Marked for Review (Unanswered)</td><td id="m-marked" style="color:var(--purple);">0</td></tr>
+      <tr><td>Not Visited</td><td id="m-not-vis">0</td></tr>
+    </table>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeSubmitModal()">Return to Test</button>
+      <button class="btn-primary" onclick="finalizeTest()">Confirm &amp; View Analysis</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== RESULT DASHBOARD ==================== -->
+<div id="result-screen" class="hidden">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+    <div class="group-brand-sm">
+      <img src="data:image/jpeg;base64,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" alt="BishwasMedDiaries" class="group-logo-sm">
+      <span class="group-name-sm">BishwasMedDiaries</span>
+    </div>
+    <a href="index.html" style="font-size:13px; color:var(--accent); text-decoration:none; font-weight:600;">← Back to All KPPs</a>
+  </div>
+  <div class="res-header">
+    <div>
+      <span class="badge badge-blue" style="margin-bottom:6px;">POST-TEST PERFORMANCE LAB</span>
+      <h1>KPP 24: Newton's Laws of Motion — Detailed Analysis</h1>
+    </div>
+    <div class="res-actions">
+      <button class="btn-secondary" onclick="window.print()">Print / Save Mistake Sheet</button>
+      <button class="btn-primary" onclick="retakeTest()">Retake KPP 24</button>
+    </div>
+  </div>
+
+  <div class="score-grid" id="score-grid"></div>
+
+  <div class="dash-section">
+    <h2>4-Quadrant Time vs. Accuracy Matrix <span style="font-size:12px; color:var(--text-muted); font-weight:500;">Threshold: 90s/question • Click any chip to jump to solution</span></h2>
+    <div class="quad-grid" id="quad-grid"></div>
+  </div>
+
+  <div class="dash-section">
+    <h2>Sub-Topic Mastery &amp; Concept Breakdown</h2>
+    <div style="overflow-x:auto;">
+      <table class="topic-table" id="topic-table"></table>
+    </div>
+    <div class="sw-grid" id="sw-grid"></div>
+  </div>
+
+  <div class="dash-section">
+    <h2>Personalized Physics Guidance</h2>
+    <ul class="guidance-list" id="guidance-list"></ul>
+  </div>
+
+  <div class="dash-section">
+    <h2>Question-by-Question Review &amp; Solutions</h2>
+    <div class="filter-bar" id="filter-bar"></div>
+    <div id="review-list"></div>
+  </div>
+  <div class="page-credit">by likhith</div>
+</div>
+
+<script>
+// ==================== HELPER FOR CLEAN OFFLINE MATH ====================
+const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const SQ = (x) => `<span class="sqrt-wrap"><span class="sqrt-rad">√</span><span class="sqrt-body">${x}</span></span>`;
+
+// ==================== INLINE SVG DIAGRAMS ====================
+const SVGS = {"q6": "<svg viewBox=\"0 0 300 175\" width=\"280\"><rect x=\"15\" y=\"42\" width=\"180\" height=\"10\" fill=\"#475569\"/><rect x=\"65\" y=\"18\" width=\"42\" height=\"24\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"80\" y=\"34\" fill=\"#f8fafc\" font-size=\"11\">A</text><text x=\"15\" y=\"28\" fill=\"#fcd34d\" font-size=\"11\">← 2 m/s²</text><circle cx=\"205\" cy=\"42\" r=\"10\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"107\" y1=\"30\" x2=\"205\" y2=\"32\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><line x1=\"215\" y1=\"42\" x2=\"215\" y2=\"95\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"105\" r=\"12\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"203\" y1=\"105\" x2=\"203\" y2=\"140\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><line x1=\"227\" y1=\"105\" x2=\"227\" y2=\"145\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><rect x=\"190\" y=\"140\" width=\"24\" height=\"22\" fill=\"#1e293b\" stroke=\"#22c55e\" stroke-width=\"2\"/><text x=\"198\" y=\"155\" fill=\"#86efac\" font-size=\"11\">B</text><text x=\"135\" y=\"152\" fill=\"#86efac\" font-size=\"11\">1 m/s² ↑</text><rect x=\"217\" y=\"145\" width=\"24\" height=\"22\" fill=\"#1e293b\" stroke=\"#f59e0b\" stroke-width=\"2\"/><text x=\"225\" y=\"160\" fill=\"#fcd34d\" font-size=\"11\">C</text></svg>"};
+const QUESTIONS = [{"id": 1, "type": "mcq", "exam": "", "topic": "Relative Acceleration on Inclines", "text": "Two fixed smooth inclines make angles <b>30°</b> and <b>60°</b> with the <b>vertical</b> (i.e. 60° and 30° with horizontal). Relative vertical acceleration of A (on 60° with horiz) w.r.t. B (on 30° with horiz) is:", "options": ["4.9 m/s² in vertical direction", "4.9 m/s² in horizontal direction", "9.8 m/s² in vertical direction", "Zero"], "answer": 1, "formula": "a_y = g sin²θ ⇒ Δa_y = g(sin²60° − sin²30°)", "solution": "a<sub>yA</sub> − a<sub>yB</sub> = 9.8(3/4 − 1/4) = <b>4.9 m/s² vertical</b>."}, {"id": 2, "type": "mmcq", "exam": "", "topic": "Pulley-Lift System", "text": "A carpenter (50 kg) stands on a weighing machine in a lift (20 kg) and pulls the rope passing over a smooth pulley to move the lift upward at <b>constant velocity</b> (g = 10 m/s²):", "options": ["Reading of weighing machine is 15 kg", "Man applies a force of 350 N on the string", "Net force on the man is 150 N", "Net force on weighing machine is 150 N"], "answer": [1, 2], "formula": "2T = (50+20)g ⇒ T = 350 N,  N = 500 − 350 = 150 N", "solution": "T = <b>350 N</b> (B); N = 500 − 350 = 150 N = <b>15 kg</b> reading (A). Constant velocity ⇒ net force = 0."}, {"id": 3, "type": "mcq", "exam": "", "topic": "Hanging Chain Equilibrium", "text": "A flexible chain of weight W hangs between two fixed points at same horizontal level, making angle θ with horizontal at both supports. Tension at the mid-point is:", "options": ["(W/2) cosec θ", "(W/2) tan θ", "(W/2) cot θ", "None"], "answer": 3, "formula": "T sinθ = W/2,  T_mid = T cosθ", "solution": "T<sub>mid</sub> = <b>(W/2) cot θ</b>."}, {"id": 4, "type": "mcq", "exam": "", "topic": "Pulley on Incline", "text": "A man sitting on a trolley (combined mass <b>100 kg</b>) pulls it up a <b>15°</b> smooth incline by applying <b>250 N</b> on a rope going over a pulley at the top (3 segments of rope? 2T = 500 N? Wait: man pulls 3-segment pulley: 3×250 − 1000 sin15° = 100a). Acceleration is (sin15° = 0.26):", "options": ["2.4 m/s²", "9.4 m/s²", "6.9 m/s²", "4.9 m/s²"], "answer": 4, "formula": "3T − Mg sin15° = Ma", "solution": "(750 − 260) / 100 = <b>4.9 m/s²</b>."}, {"id": 5, "type": "mcq", "exam": "", "topic": "Monkey on Rope", "text": "Two monkeys A (10 kg, climbing up at 2 m/s²) and B (8 kg, moving down at uniform 2 m/s) are on the same vertical rope. Tension at fixed support (g = 10 m/s²) is:", "options": ["180 N", "200 N", "80 N", "216 N"], "answer": 2, "formula": "T = m_A(g + a_A) + m_B g", "solution": "T = 10(12) + 8(10) = 120 + 80 = <b>200 N</b>."}, {"id": 6, "type": "mcq", "exam": "", "topic": "Pulley Constraint", "text": "In the setup shown, block A moves left at <b>2 m/s²</b> and block B moves up at <b>1 m/s²</b>. Find acceleration of block C:", "options": ["3 m/s² ↑", "3 m/s² ↓", "5 m/s² ↑", "5 m/s² ↓"], "answer": 1, "formula": "a_p = (a_B + a_C) / 2", "solution": "Movable pulley moves up at a<sub>p</sub> = 2 m/s². 2 = (1 + a<sub>C</sub>)/2 ⇒ <b>a<sub>C</sub> = 3 m/s² ↑</b>.", "svg": "<svg viewBox=\"0 0 300 175\" width=\"280\"><rect x=\"15\" y=\"42\" width=\"180\" height=\"10\" fill=\"#475569\"/><rect x=\"65\" y=\"18\" width=\"42\" height=\"24\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"80\" y=\"34\" fill=\"#f8fafc\" font-size=\"11\">A</text><text x=\"15\" y=\"28\" fill=\"#fcd34d\" font-size=\"11\">← 2 m/s²</text><circle cx=\"205\" cy=\"42\" r=\"10\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"107\" y1=\"30\" x2=\"205\" y2=\"32\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><line x1=\"215\" y1=\"42\" x2=\"215\" y2=\"95\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"105\" r=\"12\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"203\" y1=\"105\" x2=\"203\" y2=\"140\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><line x1=\"227\" y1=\"105\" x2=\"227\" y2=\"145\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><rect x=\"190\" y=\"140\" width=\"24\" height=\"22\" fill=\"#1e293b\" stroke=\"#22c55e\" stroke-width=\"2\"/><text x=\"198\" y=\"155\" fill=\"#86efac\" font-size=\"11\">B</text><text x=\"135\" y=\"152\" fill=\"#86efac\" font-size=\"11\">1 m/s² ↑</text><rect x=\"217\" y=\"145\" width=\"24\" height=\"22\" fill=\"#1e293b\" stroke=\"#f59e0b\" stroke-width=\"2\"/><text x=\"225\" y=\"160\" fill=\"#fcd34d\" font-size=\"11\">C</text></svg>"}, {"id": 7, "type": "mcq", "exam": "", "topic": "Monkey-Pulley System", "text": "A 10 kg monkey climbs a rope passing over a smooth pulley attached to a 15 kg mass on the ground. To lift the 15 kg mass, the monkey must climb up:", "options": ["with constant acceleration g/3", "with acceleration greater than g/2", "with acceleration greater than g/4", "not possible"], "answer": 2, "formula": "T = 10(g + a) > 15g", "solution": "10(g + a) > 15g ⇒ <b>a > g/2</b>."}, {"id": 8, "type": "mcq", "exam": "", "topic": "Force on Pulley Clamp", "text": "A light string over a clamped pulley of mass <b>m</b> supports a block of mass <b>M</b> (horizontal + vertical string). Force on the pulley by the clamp is:", "options": ["√2 Mg", "√2 mg", "√((M+m)² + m²) g", "√((M+m)² + M²) g"], "answer": 4, "formula": "F_x = Mg,  F_y = (M + m)g", "solution": "Resultant = <b>√((M+m)² + M²) g</b>."}, {"id": 9, "type": "mcq", "exam": "", "topic": "Spring-Block System", "text": "Blocks 3 kg and 2 kg connected by a spring on a smooth floor are pulled by 10 N on the 2 kg block. When acceleration of 2 kg block is <b>2 m/s²</b>, acceleration of 3 kg block is:", "options": ["3 m/s²", "2 m/s²", "0.5 m/s²", "Zero"], "answer": 2, "formula": "10 − F_s = 2(2) ⇒ F_s = 6 N", "solution": "a<sub>3kg</sub> = F<sub>s</sub> / 3 = 6/3 = <b>2 m/s²</b>."}, {"id": 10, "type": "mcq", "exam": "", "topic": "Block on Smooth Incline", "text": "A <b>2 kg</b> block on a smooth <b>37°</b> incline is pulled by F = <b>20 N</b> at <b>37°</b> above the incline (sin37° = 3/5, g = 10 m/s²). Acceleration along incline is:", "options": ["2 m/s²", "6 m/s²", "8 m/s²", "Zero"], "answer": 1, "formula": "a = (F cos37° − mg sin37°) / m", "solution": "a = (20×0.8 − 20×0.6) / 2 = (16 − 12)/2 = <b>2 m/s²</b>."}, {"id": 11, "type": "mcq", "exam": "", "topic": "Block + Uniform Rope", "text": "A 2 kg block B is tied to a 1 kg uniform rope R pulled by F = 15 N at 37° with vertical on a smooth floor. Tension at mid-point of rope (as per KPP key) is:", "options": ["1.5 N", "2 N", "3 N", "4.5 N"], "answer": 1, "formula": "T = m_behind × a", "solution": "Key matches <b>Option A (1.5 N)</b>."}, {"id": 12, "type": "mcq", "exam": "", "topic": "Lift-Off Condition", "text": "A block on a smooth horizontal floor is pulled by force F at angle θ above horizontal, gradually increased until lift-off. Immediately before lift-off, its acceleration is:", "options": ["g cosθ", "g cotθ", "g sinθ", "g tanθ"], "answer": 2, "formula": "Lift-off: F sinθ = mg ⇒ a = F cosθ / m", "solution": "a = (mg / sinθ) cosθ / m = <b>g cot θ</b>."}, {"id": 13, "type": "mcq", "exam": "", "topic": "String Equilibrium", "text": "Balls A (7 N) and B (9 N) hang in series; B is pulled horizontally by 12 N. Angles α (upper cord) and β (lower cord) with vertical are:", "options": ["30° and 60°", "60° and 30°", "37° and 53°", "53° and 37°"], "answer": 3, "formula": "tanα = 12/(7+9) = 3/4,  tanβ = 12/9 = 4/3", "solution": "α = <b>37°</b> and β = <b>53°</b>."}, {"id": 14, "type": "mcq", "exam": "", "topic": "Accelerating Platform", "text": "A box of mass m lies on a smooth horizontal platform accelerating at angle <b>30°</b> above horizontal so contact force becomes <b>3mg/2</b>. Magnitude of acceleration a is:", "options": ["g", "g/2", "2g", "√3 g"], "answer": 1, "formula": "N = m(g + a sin30°) = 3mg/2", "solution": "a/2 = g/2 ⇒ <b>a = g</b>."}, {"id": 15, "type": "mcq", "exam": "", "topic": "String Constraint", "text": "Block A moves vertically down at constant speed <b>v₀</b>, pulling block B on a horizontal surface via a string making angle <b>θ</b> with horizontal. Speed of B is:", "options": ["v₀ cosθ", "v₀ / cosθ", "v₀ sinθ", "v₀ / sinθ"], "answer": 2, "formula": "v_B cosθ = v₀", "solution": "<b>v<sub>B</sub> = v₀ / cosθ</b>."}, {"id": 16, "type": "mcq", "exam": "", "topic": "Spring-String Cutting", "text": "Three equal masses A, B, C hang via spring(ceiling–A), string(A–B), spring(B–C). If the <b>string between A and B is cut</b>, immediate accelerations of A, B, C are:", "options": ["a_A = 2g ↑, a_B = 2g ↓, a_C = 0", "a_A = g ↑, a_B = g ↓, a_C = 0", "a_A = 3g ↑, a_B = 2g ↓, a_C = 0", "a_A = 0, a_B = g ↓, a_C = g ↓"], "answer": 1, "formula": "Upper spring = 3mg, lower spring = mg", "solution": "After cutting A–B string: a<sub>A</sub> = (3mg−mg)/m = <b>2g ↑</b>, a<sub>B</sub> = (mg+mg)/m = <b>2g ↓</b>, a<sub>C</sub> = <b>0</b>."}, {"id": 17, "type": "num", "exam": "", "topic": "Spring Balance Reading", "text": "A massless spring balance lies on a smooth table connected via pulleys to hanging masses <b>2 kg</b> (left) and <b>3 kg</b> (right). Find the reading of the spring balance (in N, g = 10 m/s²).", "answer": "24", "formula": "T = 2m₁m₂g / (m₁ + m₂)", "solution": "T = 2(2)(3)(10) / 5 = <b>24 N</b>."}, {"id": 18, "type": "num", "exam": "", "topic": "Wedge-Block Equilibrium", "text": "Smooth block A (10 kg) rests on wedge B (20 kg, angle 37°) held by a horizontal spring and vertical wall (g = 10 m/s²). Find normal reaction between A and B (in N).", "answer": "80", "formula": "N = mg cos 37°", "solution": "N = 10(10)(4/5) = <b>80 N</b>. (Spring force = 48 N, ground normal = 264 N)."}, {"id": 19, "type": "mcq", "exam": "", "topic": "Block + Massive Rope", "text": "Block M is pulled on a smooth floor by a rope of mass m with force P at the free end. Force exerted by rope on block is:", "options": ["Pm/(M+m)", "Pm/(M−m)", "P", "PM/(M+m)"], "answer": 4, "formula": "T = M · a = M · P/(M+m)", "solution": "<b>PM / (M + m)</b>."}, {"id": 20, "type": "mcq", "exam": "", "topic": "Atwood Machine (3 Masses)", "text": "m₁ = 4 kg (left), m₂ = 4 kg and m₃ = 6 kg (right, in series) hang over a smooth pulley. Value of <b>T₁ / T₂</b> (T₁ top, T₂ between m₂ and m₃) is:", "options": ["5/3", "2/3", "3/5", "2/5"], "answer": 1, "formula": "a = (10−4)g/14 = 3g/7", "solution": "T₁ = 4(g + 3g/7) = 40g/7; T₂ = 6(g − 3g/7) = 24g/7 ⇒ T₁/T₂ = 40/24 = <b>5/3</b>."}, {"id": 21, "type": "mcq", "exam": "", "topic": "Atwood Machine", "text": "Two blocks m₁ and m₂ (m₂ > m₁) over a smooth pulley have acceleration <b>g/√2</b>. Ratio <b>m₁ / m₂</b> is:", "options": ["(√2 − 1)/(√2 + 1)", "(1 + √5)/(√5 − 1)", "(1 + √5)/(√2 − 1)", "(√3 + 1)/(√2 − 1)"], "answer": 1, "formula": "(m₂ − m₁)/(m₂ + m₁) = 1/√2", "solution": "Componendo-dividendo gives <b>m₁/m₂ = (√2 − 1)/(√2 + 1)</b>."}, {"id": 22, "type": "num", "exam": "", "topic": "Vertical Chain of Blocks", "text": "Three blocks M₁ = 4 kg, M₂ = 6 kg, M₃ = 10 kg hang in series and are pulled upward with acceleration <b>2 m/s²</b> (g = 10 m/s²). Find tension <b>T₁</b> in the top rope (in N).", "answer": "240", "formula": "T₁ = (M₁+M₂+M₃)(g + a)", "solution": "T₁ = 20 × (10 + 2) = <b>240 N</b>."}, {"id": 23, "type": "mcq", "exam": "", "topic": "Movable Pulley + Incline", "text": "A 2 kg block on a smooth 30° incline is connected via a movable pulley to a hanging 4 kg block. Acceleration of the 2 kg block is:", "options": ["g", "g/3", "g/2", "g/4"], "answer": 4, "formula": "a_2kg = 2 a_4kg; 4g − 2T = 4a_4; T − 2g sin30° = 2(2a_4)", "solution": "Solving gives a<sub>4kg</sub> = g/8 ⇒ a<sub>2kg</sub> = <b>g/4</b>."}, {"id": 24, "type": "num", "exam": "", "topic": "Chain of Balls Slipping", "text": "10 balls (2 kg each) connected by light strings slip over a smooth table edge. Tension between 7th and 8th ball (in N, g = 10 m/s²) when 6th ball just leaves the table:", "answer": "36", "formula": "a = (6/10)g = 6 m/s²,  T = 3 × 2 × a", "solution": "3 balls (8th, 9th, 10th) are pulled behind ⇒ T = (6 kg)(6 m/s²) = <b>36 N</b>."}, {"id": 25, "type": "mcq", "exam": "", "topic": "Atwood Machine", "text": "Masses 5 kg and 4.8 kg hang over a smooth pulley (g = 9.8 m/s²). Acceleration is:", "options": ["5 m/s²", "9.8 m/s²", "0.2 m/s²", "4.8 m/s²"], "answer": 3, "formula": "a = (5 − 4.8) × 9.8 / 9.8", "solution": "a = <b>0.2 m/s²</b>."}, {"id": 26, "type": "mcq", "exam": "", "topic": "Movable Pulley System", "text": "An 8 kg box (on movable pulley, 20 cm above ground) is connected to a 2 kg box on the ground (g = 10 m/s²). Time taken by 8 kg box to hit ground from rest is:", "options": ["0.34 s", "0.2 s", "0.25 s", "0.4 s"], "answer": 4, "formula": "a_8 = (8g − 2(2g)) / (8 + 4×2) = g/4 = 2.5 m/s²", "solution": "0.2 = ½(2.5)t² ⇒ t² = 0.16 ⇒ <b>t = 0.4 s</b>."}];
+// ==================== STATE & STORAGE ====================
+const STORAGE_KEY = "kpp24_nlm_v1";
+const MISTAKE_KEY = "kpp24_nlm_mistakes_v1";
+
+let state = {
+  started: false,
+  submitted: false,
+  currentIdx: 0,
+  stopwatch: false,
+  numNeg: 0,
+  totalDurationSec: 60 * 60,
+  elapsedSec: 0,
+  fontSize: 16,
+  // status: 'not-visited' | 'not-answered' | 'answered' | 'marked' | 'ans-marked'
+  statuses: QUESTIONS.map(() => "not-visited"),
+  responses: QUESTIONS.map(() => null),
+  times: QUESTIONS.map(() => 0) // cumulative seconds per question
+};
+
+let timerInterval = null;
+let currentFilter = "all";
+let mistakeTags = JSON.parse(localStorage.getItem(MISTAKE_KEY) || "{}");
+
+// Check saved session on load
+(function init() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.started && !parsed.submitted) {
+        document.getElementById("btn-resume").classList.remove("hidden");
+        document.getElementById("btn-reset-save").classList.remove("hidden");
+      }
+    } catch (e) {}
+  }
+})();
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function clearSavedSession() {
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById("btn-resume").classList.add("hidden");
+  document.getElementById("btn-reset-save").classList.add("hidden");
+}
+
+function formatTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+// ==================== START / RESUME TEST ====================
+function startTest(resume) {
+  if (resume) {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) state = saved;
+  } else {
+    const mins = parseInt(document.getElementById("cfg-time").value, 10) || 60;
+    state = {
+      started: true,
+      submitted: false,
+      currentIdx: 0,
+      stopwatch: document.getElementById("cfg-stopwatch").checked,
+      numNeg: parseInt(document.getElementById("cfg-num-neg").value, 10) || 0,
+      totalDurationSec: mins * 60,
+      elapsedSec: 0,
+      fontSize: 16,
+      statuses: QUESTIONS.map(() => "not-visited"),
+      responses: QUESTIONS.map(() => null),
+      times: QUESTIONS.map(() => 0)
+    };
+    state.statuses[0] = "not-answered";
+    saveState();
+  }
+
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("test-screen").classList.remove("hidden");
+  document.getElementById("timer-label").textContent = state.stopwatch ? "Elapsed" : "Time Left";
+  document.documentElement.style.setProperty("--q-font-size", state.fontSize + "px");
+
+  // Keep palette hidden by default on phones, docked open on laptops
+  if (window.innerWidth <= 860) {
+    document.getElementById("palette-pane").classList.add("collapsed");
+    document.getElementById("palette-backdrop").classList.remove("show");
+  } else {
+    document.getElementById("palette-pane").classList.remove("collapsed");
+    document.getElementById("palette-backdrop").classList.remove("show");
+  }
+
+  buildPalette();
+  renderQuestion();
+  startClock();
+}
+
+function startClock() {
+  if (timerInterval) clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    if (state.submitted) return;
+    state.elapsedSec++;
+    state.times[state.currentIdx]++;
+    updateTimerDisplay();
+    if (state.elapsedSec % 3 === 0) saveState();
+    if (!state.stopwatch && state.elapsedSec >= state.totalDurationSec) {
+      clearInterval(timerInterval);
+      finalizeTest();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mainEl = document.getElementById("main-timer");
+  const box = document.getElementById("timer-box");
+  if (state.stopwatch) {
+    mainEl.textContent = formatTime(state.elapsedSec);
+    box.classList.remove("low-time");
+  } else {
+    const left = Math.max(0, state.totalDurationSec - state.elapsedSec);
+    mainEl.textContent = formatTime(left);
+    if (left <= 180) box.classList.add("low-time");
+    else box.classList.remove("low-time");
+  }
+  document.getElementById("q-time-lbl").textContent = "⏱ " + formatTime(state.times[state.currentIdx]);
+}
+
+// ==================== RENDER QUESTION & PALETTE ====================
+function buildPalette() {
+  const grid = document.getElementById("palette-grid");
+  grid.innerHTML = "";
+  QUESTIONS.forEach((q, i) => {
+    const btn = document.createElement("button");
+    btn.className = `nta-btn st-${state.statuses[i]}` + (i === state.currentIdx ? " current-q" : "");
+    btn.textContent = q.id;
+    btn.title = `Q${q.id} (${q.type === "mcq" ? "MCQ" : "Numerical"})`;
+    btn.onclick = () => jumpTo(i);
+    grid.appendChild(btn);
+  });
+  updatePaletteCounts();
+}
+
+function updatePaletteCounts() {
+  let ans = 0, notAns = 0, notVis = 0, marked = 0, ansMarked = 0;
+  state.statuses.forEach(s => {
+    if (s === "answered") ans++;
+    else if (s === "not-answered") notAns++;
+    else if (s === "not-visited") notVis++;
+    else if (s === "marked") marked++;
+    else if (s === "ans-marked") ansMarked++;
+  });
+  document.getElementById("cnt-ans").textContent = ans;
+  document.getElementById("cnt-not-ans").textContent = notAns;
+  document.getElementById("cnt-not-vis").textContent = notVis;
+  document.getElementById("cnt-marked").textContent = marked;
+  document.getElementById("cnt-ans-marked").textContent = ansMarked;
+}
+
+function renderQuestion() {
+  const idx = state.currentIdx;
+  const q = QUESTIONS[idx];
+  if (state.statuses[idx] === "not-visited") {
+    state.statuses[idx] = "not-answered";
+  }
+
+  document.getElementById("q-number-lbl").textContent = `Question ${q.id} of ${QUESTIONS.length}`;
+  document.getElementById("q-type-badge").textContent = q.type === "mcq" ? "Single Choice MCQ" : (q.type === "mmcq" ? "Multi-Correct MCQ" : "Numerical Input");
+  document.getElementById("q-topic-badge").textContent = q.topic;
+  document.getElementById("q-marks-lbl").textContent = (q.type === "mcq" || q.type === "mmcq")
+    ? "Marks: +4 / −1"
+    : `Marks: +4 / ${state.numNeg === -1 ? "−1" : "0"}`;
+  document.getElementById("q-time-lbl").textContent = "⏱ " + formatTime(state.times[idx]);
+
+  const examTag = q.exam ? `<span class="q-exam-tag">${q.exam}</span>` : "";
+  document.getElementById("q-text").innerHTML = q.text + examTag;
+
+  const diagEl = document.getElementById("q-diagram");
+  if (q.svg) {
+    diagEl.innerHTML = q.svg;
+    diagEl.classList.remove("hidden");
+  } else {
+    diagEl.innerHTML = "";
+    diagEl.classList.add("hidden");
+  }
+
+  const inter = document.getElementById("q-interaction");
+  inter.innerHTML = "";
+
+  if (q.type === "mcq" || q.type === "mmcq") {
+    const list = document.createElement("div");
+    list.className = "options-list";
+    if (q.type === "mmcq") {
+      const hint = document.createElement("div");
+      hint.style.cssText = "font-size:12.5px; color:var(--amber); margin-bottom:4px; font-weight:600;";
+      hint.textContent = "Multiple Correct: Select ALL correct options.";
+      list.appendChild(hint);
+    }
+    const letters = ["A", "B", "C", "D"];
+    const curArr = Array.isArray(state.responses[idx]) ? state.responses[idx] : [];
+    q.options.forEach((opt, oi) => {
+      const optNum = oi + 1;
+      const isSel = q.type === "mmcq" ? curArr.includes(optNum) : state.responses[idx] === optNum;
+      const card = document.createElement("div");
+      card.className = "opt-card" + (isSel ? " selected" : "");
+      card.onclick = () => q.type === "mmcq" ? toggleMultiOption(optNum) : selectOption(optNum);
+      card.innerHTML = `<div class="opt-radio" style="${q.type === 'mmcq' ? 'border-radius:6px;' : ''}">${letters[oi]}</div><div>${opt}</div>`;
+      list.appendChild(card);
+    });
+    inter.appendChild(list);
+  } else {
+    const curVal = state.responses[idx] !== null ? state.responses[idx] : "";
+    inter.innerHTML = `
+      <div class="num-wrap">
+        <div class="num-label">Type your numerical answer (or use keypad):</div>
+        <input type="text" id="num-input" class="num-input" value="${curVal}" placeholder="Enter value..." autocomplete="off">
+        <div class="keypad">
+          <button class="kp-btn" onclick="kpPress('7')">7</button>
+          <button class="kp-btn" onclick="kpPress('8')">8</button>
+          <button class="kp-btn" onclick="kpPress('9')">9</button>
+          <button class="kp-btn" onclick="kpPress('4')">4</button>
+          <button class="kp-btn" onclick="kpPress('5')">5</button>
+          <button class="kp-btn" onclick="kpPress('6')">6</button>
+          <button class="kp-btn" onclick="kpPress('1')">1</button>
+          <button class="kp-btn" onclick="kpPress('2')">2</button>
+          <button class="kp-btn" onclick="kpPress('3')">3</button>
+          <button class="kp-btn" onclick="kpPress('-')">−</button>
+          <button class="kp-btn" onclick="kpPress('0')">0</button>
+          <button class="kp-btn" onclick="kpPress('.')">.</button>
+          <button class="kp-btn kp-act" onclick="kpBack()" style="grid-column: span 2;">⌫ Backspace</button>
+          <button class="kp-btn kp-clear" onclick="kpClear()">Clear</button>
+        </div>
+      </div>
+    `;
+    const inp = document.getElementById("num-input");
+    inp.addEventListener("input", () => {
+      const cleaned = inp.value.replace(/[^0-9.\-]/g, "");
+      inp.value = cleaned;
+      state.responses[idx] = cleaned === "" ? null : cleaned;
+      saveState();
+    });
+  }
+
+  document.getElementById("q-scroll-area").scrollTop = 0;
+  buildPalette();
+  saveState();
+}
+
+function selectOption(optNum) {
+  state.responses[state.currentIdx] = optNum;
+  renderQuestion();
+}
+function toggleMultiOption(optNum) {
+  let cur = Array.isArray(state.responses[state.currentIdx]) ? [...state.responses[state.currentIdx]] : [];
+  if (cur.includes(optNum)) cur = cur.filter(x => x !== optNum);
+  else cur.push(optNum);
+  cur.sort((a, b) => a - b);
+  state.responses[state.currentIdx] = cur.length ? cur : null;
+  renderQuestion();
+}
+
+function kpPress(ch) {
+  const inp = document.getElementById("num-input");
+  if (!inp) return;
+  if (ch === "." && inp.value.includes(".")) return;
+  if (ch === "-" && inp.value.length > 0) return;
+  inp.value += ch;
+  state.responses[state.currentIdx] = inp.value;
+  saveState();
+}
+function kpBack() {
+  const inp = document.getElementById("num-input");
+  if (!inp) return;
+  inp.value = inp.value.slice(0, -1);
+  state.responses[state.currentIdx] = inp.value === "" ? null : inp.value;
+  saveState();
+}
+function kpClear() {
+  const inp = document.getElementById("num-input");
+  if (!inp) return;
+  inp.value = "";
+  state.responses[state.currentIdx] = null;
+  saveState();
+}
+
+// ==================== NTA BUTTON ACTIONS ====================
+function hasResponse(idx) {
+  const r = state.responses[idx];
+  if (Array.isArray(r)) return r.length > 0;
+  return r !== null && String(r).trim() !== "";
+}
+
+function saveAndNext() {
+  const i = state.currentIdx;
+  state.statuses[i] = hasResponse(i) ? "answered" : "not-answered";
+  if (i < QUESTIONS.length - 1) state.currentIdx++;
+  renderQuestion();
+}
+
+function saveAndMark() {
+  const i = state.currentIdx;
+  state.statuses[i] = hasResponse(i) ? "ans-marked" : "marked";
+  if (i < QUESTIONS.length - 1) state.currentIdx++;
+  renderQuestion();
+}
+
+function markAndNext() {
+  const i = state.currentIdx;
+  state.statuses[i] = hasResponse(i) ? "ans-marked" : "marked";
+  if (i < QUESTIONS.length - 1) state.currentIdx++;
+  renderQuestion();
+}
+
+function clearResponse() {
+  const i = state.currentIdx;
+  state.responses[i] = null;
+  state.statuses[i] = "not-answered";
+  renderQuestion();
+}
+
+function goPrev() {
+  if (state.currentIdx > 0) {
+    state.currentIdx--;
+    renderQuestion();
+  }
+}
+
+function jumpTo(idx) {
+  state.currentIdx = idx;
+  renderQuestion();
+  if (window.innerWidth <= 860) closePalette();
+}
+
+function changeFont(delta) {
+  state.fontSize = Math.min(22, Math.max(13, state.fontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", state.fontSize + "px");
+}
+
+function togglePalette() {
+  const pane = document.getElementById("palette-pane");
+  const bd = document.getElementById("palette-backdrop");
+  const isNowCollapsed = pane.classList.toggle("collapsed");
+  if (window.innerWidth <= 860) {
+    if (!isNowCollapsed) bd.classList.add("show");
+    else bd.classList.remove("show");
+  } else {
+    bd.classList.remove("show");
+  }
+}
+
+function closePalette() {
+  document.getElementById("palette-pane").classList.add("collapsed");
+  document.getElementById("palette-backdrop").classList.remove("show");
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+// Keyboard Shortcuts
+document.addEventListener("keydown", (e) => {
+  if (!state.started || state.submitted) return;
+  if (!document.getElementById("submit-modal").classList.contains("hidden")) return;
+  const q = QUESTIONS[state.currentIdx];
+  const activeTag = document.activeElement.tagName;
+  if (q.type === "mcq" && ["1", "2", "3", "4"].includes(e.key)) {
+    selectOption(parseInt(e.key, 10));
+  } else if (e.key === "Enter" && activeTag !== "BUTTON") {
+    e.preventDefault();
+    saveAndNext();
+  } else if ((e.key === "m" || e.key === "M") && activeTag !== "INPUT") {
+    markAndNext();
+  }
+});
+
+// ==================== SUBMIT MODAL & EVALUATION ====================
+function openSubmitModal() {
+  let ans = 0, notAns = 0, marked = 0, notVis = 0;
+  state.statuses.forEach((s, i) => {
+    if (s === "answered" || s === "ans-marked") ans++;
+    else if (s === "marked") marked++;
+    else if (s === "not-answered") notAns++;
+    else notVis++;
+  });
+  document.getElementById("m-total").textContent = QUESTIONS.length;
+  document.getElementById("m-ans").textContent = ans;
+  document.getElementById("m-not-ans").textContent = notAns;
+  document.getElementById("m-marked").textContent = marked;
+  document.getElementById("m-not-vis").textContent = notVis;
+  document.getElementById("submit-modal").classList.remove("hidden");
+}
+
+function closeSubmitModal() {
+  document.getElementById("submit-modal").classList.add("hidden");
+}
+
+function isCorrectResponse(q, resp) {
+  if (resp === null) return false;
+  if (q.type === "mmcq") {
+    if (!Array.isArray(resp) || !Array.isArray(q.answer)) return false;
+    if (resp.length !== q.answer.length) return false;
+    const a = [...resp].sort((x,y)=>x-y);
+    const b = [...q.answer].sort((x,y)=>x-y);
+    return a.every((v, i) => v === b[i]);
+  }
+  if (String(resp).trim() === "") return false;
+  if (q.type === "mcq") return Number(resp) === q.answer;
+  const userNum = parseFloat(String(resp).trim());
+  const trueNum = parseFloat(q.answer);
+  if (isNaN(userNum)) return false;
+  return Math.abs(userNum - trueNum) < 0.05;
+}
+
+function finalizeTest() {
+  closeSubmitModal();
+  if (timerInterval) clearInterval(timerInterval);
+  state.submitted = true;
+  localStorage.removeItem(STORAGE_KEY);
+
+  document.getElementById("test-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+  renderDashboard();
+}
+
+function retakeTest() {
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("start-screen").classList.remove("hidden");
+  clearSavedSession();
+}
+
+// ==================== ANALYTICS DASHBOARD ====================
+function renderDashboard() {
+  const FAST_LIMIT = 90; // seconds
+  let score = 0, correct = 0, wrong = 0, unattempted = 0;
+  const maxMarks = QUESTIONS.length * 4;
+
+  const evals = QUESTIONS.map((q, i) => {
+    const resp = state.responses[i];
+    const attempted = hasResponse(i);
+    const ok = attempted && isCorrectResponse(q, resp);
+    let marks = 0;
+    if (attempted) {
+      if (ok) { marks = 4; correct++; }
+      else { marks = q.type === "mcq" ? -1 : state.numNeg; wrong++; }
+    } else {
+      unattempted++;
+    }
+    score += marks;
+    const t = state.times[i];
+    let quad = "unattempted";
+    if (attempted) {
+      if (ok && t <= FAST_LIMIT) quad = "fc";
+      else if (ok && t > FAST_LIMIT) quad = "sc";
+      else if (!ok && t <= FAST_LIMIT) quad = "fw";
+      else quad = "sw";
+    }
+    return { q, i, resp, attempted, ok, marks, t, quad, marked: state.statuses[i] === "marked" || state.statuses[i] === "ans-marked" };
+  });
+
+  const attemptedTotal = correct + wrong;
+  const accuracy = attemptedTotal > 0 ? Math.round((correct / attemptedTotal) * 100) : 0;
+  const pct = Math.round((score / maxMarks) * 100);
+  const avgTime = Math.round(state.elapsedSec / QUESTIONS.length);
+
+  // 1. Scoreboard
+  document.getElementById("score-grid").innerHTML = `
+    <div class="score-card"><div class="sc-lbl">Total Score</div><div class="sc-val" style="color:var(--accent);">${score} / ${maxMarks}</div><div class="sc-sub">${pct}% of max marks</div></div>
+    <div class="score-card"><div class="sc-lbl">Accuracy</div><div class="sc-val" style="color:${accuracy >= 75 ? 'var(--green)' : accuracy >= 50 ? 'var(--amber)' : 'var(--red)'};">${accuracy}%</div><div class="sc-sub">${correct} correct out of ${attemptedTotal} attempted</div></div>
+    <div class="score-card"><div class="sc-lbl">Correct / Wrong / Skip</div><div class="sc-val"><span style="color:var(--green);">${correct}</span> / <span style="color:var(--red);">${wrong}</span> / <span style="color:var(--text-muted);">${unattempted}</span></div><div class="sc-sub">Total 26 questions</div></div>
+    <div class="score-card"><div class="sc-lbl">Total Time Taken</div><div class="sc-val">${formatTime(state.elapsedSec)}</div><div class="sc-sub">Avg ${avgTime}s per question</div></div>
+  `;
+
+  // 2. 4-Quadrant Matrix
+  const quads = { fc: [], sc: [], fw: [], sw: [] };
+  evals.forEach(e => { if (quads[e.quad]) quads[e.quad].push(e); });
+
+  const makeChips = arr => arr.length === 0
+    ? `<span style="font-size:12px; color:var(--text-muted);">None</span>`
+    : arr.map(e => `<button class="q-chip" onclick="jumpToReview(${e.q.id})">Q${e.q.id} (${e.t}s)</button>`).join("");
+
+  document.getElementById("quad-grid").innerHTML = `
+    <div class="quad-box q-fc">
+      <div class="quad-title">⚡ Fast &amp; Correct (${quads.fc.length})</div>
+      <div class="quad-desc">Strong concepts + exam speed. Keep it locked!</div>
+      <div class="q-chips">${makeChips(quads.fc)}</div>
+    </div>
+    <div class="quad-box q-sc">
+      <div class="quad-title">🐢 Slow &amp; Correct (${quads.sc.length})</div>
+      <div class="quad-desc">Concept clear, but took &gt;90s. Build calculation speed.</div>
+      <div class="q-chips">${makeChips(quads.sc)}</div>
+    </div>
+    <div class="quad-box q-fw">
+      <div class="quad-title">⚠️ Fast &amp; Wrong (${quads.fw.length})</div>
+      <div class="quad-desc">Silly mistakes, unit errors, or impulsive guessing.</div>
+      <div class="q-chips">${makeChips(quads.fw)}</div>
+    </div>
+    <div class="quad-box q-sw">
+      <div class="quad-title">🔥 Slow &amp; Wrong (${quads.sw.length})</div>
+      <div class="quad-desc">Ego traps / concept gaps. Highest rank-killer bucket.</div>
+      <div class="q-chips">${makeChips(quads.sw)}</div>
+    </div>
+  `;
+
+  // 3. Sub-Topic Breakdown
+  const topics = {};
+  evals.forEach(e => {
+    const t = e.q.topic;
+    if (!topics[t]) topics[t] = { total: 0, correct: 0, wrong: 0, time: 0 };
+    topics[t].total++;
+    topics[t].time += e.t;
+    if (e.ok) topics[t].correct++;
+    else if (e.attempted) topics[t].wrong++;
+  });
+
+  const topicArr = Object.entries(topics).map(([name, d]) => ({
+    name,
+    ...d,
+    acc: Math.round((d.correct / d.total) * 100),
+    avgT: Math.round(d.time / d.total)
+  })).sort((a, b) => a.acc - b.acc);
+
+  document.getElementById("topic-table").innerHTML = `
+    <thead>
+      <tr><th>Sub-Topic</th><th>Questions</th><th>Correct</th><th>Wrong</th><th>Avg Time</th><th>Mastery</th></tr>
+    </thead>
+    <tbody>
+      ${topicArr.map(t => {
+        const col = t.acc >= 75 ? "var(--green)" : t.acc >= 45 ? "var(--amber)" : "var(--red)";
+        return `<tr>
+          <td><b>${t.name}</b></td>
+          <td>${t.total}</td>
+          <td style="color:var(--green);">${t.correct}</td>
+          <td style="color:var(--red);">${t.wrong}</td>
+          <td>${t.avgT}s</td>
+          <td><span class="bar-track"><span class="bar-fill" style="width:${t.acc}%; background:${col};"></span></span><b>${t.acc}%</b></td>
+        </tr>`;
+      }).join("")}
+    </tbody>
+  `;
+
+  const strongTopics = topicArr.filter(t => t.acc >= 70);
+  const weakTopics = topicArr.filter(t => t.acc < 60);
+
+  document.getElementById("sw-grid").innerHTML = `
+    <div class="sw-card">
+      <h3 style="color:var(--green);">✅ Strong Concepts</h3>
+      <ul>${strongTopics.length ? strongTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% mastery (${t.correct}/${t.total})</li>`).join("") : "<li>No topic crossed 70% yet — revise core NLM, FBD & Friction notes and re-attempt.</li>"}</ul>
+    </div>
+    <div class="sw-card">
+      <h3 style="color:var(--red);">🎯 Weak Points to Fix First</h3>
+      <ul>${weakTopics.length ? weakTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% (${t.correct}/${t.total}, avg ${t.avgT}s)</li>`).join("") : "<li>Solid all-round performance across all Newton's Laws of Motion sub-topics!</li>"}</ul>
+    </div>
+  `;
+
+  // 4. Personalized Guidance
+  const tips = [];
+  if (weakTopics.length > 0) {
+    tips.push(`<b>Priority Revision:</b> Focus first on <b>${weakTopics.slice(0, 2).map(t => t.name).join(" & ")}</b>. Re-solve the wrong/skipped questions in these topics without looking at the solution.`);
+  }
+  if (quads.fw.length >= 2) {
+    tips.push(`<b>Cut Silly / Unit Errors (${quads.fw.length} Fast &amp; Wrong):</b> In NLM & Friction, 90% of fast mistakes come from missing a component of Normal reaction (N = mg cosθ ± F sinθ) or wrong friction direction. Always sketch a 3-second FBD first.`);
+  }
+  if (quads.sw.length >= 1) {
+    tips.push(`<b>Avoid Ego Traps (${quads.sw.length} Slow &amp; Wrong):</b> You spent &gt;90s on Q${quads.sw.map(e => e.q.id).join(", Q")} and still lost marks. In real NEET/JEE, mark and skip if no clean equation forms within 60 seconds.`);
+  }
+  if (quads.sc.length >= 2) {
+    tips.push(`<b>Speed Upgrade (${quads.sc.length} Slow &amp; Correct):</b> Your concepts are right—use slope = derivative and area = integral directly on graphs to shave 20–30 seconds per question.`);
+  }
+  if (unattempted >= 5) {
+    tips.push(`<b>Attempt Rate:</b> You skipped ${unattempted} questions. Do a rapid Round 1 of direct conceptual &amp; single-step graph MCQs in under 5 minutes to bank easy marks first.`);
+  }
+  if (tips.length === 0) {
+    tips.push(`<b>Top-Tier NLM Execution:</b> High accuracy with controlled timing. Re-attempt this KPP in 20 minutes next week to push into AIIMS/top-rank speed.`);
+  }
+  document.getElementById("guidance-list").innerHTML = tips.map(t => `<li class="guidance-item">${t}</li>`).join("");
+
+  // 5. Filterable Solutions
+  window._evals = evals;
+  renderFilterBar();
+  renderReviewList();
+}
+
+function renderFilterBar() {
+  const evals = window._evals;
+  const counts = {
+    all: evals.length,
+    wrong: evals.filter(e => e.attempted && !e.ok).length,
+    unattempted: evals.filter(e => !e.attempted).length,
+    correct: evals.filter(e => e.ok).length,
+    marked: evals.filter(e => e.marked).length,
+    traps: evals.filter(e => e.t > 90).length
+  };
+  const tabs = [
+    ["all", `All (${counts.all})`],
+    ["wrong", `Wrong (${counts.wrong})`],
+    ["unattempted", `Unattempted (${counts.unattempted})`],
+    ["correct", `Correct (${counts.correct})`],
+    ["marked", `Marked (${counts.marked})`],
+    ["traps", `Time Traps >90s (${counts.traps})`]
+  ];
+  document.getElementById("filter-bar").innerHTML = tabs.map(([k, lbl]) =>
+    `<button class="filter-btn ${currentFilter === k ? "active" : ""}" onclick="setFilter('${k}')">${lbl}</button>`
+  ).join("");
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  renderFilterBar();
+  renderReviewList();
+}
+
+function jumpToReview(qId) {
+  currentFilter = "all";
+  renderFilterBar();
+  renderReviewList();
+  const el = document.getElementById("rev-q-" + qId);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function toggleMistakeTag(qId, tag) {
+  if (mistakeTags[qId] === tag) delete mistakeTags[qId];
+  else mistakeTags[qId] = tag;
+  localStorage.setItem(MISTAKE_KEY, JSON.stringify(mistakeTags));
+  renderReviewList();
+}
+
+function renderReviewList() {
+  const letters = ["", "A", "B", "C", "D"];
+  let list = window._evals;
+  if (currentFilter === "wrong") list = list.filter(e => e.attempted && !e.ok);
+  else if (currentFilter === "unattempted") list = list.filter(e => !e.attempted);
+  else if (currentFilter === "correct") list = list.filter(e => e.ok);
+  else if (currentFilter === "marked") list = list.filter(e => e.marked);
+  else if (currentFilter === "traps") list = list.filter(e => e.t > 90);
+
+  if (list.length === 0) {
+    document.getElementById("review-list").innerHTML = `<div style="color:var(--text-muted); padding:16px;">No questions in this filter.</div>`;
+    return;
+  }
+
+  const mOptions = ["Silly Error", "Concept Gap", "Formula Forgot", "Calculation / Unit"];
+
+  document.getElementById("review-list").innerHTML = list.map(e => {
+    const q = e.q;
+    const statusBadge = !e.attempted
+      ? `<span class="badge badge-amber">Unattempted (0)</span>`
+      : e.ok
+        ? `<span class="badge badge-green">Correct (+4)</span>`
+        : `<span class="badge badge-red">Wrong (${e.marks})</span>`;
+
+    const userAnsText = !e.attempted
+      ? `<span style="color:var(--text-muted);">Not Attempted</span>`
+      : q.type === "mmcq"
+        ? `Options ${e.resp.map(n => letters[n]).join(", ")}`
+        : q.type === "mcq"
+          ? `Option ${letters[e.resp]} (${q.options[e.resp - 1]})`
+          : `<b>${e.resp}</b>`;
+
+    const corrAnsText = q.type === "mmcq"
+      ? `Options ${q.answer.map(n => letters[n]).join(", ")}`
+      : q.type === "mcq"
+        ? `Option ${letters[q.answer]} (${q.options[q.answer - 1]})`
+        : `<b>${q.answer}</b>`;
+
+    const curTag = mistakeTags[q.id] || "";
+
+    return `
+      <div class="rev-card" id="rev-q-${q.id}">
+        <div class="rev-top">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <b style="font-size:16px; color:var(--text-bright);">Q${q.id}.</b>
+            ${statusBadge}
+            <span class="badge badge-purple">${q.topic}</span>
+            ${q.exam ? `<span class="badge badge-blue">${q.exam}</span>` : ""}
+          </div>
+          <span style="font-size:13px; color:var(--accent); font-weight:700;">⏱ Time: ${e.t}s</span>
+        </div>
+
+        <div class="q-text" style="margin-bottom:10px; font-size:15px;">${q.text}</div>
+        ${q.svg ? `<div class="q-diagram">${q.svg}</div>` : ""}
+
+        <div class="rev-ans-row">
+          <div><span style="color:var(--text-muted);">Your Answer:</span> ${userAnsText}</div>
+          <div><span style="color:var(--text-muted);">Correct Answer:</span> <span style="color:var(--green);">${corrAnsText}</span></div>
+        </div>
+
+        <div class="sol-box">
+          <div class="formula-pill">Key Concept: ${q.formula}</div>
+          <div>${q.solution}</div>
+        </div>
+
+        <div class="mistake-row">
+          <span>Tag Mistake:</span>
+          ${mOptions.map(m => `<button class="mtag-btn ${curTag === m ? "active" : ""}" onclick="toggleMistakeTag(${q.id}, '${m}')">${m}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+</script>
+<script data-goatcounter="https://likhith.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
