@@ -3,931 +3,855 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saleem Sir KPP CBT Portal | Yakeen 2.0 2027</title>
+<title>Saleem Sir KPP CBT Portal | BishwasMedDiaries</title>
 <style>
   :root {
-    --bg-main: #0b1120;
-    --bg-panel: #111827;
-    --bg-card: #1e293b;
-    --bg-card-hover: #263449;
-    --border: #2e3d54;
+    --bg-base: #060913;
+    --bg-sidebar: rgba(12, 18, 34, 0.90);
+    --bg-panel: rgba(15, 23, 42, 0.84);
+    --bg-card: rgba(21, 32, 56, 0.88);
+    --bg-card-hover: rgba(30, 46, 82, 0.98);
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-bright: rgba(129, 140, 248, 0.58);
+    --text-bright: #f8fafc;
     --text-main: #e2e8f0;
     --text-muted: #94a3b8;
-    --text-bright: #f8fafc;
-    --accent: #38bdf8;
-    --accent-dark: #0284c7;
-    --green: #22c55e;
-    --green-bg: rgba(34, 197, 94, 0.14);
-    --purple: #a855f7;
-    --purple-bg: rgba(168, 85, 247, 0.16);
-    --amber: #f59e0b;
-    --amber-bg: rgba(245, 158, 11, 0.14);
+    --grad-hero: linear-gradient(125deg, #0ea5e9 0%, #6366f1 48%, #d946ef 100%);
+    --grad-text: linear-gradient(135deg, #7dd3fc 0%, #c4b5fd 50%, #f5d0fe 100%);
+    --grad-btn: linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #9333ea 100%);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg-main);
+    background: var(--bg-base);
+    background-image:
+      radial-gradient(ellipse 75% 45% at 10% 0%, rgba(14, 165, 233, 0.22), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 92% 4%, rgba(168, 85, 247, 0.22), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 50% 100%, rgba(236, 72, 153, 0.12), transparent 65%);
     color: var(--text-main);
-    line-height: 1.55;
+    line-height: 1.5;
     min-height: 100vh;
   }
 
   a { text-decoration: none; color: inherit; }
 
-  .wrap {
-    max-width: 1060px;
-    margin: 0 auto;
-    padding: 26px 16px 60px;
+  /* Top Brand Bar: BishwasMedDiaries at Top-Left + Quick Surprise Actions on Top-Right */
+  .top-header {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(6, 9, 19, 0.86);
+    border-bottom: 1px solid var(--border-subtle);
   }
-
-  /* Group Brand Bar */
-  .brand-bar {
+  .top-header-inner {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 12px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 16px;
   }
-  .group-brand {
+
+  .brand-pill {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
-    padding: 6px 14px 6px 7px;
+    padding: 6px 16px 6px 7px;
     border-radius: 999px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(168, 85, 247, 0.16));
+    border: 1px solid rgba(129, 140, 248, 0.42);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   }
-  .group-logo {
-    width: 34px;
-    height: 34px;
+  .brand-pill img {
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1.5px solid var(--accent);
+    border: 1.5px solid #38bdf8;
     background: #fff;
-    flex-shrink: 0;
   }
-  .group-name {
+  .brand-pill span {
     font-size: 14px;
     font-weight: 800;
     color: var(--text-bright);
     letter-spacing: 0.02em;
   }
-  .credit-footer {
-    margin-top: 22px;
-    text-align: center;
-    font-size: 11px;
-    color: rgba(148, 163, 184, 0.38);
-    letter-spacing: 0.04em;
-    user-select: none;
-  }
-  .credit-footer b { color: inherit; font-weight: 600; }
 
-  /* Header / Hero */
-  .hero {
-    background: linear-gradient(145deg, #111827 0%, #0f172a 60%, #172554 100%);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 26px 24px;
-    margin-bottom: 22px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
   }
-  .hero-top {
+
+  .surprise-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 11px;
+    border: none;
+    background: var(--grad-hero);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.38);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .surprise-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+
+  .neet-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 11px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    font-size: 12px;
+    font-weight: 700;
+    color: #7dd3fc;
+  }
+
+  /* Shell Layout: Left Chapter Rail (Desktop) + Right Main Content */
+  .shell {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 20px 18px 64px;
+    display: grid;
+    grid-template-columns: 275px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* Left Chapter Navigation Rail */
+  .chap-rail {
+    position: sticky;
+    top: 18px;
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 14px 12px;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+  }
+  .chap-rail::-webkit-scrollbar { width: 5px; }
+  .chap-rail::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+
+  .rail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 6px 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .rail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .rail-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .rail-btn:hover {
+    background: rgba(30, 41, 59, 0.78);
+    border-color: rgba(148, 163, 184, 0.2);
+    color: #fff;
+  }
+  .rail-btn.active {
+    background: var(--grad-btn);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+  }
+  .rail-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .rail-num {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(148, 163, 184, 0.16);
+    color: #cbd5e1;
+    flex-shrink: 0;
+  }
+  .rail-btn.active .rail-num {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+  .rail-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rail-cnt {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.55);
+    color: #94a3b8;
+    flex-shrink: 0;
+  }
+  .rail-btn.active .rail-cnt {
+    background: rgba(0, 0, 0, 0.28);
+    color: #fff;
+  }
+
+  /* Right Main Area */
+  .main-col {
+    min-width: 0;
+  }
+
+  /* Vibrant Gradient Hero Card */
+  .hero-grad {
+    position: relative;
+    border-radius: 20px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+    background:
+      linear-gradient(125deg, rgba(14, 165, 233, 0.28) 0%, rgba(99, 102, 241, 0.25) 50%, rgba(217, 70, 239, 0.23) 100%),
+      rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(165, 180, 252, 0.36);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+  }
+  .hero-top-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 16px;
   }
-  .pill {
-    display: inline-block;
-    padding: 4px 10px;
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
     border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(125, 211, 252, 0.4);
+    color: #bae6fd;
   }
-  .pill-blue { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
-  .pill-green { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
-  .pill-purple { background: var(--purple-bg); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
-  .pill-amber { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+  .hero-grad h1 {
+    font-size: clamp(22px, 3.2vw, 30px);
+    font-weight: 900;
+    margin: 9px 0 5px;
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-grad p {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    max-width: 680px;
+  }
 
-  .hero h1 {
-    font-size: clamp(22px, 4vw, 30px);
-    color: var(--text-bright);
-    margin: 8px 0 4px;
-    letter-spacing: -0.01em;
-  }
-  .hero p {
-    font-size: 14px;
-    color: var(--text-muted);
-    max-width: 650px;
-  }
-
-  .stats-row {
+  .metrics-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: repeat(4, minmax(115px, 1fr));
     gap: 10px;
     margin-top: 18px;
   }
-  .stat-box {
-    background: rgba(11, 17, 32, 0.65);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+  .metric-card {
+    background: rgba(6, 9, 19, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 13px;
     padding: 11px 14px;
+    backdrop-filter: blur(8px);
   }
-  .stat-box .lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .stat-box .val { font-size: 20px; font-weight: 800; color: var(--text-bright); margin-top: 2px; }
+  .metric-card .m-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+  }
+  .metric-card .m-val {
+    font-size: 21px;
+    font-weight: 900;
+    color: #fff;
+    margin-top: 2px;
+  }
 
-  /* Controls: Search & Chapter Filters */
-  .controls {
+  /* Continue In-Progress Banner (Auto-appears if user has saved progress!) */
+  .resume-shelf {
+    display: none;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(217, 70, 239, 0.12));
+    border: 1px solid rgba(251, 191, 36, 0.42);
+  }
+  .resume-shelf.show { display: block; }
+  .resume-shelf-head {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fcd34d;
+    margin-bottom: 10px;
+  }
+  .resume-chips {
     display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .resume-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fef3c7;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.15s ease;
+  }
+  .resume-link:hover { transform: translateY(-1px); border-color: #fbbf24; }
+
+  /* Centered Search Bar in Middle (Just like the first version!) */
+  .center-search-section {
+    margin-bottom: 18px;
   }
   .search-wrap {
     position: relative;
-  }
-  .search-input {
     width: 100%;
-    background: var(--bg-panel);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 16px 12px 42px;
-    font-size: 15px;
-    color: var(--text-bright);
-    outline: none;
-    transition: border-color 0.15s ease;
   }
-  .search-input:focus { border-color: var(--accent); }
-  .search-icon {
+  .search-wrap .s-icon {
     position: absolute;
-    left: 14px;
+    left: 16px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--text-muted);
     font-size: 16px;
     pointer-events: none;
   }
+  .search-input {
+    width: 100%;
+    padding: 13px 42px 13px 44px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(129, 140, 248, 0.4);
+    background: rgba(15, 23, 42, 0.92);
+    color: var(--text-bright);
+    font-size: 15px;
+    outline: none;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .search-input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+  }
+  .search-clear {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(148, 163, 184, 0.22);
+    color: var(--text-bright);
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+  }
+  .search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
 
-  .filter-chips {
+  /* Unit Filter Tabs */
+  .unit-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin-bottom: 18px;
   }
-  .chip {
-    background: var(--bg-panel);
+  .unit-tab {
+    padding: 8px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(15, 23, 42, 0.85);
     color: var(--text-muted);
-    border: 1px solid var(--border);
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.15s ease;
   }
-  .chip:hover { background: var(--bg-card); color: var(--text-bright); }
-  .chip.active {
-    background: var(--accent);
-    color: #0b1120;
-    border-color: var(--accent);
-    font-weight: 700;
+  .unit-tab:hover {
+    color: #fff;
+    border-color: rgba(129, 140, 248, 0.45);
+  }
+  .unit-tab.active {
+    background: var(--grad-hero);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
   }
 
-  /* Chapter Sections */
-  .chapter-block {
-    margin-bottom: 28px;
+  /* Phone Chapter Dropdown */
+  .mobile-chap-picker {
+    display: none;
+    margin-bottom: 16px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(129, 140, 248, 0.38);
+    border-radius: 14px;
+    padding: 12px 14px;
   }
-  .chapter-head {
+  .mobile-chap-picker label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #93c5fd;
+    margin-bottom: 6px;
+  }
+  .mobile-chap-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: #090e1c;
+    color: var(--text-bright);
+    font-size: 13.5px;
+    font-weight: 700;
+    outline: none;
+  }
+
+  /* Chapter Section Blocks */
+  .chap-block {
+    margin-bottom: 26px;
+    scroll-margin-top: 20px;
+  }
+  .chap-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 13px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
   }
-  .chapter-head h2 {
-    font-size: 18px;
-    color: var(--text-bright);
+  .chap-header::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--chap-grad);
+  }
+  .chap-h-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 11px;
+    padding-left: 4px;
   }
-  .chapter-count {
-    font-size: 12px;
+  .chap-badge {
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--chap-grad);
+    color: #060913;
+  }
+  .chap-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--text-bright);
+  }
+  .chap-sub {
+    font-size: 12.5px;
     color: var(--text-muted);
-    font-weight: 600;
+  }
+  .chap-count-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(30, 41, 59, 0.95);
+    border: 1px solid var(--border-subtle);
+    color: #e2e8f0;
   }
 
+  /* Cards Grid (Always Cards!) */
   .kpp-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 13px;
   }
-
   .kpp-card {
-    background: var(--bg-panel);
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 15px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
-    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    gap: 12px;
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
   }
   .kpp-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-    background: #151f33;
+    transform: translateY(-3px);
+    border-color: var(--border-bright);
+    background: var(--bg-card-hover);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
   }
-
-  .kpp-top {
+  .card-top {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
-  .kpp-num {
-    background: linear-gradient(135deg, #0284c7, #2563eb);
-    color: #fff;
-    font-weight: 800;
-    font-size: 13px;
-    padding: 4px 11px;
-    border-radius: 8px;
-    letter-spacing: 0.03em;
+  .kpp-tag {
+    font-size: 12.5px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 7px;
+    background: var(--chap-grad);
+    color: #060913;
   }
-  .kpp-title {
-    font-size: 17px;
+  .status-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .st-resume {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.42);
+  }
+  .st-new {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.38);
+  }
+  .card-title {
+    font-size: 14.5px;
     font-weight: 700;
     color: var(--text-bright);
-    margin-bottom: 4px;
+    line-height: 1.4;
   }
-  .kpp-sub {
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-
-  .kpp-meta {
+  .card-meta {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
     font-size: 12px;
     color: var(--text-muted);
+    padding-top: 9px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    margin-bottom: 10px;
   }
-  .meta-tag {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    padding: 4px 9px;
-    border-radius: 7px;
-    font-weight: 600;
-  }
-
-  .btn-start {
+  .card-cta {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    width: 100%;
-    background: rgba(56, 189, 248, 0.15);
-    color: #7dd3fc;
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    padding: 10px 14px;
+    padding: 9px 12px;
     border-radius: 10px;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
+    background: rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(129, 140, 248, 0.36);
+    color: #e0e7ff;
     transition: all 0.15s ease;
   }
-  .kpp-card:hover .btn-start {
-    background: linear-gradient(135deg, #0284c7, #2563eb);
-    color: #fff;
+  .kpp-card:hover .card-cta {
+    background: var(--grad-btn);
     border-color: transparent;
+    color: #fff;
+  }
+
+  /* Surprise Modal (Daily Random KPP / Quick Revision Challenge) */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .surprise-modal {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 20px;
+    padding: 24px;
+    background: linear-gradient(145deg, #0f172a, #1e1b4b);
+    border: 1px solid rgba(165, 180, 252, 0.45);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    text-align: center;
+  }
+  .sm-kicker {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(232, 121, 249, 0.18);
+    color: #f5d0fe;
+    border: 1px solid rgba(232, 121, 249, 0.4);
+    margin-bottom: 10px;
+  }
+  .sm-code {
+    font-size: 28px;
+    font-weight: 900;
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 4px;
+  }
+  .sm-chap { font-size: 13px; color: #7dd3fc; font-weight: 700; margin-bottom: 6px; }
+  .sm-title { font-size: 15px; color: #f8fafc; font-weight: 700; margin-bottom: 14px; }
+  .sm-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin-bottom: 18px;
+  }
+  .sm-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .sm-btn-sec {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(15, 23, 42, 0.85);
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sm-btn-go {
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: var(--grad-hero);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 800;
   }
 
   .empty-state {
     text-align: center;
-    padding: 40px 20px;
-    background: var(--bg-panel);
-    border: 1px dashed var(--border);
-    border-radius: 14px;
+    padding: 42px 20px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px dashed var(--border-subtle);
     color: var(--text-muted);
   }
 
   .footer-note {
-    margin-top: 34px;
-    padding: 14px 16px;
+    margin-top: 30px;
+    padding: 13px 16px;
+    border-radius: 12px;
     background: rgba(245, 158, 11, 0.08);
     border: 1px solid rgba(245, 158, 11, 0.25);
-    border-radius: 12px;
-    font-size: 13px;
+    font-size: 12.5px;
     color: #fde68a;
     text-align: center;
   }
+  .credit-footer {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(148, 163, 184, 0.38);
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 920px) {
+    .shell {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 14px 14px 56px;
+    }
+    .chap-rail { display: none; }
+    .mobile-chap-picker { display: block; }
+    .unit-tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      gap: 8px;
+      scrollbar-width: none;
+    }
+    .unit-tabs::-webkit-scrollbar { display: none; }
+    .unit-tab { flex: 0 0 auto; white-space: nowrap; padding: 7px 12px; font-size: 12px; }
+  }
 
   @media (max-width: 600px) {
-    .wrap { padding: 16px 12px 48px; }
-    .hero { padding: 18px 16px; }
-    .kpp-grid { grid-template-columns: 1fr; }
+    .top-header-inner { padding: 10px 14px; }
+    .neet-badge { display: none; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .metric-card { padding: 9px 12px; }
+    .metric-card .m-val { font-size: 18px; }
+    .hero-grad { padding: 18px 16px; border-radius: 16px; }
+    .chap-header { padding: 10px 12px; }
+    .chap-title { font-size: 15px; }
+    .kpp-grid { grid-template-columns: 1fr; gap: 10px; }
   }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <div class="brand-bar">
-    <div class="group-brand">
-      <img src="data:image/jpeg;base64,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" alt="BishwasMedDiaries Logo" class="group-logo">
-      <span class="group-name">BishwasMedDiaries</span>
+<!-- Top Bar: BishwasMedDiaries at Top-Left + Surprise Challenge Button at Top-Right -->
+<header class="top-header">
+  <div class="top-header-inner">
+    <div class="brand-pill">
+      <img src="data:image/jpeg;base64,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" alt="BishwasMedDiaries">
+      <span>BishwasMedDiaries</span>
     </div>
-    <span class="pill pill-green">🌙 Dark Mode • Phone &amp; Laptop</span>
+
+    <div class="top-actions">
+      <span class="neet-badge" id="neet-countdown">🎯 NEET 2027 Mission</span>
+      <button type="button" class="surprise-btn" onclick="openRandomChallenge()">🎲 Random Revision KPP</button>
+    </div>
   </div>
-  <div class="hero">
-    <div class="hero-top">
-      <div>
-        <span class="pill pill-blue">YAKEEN 2.0 2027 • PHYSICS BY SALEEM BHAIYA</span>
-        <h1>NTA CBT Mode — KPP Practice Portal</h1>
-        <p>Eye-care dark mode CBT tests with per-question timer, 4-quadrant analytics, weak-point guidance &amp; 1-tap mistake sheet.</p>
+</header>
+
+<!-- Main 2-Column Dashboard Shell -->
+<div class="shell">
+  <!-- Left Chapter Navigation Rail (Desktop) -->
+  <aside class="chap-rail" aria-label="Chapters navigation">
+    <div class="rail-head">
+      <span>Chapters (01–14)</span>
+      <span id="rail-total-badge">47 KPPs</span>
+    </div>
+    <div class="rail-list" id="chapter-rail"></div>
+  </aside>
+
+  <!-- Right Main Content -->
+  <main class="main-col">
+    <!-- Vibrant Gradient Hero -->
+    <section class="hero-grad">
+      <div class="hero-top-row">
+        <div>
+          <span class="hero-badge">✨ Yakeen 2.0 2027 • Physics by Saleem Bhaiya</span>
+          <h1>NTA CBT KPP Practice Portal</h1>
+          <p>Arranged in exact NEET syllabus sequence from KPP 01 to KPP 47. Search below, filter by unit, or hit <b>Random Revision KPP</b> for a surprise speed drill.</p>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="m-lbl">Total KPPs</div><div class="m-val" id="m-kpps">0</div></div>
+        <div class="metric-card"><div class="m-lbl">Chapters</div><div class="m-val" id="m-chaps">0</div></div>
+        <div class="metric-card"><div class="m-lbl">Total Questions</div><div class="m-val" id="m-qs">0</div></div>
+        <div class="metric-card"><div class="m-lbl">Syllabus Order</div><div class="m-val" style="font-size:16px; padding-top:4px; color:#bae6fd;">KPP 01 → 47</div></div>
+      </div>
+    </section>
+
+    <!-- Auto-Appearing Resume Shelf (when you have an unfinished test) -->
+    <section class="resume-shelf" id="resume-shelf">
+      <div class="resume-shelf-head">⚡ Continue Unfinished Tests</div>
+      <div class="resume-chips" id="resume-chips"></div>
+    </section>
+
+    <!-- Search Bar in the Middle (just like the first version!) -->
+    <div class="center-search-section">
+      <div class="search-wrap">
+        <span class="s-icon">🔍</span>
+        <input type="text" id="search-input" class="search-input" placeholder="Search by KPP number, chapter, or topic (e.g. 11, 13, Vectors, Rotational, Fluids)...">
+        <button type="button" id="search-clear" class="search-clear" title="Clear">✕</button>
       </div>
     </div>
 
-    <div class="stats-row">
-      <div class="stat-box">
-        <div class="lbl">KPPs Available</div>
-        <div class="val" id="stat-kpps">0</div>
-      </div>
-      <div class="stat-box">
-        <div class="lbl">Chapters</div>
-        <div class="val" id="stat-chapters">0</div>
-      </div>
-      <div class="stat-box">
-        <div class="lbl">Total Questions</div>
-        <div class="val" id="stat-qs">0</div>
-      </div>
+    <!-- Syllabus Unit Tabs -->
+    <div class="unit-tabs" id="unit-tabs"></div>
+
+    <!-- Clean Phone Chapter Picker -->
+    <div class="mobile-chap-picker" id="mobile-chap-picker">
+      <label for="mobile-chap-select">Select Chapter (NEET Syllabus Order)</label>
+      <select id="mobile-chap-select" class="mobile-chap-select" onchange="selectChapter(this.value)"></select>
+    </div>
+
+    <!-- Chapter-wise KPP Cards -->
+    <div id="portal-sections"></div>
+
+    <div class="footer-note">
+      ⚠️ Strictly for <b>BishwasMedDiaries</b> Telegram study group members only. Do not share these links outside the group.
+    </div>
+    <div class="credit-footer">by likhith</div>
+  </main>
+</div>
+
+<!-- Surprise Random Revision Modal -->
+<div class="modal-bg" id="surprise-modal" onclick="if(event.target===this) closeRandomModal()">
+  <div class="surprise-modal">
+    <span class="sm-kicker">🎲 Random Revision Pick</span>
+    <div class="sm-code" id="sm-code">KPP 11</div>
+    <div class="sm-chap" id="sm-chap">Vectors</div>
+    <div class="sm-title" id="sm-title">Vector Addition & Diagrams</div>
+    <div class="sm-stats" id="sm-stats">📝 30 Qs • ⏱ 40 min • 🎯 120 Marks</div>
+    <div class="sm-actions">
+      <button type="button" class="sm-btn-sec" onclick="pickRandomKpp()">↻ Spin Another</button>
+      <button type="button" class="sm-btn-sec" onclick="closeRandomModal()">Close</button>
+      <a href="kpp11.html" class="sm-btn-go" id="sm-launch">Launch Test →</a>
     </div>
   </div>
-
-  <div class="controls">
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="search-input" class="search-input" placeholder="Search by KPP number or chapter (e.g. 47, Fluids, Thermal)...">
-    </div>
-    <div class="filter-chips" id="chapter-filters"></div>
-  </div>
-
-  <div id="portal-content"></div>
-
-  <div class="footer-note">
-    ⚠️ Strictly for <b>BishwasMedDiaries</b> Telegram study group members only. Do not share these links outside the group.
-  </div>
-  <div class="credit-footer">by likhith</div>
 </div>
 
 <script>
-// =========================================================================
-// HOW TO ADD A NEW KPP (Takes 10 seconds inside GitHub Edit):
-// Just copy one { ... }, block below and paste it inside the KPPS list!
-// Make sure "file" matches the exact filename you uploaded to GitHub.
-// =========================================================================
-const KPPS = [
-  {
-    kppNo: 17,
-    chapter: "Vectors & Dimensional Analysis",
-    title: "Revision KPP: Exponential, Trig & Vector Dimensions",
-    questions: 17,
-    timeMin: 20,
-    marks: 68,
-    file: "kpp17.html",
-    storageKey: "kpp17_vec_v1",
-    isNew: true
-  },
-  {
-    kppNo: 13,
-    chapter: "Units & Measurements",
-    title: "JEE Mains PYQs: Units, Dimensions & Errors",
-    questions: 194,
-    timeMin: 90,
-    marks: 776,
-    file: "kpp13.html",
-    storageKey: "kpp13_um_v1",
-    isNew: true
-  },
-  {
-    kppNo: 12,
-    chapter: "Units & Measurements",
-    title: "Dimensional Formulas, Homogeneity & Matching",
-    questions: 40,
-    timeMin: 55,
-    marks: 160,
-    file: "kpp12.html",
-    storageKey: "kpp12_um_v1",
-    isNew: true
-  },
-  {
-    kppNo: 11,
-    chapter: "Vectors",
-    title: "Vector Addition, Resultant & Components",
-    questions: 30,
-    timeMin: 40,
-    marks: 120,
-    file: "kpp11.html",
-    storageKey: "kpp11_vec_v1",
-    isNew: true
-  },
-  {
-    kppNo: 10,
-    chapter: "Vectors",
-    title: "Vector Addition, Unit Vectors & 3D Components",
-    questions: 22,
-    timeMin: 20,
-    marks: 88,
-    file: "kpp10.html",
-    storageKey: "kpp10_vec_v1",
-    isNew: true
-  },
-  {
-    kppNo: 9,
-    chapter: "Basic Maths",
-    title: "Calculus, Maxima-Minima & Graphs",
-    questions: 72,
-    timeMin: 60,
-    marks: 288,
-    file: "kpp09.html",
-    storageKey: "kpp09_bm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 8,
-    chapter: "Basic Maths",
-    title: "Straight Lines & Heights/Distances",
-    questions: 25,
-    timeMin: 25,
-    marks: 100,
-    file: "kpp08.html",
-    storageKey: "kpp08_bm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 7,
-    chapter: "Basic Maths",
-    title: "Differentiation, Kinematics & Graphs",
-    questions: 23,
-    timeMin: 30,
-    marks: 92,
-    file: "kpp07.html",
-    storageKey: "kpp07_bm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 6,
-    chapter: "Basic Maths",
-    title: "Language & Ratio Word Problems",
-    questions: 34,
-    timeMin: 45,
-    marks: 136,
-    file: "kpp06.html",
-    storageKey: "kpp06_bm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 5,
-    chapter: "Basic Maths",
-    title: "Heights, Distances & Trigonometry",
-    questions: 15,
-    timeMin: 30,
-    marks: 60,
-    file: "kpp05.html",
-    storageKey: "kpp05_bm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 4,
-    chapter: "Basic Maths",
-    title: "Rapid Fire Binomial Approximation, AP/GP & Trig",
-    questions: 25,
-    timeMin: 10,
-    marks: 100,
-    file: "kpp04.html",
-    storageKey: "kpp04_bm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 3,
-    chapter: "Basic Maths",
-    title: "Trigonometry Reduction, Max/Min & Heights",
-    questions: 24,
-    timeMin: 20,
-    marks: 96,
-    file: "kpp03.html",
-    storageKey: "kpp03_bm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 2,
-    chapter: "Basic Maths",
-    title: "Rapid Fire Trigonometry & Identities",
-    questions: 33,
-    timeMin: 30,
-    marks: 132,
-    file: "kpp02.html",
-    storageKey: "kpp02_bm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 1,
-    chapter: "Basic Maths",
-    title: "Rapid Fire Trig Values & Identities",
-    questions: 42,
-    timeMin: 40,
-    marks: 168,
-    file: "kpp01.html",
-    storageKey: "kpp01_bm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 45,
-    chapter: "Thermal Properties of Matter",
-    title: "Expansion, Calorimetry & Radiation",
-    questions: 20,
-    timeMin: 60,
-    marks: 80,
-    file: "kpp45.html",
-    storageKey: "kpp45_thm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 44,
-    chapter: "Thermal Properties of Matter",
-    title: "Thermal Expansion, Stress & Calorimetry",
-    questions: 20,
-    timeMin: 60,
-    marks: 80,
-    file: "kpp44.html",
-    storageKey: "kpp44_thm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 43,
-    chapter: "Thermal Properties of Matter",
-    title: "Rapid Fire Radiation & Newton's Cooling",
-    questions: 22,
-    timeMin: 25,
-    marks: 88,
-    file: "kpp43.html",
-    storageKey: "kpp43_thm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 42,
-    chapter: "Simple Harmonic Motion",
-    title: "SHM Kinematics, Springs, Pendulums & JEE Adv PYQs",
-    questions: 49,
-    timeMin: 75,
-    marks: 196,
-    file: "kpp42.html",
-    storageKey: "kpp42_shm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 41,
-    chapter: "Rotational Motion",
-    title: "JEE Advanced PYQs (2000–2025)",
-    questions: 41,
-    timeMin: 90,
-    marks: 164,
-    file: "kpp41.html",
-    storageKey: "kpp41_rot_v1",
-    isNew: true
-  },
-  {
-    kppNo: 40,
-    chapter: "WET & Angular Momentum",
-    title: "Rapid Fire Rotational Energy & Angular Momentum",
-    questions: 24,
-    timeMin: 40,
-    marks: 96,
-    file: "kpp40.html",
-    storageKey: "kpp40_rot_v1",
-    isNew: true
-  },
-  {
-    kppNo: 39,
-    chapter: "Rolling Motion",
-    title: "Rolling on Inclined Plane, Speeds & Energy",
-    questions: 41,
-    timeMin: 60,
-    marks: 164,
-    file: "kpp39.html",
-    storageKey: "kpp39_rot_v1",
-    isNew: true
-  },
-  {
-    kppNo: 38,
-    chapter: "Rotational Motion",
-    title: "Rapid Fire Torque & Rotational Equilibrium",
-    questions: 17,
-    timeMin: 20,
-    marks: 68,
-    file: "kpp38.html",
-    storageKey: "kpp38_rot_v1",
-    isNew: true
-  },
-  {
-    kppNo: 37,
-    chapter: "Angular Momentum",
-    title: "Projectile, Vector & Rigid-Body Angular Momentum",
-    questions: 16,
-    timeMin: 40,
-    marks: 64,
-    file: "kpp37.html",
-    storageKey: "kpp37_rot_v1",
-    isNew: true
-  },
-  {
-    kppNo: 36,
-    chapter: "Rotational Motion",
-    title: "Rigid Body Statics, Torque & Equilibrium",
-    questions: 20,
-    timeMin: 30,
-    marks: 80,
-    file: "kpp36.html",
-    storageKey: "kpp36_rot_v1",
-    isNew: true
-  },
-  {
-    kppNo: 35,
-    chapter: "Rotational Motion",
-    title: "Moment of Inertia of Rods, Discs & Composites",
-    questions: 41,
-    timeMin: 60,
-    marks: 164,
-    file: "kpp35.html",
-    storageKey: "kpp35_rot_v1",
-    isNew: true
-  },
-  {
-    kppNo: 34,
-    chapter: "Rotational Motion",
-    title: "Level-Up Moment of Inertia & Axes Theorems",
-    questions: 17,
-    timeMin: 60,
-    marks: 68,
-    file: "kpp34.html",
-    storageKey: "kpp34_rot_v1",
-    isNew: true
-  },
-  {
-    kppNo: 33,
-    chapter: "Centre of Mass & System of Particles",
-    title: "Discrete COM, Lamina & Cavities",
-    questions: 37,
-    timeMin: 60,
-    marks: 148,
-    file: "kpp33.html",
-    storageKey: "kpp33_com_v1",
-    isNew: true
-  },
-  {
-    kppNo: 32,
-    chapter: "Centre of Mass & System of Particles",
-    title: "COM, Explosions & Cavities",
-    questions: 23,
-    timeMin: 60,
-    marks: 92,
-    file: "kpp32.html",
-    storageKey: "kpp32_com_v1",
-    isNew: true
-  },
-  {
-    kppNo: 31,
-    chapter: "Work, Energy & Power",
-    title: "123 NEET & JEE Main WEP & Power Drill",
-    questions: 123,
-    timeMin: 90,
-    marks: 492,
-    file: "kpp31.html",
-    storageKey: "kpp31_wep_v1",
-    isNew: true
-  },
-  {
-    kppNo: 30,
-    chapter: "Work, Energy & Power",
-    title: "Rapid Fire Kinetic Energy & Momentum",
-    questions: 16,
-    timeMin: 20,
-    marks: 64,
-    file: "kpp30.html",
-    storageKey: "kpp30_wep_v1",
-    isNew: true
-  },
-  {
-    kppNo: 29,
-    chapter: "Work, Energy & Power",
-    title: "Rapid Fire WEP & Vertical Circles",
-    questions: 25,
-    timeMin: 30,
-    marks: 100,
-    file: "kpp29.html",
-    storageKey: "kpp29_wep_v1",
-    isNew: true
-  },
-  {
-    kppNo: 28,
-    chapter: "Work, Energy & Power",
-    title: "Spring Energy, Inclines & Work-Energy",
-    questions: 14,
-    timeMin: 45,
-    marks: 56,
-    file: "kpp28.html",
-    storageKey: "kpp28_wep_v1",
-    isNew: true
-  },
-  {
-    kppNo: 27,
-    chapter: "Work, Energy & Power",
-    title: "Work Done, Energy & Line Integrals",
-    questions: 27,
-    timeMin: 30,
-    marks: 108,
-    file: "kpp27.html",
-    storageKey: "kpp27_wep_v1",
-    isNew: true
-  },
-  {
-    kppNo: 26,
-    chapter: "Circular Motion",
-    title: "Centripetal Force, Banking & VCM",
-    questions: 49,
-    timeMin: 60,
-    marks: 196,
-    file: "kpp26.html",
-    storageKey: "kpp26_cm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 25,
-    chapter: "Newton's Laws of Motion",
-    title: "Friction, Pulleys & Advanced NLM",
-    questions: 40,
-    timeMin: 60,
-    marks: 160,
-    file: "kpp25.html",
-    storageKey: "kpp25_nlm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 24,
-    chapter: "Newton's Laws of Motion",
-    title: "Pulleys, Constraints & Tension",
-    questions: 26,
-    timeMin: 60,
-    marks: 104,
-    file: "kpp24.html",
-    storageKey: "kpp24_nlm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 23,
-    chapter: "Newton's Laws of Motion",
-    title: "NLM, Monkeys, Springs & Pulleys",
-    questions: 31,
-    timeMin: 60,
-    marks: 124,
-    file: "kpp23.html",
-    storageKey: "kpp23_nlm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 22,
-    chapter: "Newton's Laws of Motion",
-    title: "Equilibrium, FBD & Impulse",
-    questions: 17,
-    timeMin: 60,
-    marks: 68,
-    file: "kpp22.html",
-    storageKey: "kpp22_nlm_v1",
-    isNew: true
-  },
-  {
-    kppNo: 21,
-    chapter: "Motion in a Plane",
-    title: "Projectile Motion, Graphs & Inclines",
-    questions: 15,
-    timeMin: 60,
-    marks: 60,
-    file: "kpp21.html",
-    storageKey: "kpp21_mip_v1",
-    isNew: true
-  },
-  {
-    kppNo: 20,
-    chapter: "Motion in a Plane",
-    title: "Ground & Horizontal Projectiles Drill",
-    questions: 20,
-    timeMin: 60,
-    marks: 80,
-    file: "kpp20.html",
-    storageKey: "kpp20_mip_v1",
-    isNew: true
-  },
-  {
-    kppNo: 19,
-    chapter: "Motion in a Straight Line",
-    title: "Motion Under Gravity & Multi-Stage 1D",
-    questions: 19,
-    timeMin: 45,
-    marks: 76,
-    file: "kpp19.html",
-    storageKey: "kpp19_msl_v1",
-    isNew: true
-  },
-  {
-    kppNo: 18,
-    chapter: "Motion in a Straight Line",
-    title: "104 One-Liner NEET Speed Drill",
-    questions: 104,
-    timeMin: 90,
-    marks: 416,
-    file: "kpp18.html",
-    storageKey: "kpp18_msl_v1",
-    isNew: true
-  },
-  {
-    kppNo: 16,
-    chapter: "Motion in a Straight Line",
-    title: "v–t, x–t & a–t Graphs Mastery",
-    questions: 20,
-    timeMin: 20,
-    marks: 80,
-    file: "kpp16.html",
-    storageKey: "kpp16_msl_v1",
-    isNew: true
-  },
-  {
-    kppNo: 15,
-    chapter: "Motion in a Straight Line",
-    title: "Kinematics Graphs, Concavity & Calculus",
-    questions: 25,
-    timeMin: 60,
-    marks: 100,
-    file: "kpp15.html",
-    storageKey: "kpp15_msl_v1",
-    isNew: true
-  },
-  {
-    kppNo: 14,
-    chapter: "Motion in a Straight Line",
-    title: "Full Kinematics, Calculus & Graphs Drill",
-    questions: 49,
-    timeMin: 65,
-    marks: 196,
-    file: "kpp14.html",
-    storageKey: "kpp14_msl_v1",
-    isNew: true
-  },
-  {
-    kppNo: 47,
-    chapter: "Fluids",
-    title: "Fluid Statics, Continuity & Bernoulli",
-    questions: 23,
-    timeMin: 25,
-    marks: 92,
-    file: "kpp47.html",
-    storageKey: "kpp47_fluids_offline_v1",
-    isNew: true
-  },
-  {
-    kppNo: 46,
-    chapter: "Thermal Properties of Matter",
-    title: "Calorimetry, Heating Curves & Phase Change",
-    questions: 20,
-    timeMin: 30,
-    marks: 80,
-    file: "kpp46.html",
-    storageKey: "kpp46_thermal_offline_v1",
-    isNew: true
-  }
-  // Example for your next upload:
-  // ,{
-  //   kppNo: 48,
-  //   chapter: "Fluids",
-  //   title: "Surface Tension & Viscosity",
-  //   questions: 20,
-  //   timeMin: 25,
-  //   marks: 80,
-  //   file: "kpp48surface.html",
-  //   storageKey: "kpp48_surface_offline_v1",
-  //   isNew: true
-  // }
-];
+const CHAPTERS = [["01", "Basic Mathematics & Calculus", "Trig, Calculus, Maxima-Minima & Graphs", "linear-gradient(135deg, #38bdf8, #2563eb)"], ["02", "Vectors", "Addition, Subtraction, Resolution & Diagrams", "linear-gradient(135deg, #818cf8, #6366f1)"], ["03", "Units & Measurements", "Dimensions, Homogeneity & JEE Mains PYQs", "linear-gradient(135deg, #2dd4bf, #0d9488)"], ["04", "Motion in a Straight Line", "1D Kinematics, Graphs & Motion Under Gravity", "linear-gradient(135deg, #fbbf24, #d97706)"], ["05", "Vectors & Dimensional Analysis", "Mixed Revision & Formula Dimensions", "linear-gradient(135deg, #a78bfa, #7c3aed)"], ["06", "Motion in a Plane", "Projectile Motion & 2D Trajectories", "linear-gradient(135deg, #34d399, #059669)"], ["07", "Newton's Laws of Motion", "FBD, Equilibrium, Pulleys, Friction & Impulse", "linear-gradient(135deg, #f87171, #dc2626)"], ["08", "Circular Motion", "Centripetal Force, Banking & Vertical Circle", "linear-gradient(135deg, #60a5fa, #1d4ed8)"], ["09", "Work, Energy & Power", "Work, Potential Energy, Springs & Conservation", "linear-gradient(135deg, #c084fc, #9333ea)"], ["10", "Centre of Mass & System of Particles", "COM, Collisions, Explosions & Cavities", "linear-gradient(135deg, #fb923c, #ea580c)"], ["11", "Rotational Motion", "MI, Torque, Angular Momentum & Rolling", "linear-gradient(135deg, #f472b6, #db2777)"], ["12", "Simple Harmonic Motion", "Oscillations, Springs & Pendulums", "linear-gradient(135deg, #4ade80, #16a34a)"], ["13", "Thermal Properties of Matter", "Expansion, Calorimetry & Heat Transfer", "linear-gradient(135deg, #facc15, #ca8a04)"], ["14", "Fluid Mechanics", "Fluid Statics, Continuity & Bernoulli", "linear-gradient(135deg, #22d3ee, #0891b2)"]];
+const UNIT_GROUPS = [{"id": "all", "label": "All Units (Ch 01–14)", "steps": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]}, {"id": "u1", "label": "Unit 1 • Math, Vectors, Units & Kinematics", "steps": ["01", "02", "03", "04", "05", "06"]}, {"id": "u2", "label": "Unit 2 • Laws of Motion, Work, Rotational & SHM", "steps": ["07", "08", "09", "10", "11", "12"]}, {"id": "u3", "label": "Unit 3 • Thermal Properties & Fluids", "steps": ["13", "14"]}];
+const KPPS = [{"kppNo": 1, "chapter": "Basic Mathematics & Calculus", "title": "Rapid Fire Trig Values, Identities & Small-Angle", "questions": 42, "timeMin": 40, "marks": 168, "file": "kpp01.html", "storageKey": "kpp01_bm_v1", "isNew": false}, {"kppNo": 2, "chapter": "Basic Mathematics & Calculus", "title": "Rapid Fire Trigonometry & Identities", "questions": 33, "timeMin": 30, "marks": 132, "file": "kpp02.html", "storageKey": "kpp02_bm_v1", "isNew": false}, {"kppNo": 3, "chapter": "Basic Mathematics & Calculus", "title": "Trigonometry Reduction, Max/Min & Heights", "questions": 24, "timeMin": 20, "marks": 96, "file": "kpp03.html", "storageKey": "kpp03_bm_v1", "isNew": false}, {"kppNo": 4, "chapter": "Basic Mathematics & Calculus", "title": "Rapid Fire Binomial Approximation, AP/GP & Trig", "questions": 25, "timeMin": 10, "marks": 100, "file": "kpp04.html", "storageKey": "kpp04_bm_v1", "isNew": false}, {"kppNo": 5, "chapter": "Basic Mathematics & Calculus", "title": "Heights, Distances & Trigonometry", "questions": 15, "timeMin": 30, "marks": 60, "file": "kpp05.html", "storageKey": "kpp05_bm_v1", "isNew": false}, {"kppNo": 6, "chapter": "Basic Mathematics & Calculus", "title": "Language & Ratio Word Problems", "questions": 34, "timeMin": 45, "marks": 136, "file": "kpp06.html", "storageKey": "kpp06_bm_v1", "isNew": false}, {"kppNo": 7, "chapter": "Basic Mathematics & Calculus", "title": "Differentiation, Kinematics & Graphs", "questions": 23, "timeMin": 30, "marks": 92, "file": "kpp07.html", "storageKey": "kpp07_bm_v1", "isNew": false}, {"kppNo": 8, "chapter": "Basic Mathematics & Calculus", "title": "Straight Lines & Heights/Distances", "questions": 25, "timeMin": 25, "marks": 100, "file": "kpp08.html", "storageKey": "kpp08_bm_v1", "isNew": false}, {"kppNo": 9, "chapter": "Basic Mathematics & Calculus", "title": "Calculus, Maxima-Minima & Graphs", "questions": 72, "timeMin": 60, "marks": 288, "file": "kpp09.html", "storageKey": "kpp09_bm_v1", "isNew": false}, {"kppNo": 10, "chapter": "Vectors", "title": "Vector Addition, 3D Cube, Unit Vectors & Diagrams", "questions": 22, "timeMin": 20, "marks": 88, "file": "kpp10.html", "storageKey": "kpp10_vec_v2", "isNew": true}, {"kppNo": 11, "chapter": "Vectors", "title": "Vector Addition, Diagrams, Resultant & Components", "questions": 30, "timeMin": 40, "marks": 120, "file": "kpp11.html", "storageKey": "kpp11_vec_v2", "isNew": true}, {"kppNo": 12, "chapter": "Units & Measurements", "title": "Dimensional Homogeneity, Match-the-Column & Real Gas", "questions": 40, "timeMin": 55, "marks": 160, "file": "kpp12.html", "storageKey": "kpp12_um_v2", "isNew": true}, {"kppNo": 13, "chapter": "Units & Measurements", "title": "Units, Dimensions, Match-the-Column, Errors & Vernier/Screw Gauge", "questions": 194, "timeMin": 90, "marks": 776, "file": "kpp13.html", "storageKey": "kpp13_um_v3", "isNew": true}, {"kppNo": 14, "chapter": "Motion in a Straight Line", "title": "Full Kinematics & Graphs Drill", "questions": 49, "timeMin": 65, "marks": 196, "file": "kpp14.html", "storageKey": "kpp14_msl_v1", "isNew": false}, {"kppNo": 15, "chapter": "Motion in a Straight Line", "title": "Kinematics Graphs & Calculus", "questions": 25, "timeMin": 60, "marks": 100, "file": "kpp15.html", "storageKey": "kpp15_msl_v1", "isNew": false}, {"kppNo": 16, "chapter": "Motion in a Straight Line", "title": "Graphs & Kinematics", "questions": 20, "timeMin": 20, "marks": 80, "file": "kpp16.html", "storageKey": "kpp16_msl_v1", "isNew": false}, {"kppNo": 17, "chapter": "Vectors & Dimensional Analysis", "title": "Revision KPP: Exponential, Trig & Vector Dimensions", "questions": 17, "timeMin": 20, "marks": 68, "file": "kpp17.html", "storageKey": "kpp17_vec_v2", "isNew": true}, {"kppNo": 18, "chapter": "Motion in a Straight Line", "title": "104 One-Liner NEET Speed Drill", "questions": 104, "timeMin": 90, "marks": 416, "file": "kpp18.html", "storageKey": "kpp18_msl_v1", "isNew": false}, {"kppNo": 19, "chapter": "Motion in a Straight Line", "title": "Motion Under Gravity & 1D Kinematics", "questions": 19, "timeMin": 45, "marks": 76, "file": "kpp19.html", "storageKey": "kpp19_msl_v1", "isNew": false}, {"kppNo": 20, "chapter": "Motion in a Plane", "title": "Projectile Motion & Inclines", "questions": 20, "timeMin": 60, "marks": 80, "file": "kpp20.html", "storageKey": "kpp20_mip_v1", "isNew": false}, {"kppNo": 21, "chapter": "Motion in a Plane", "title": "Projectile Motion & Trajectories", "questions": 15, "timeMin": 60, "marks": 60, "file": "kpp21.html", "storageKey": "kpp21_mip_v1", "isNew": false}, {"kppNo": 22, "chapter": "Newton's Laws of Motion", "title": "Equilibrium, FBD & Impulse", "questions": 17, "timeMin": 60, "marks": 68, "file": "kpp22.html", "storageKey": "kpp22_nlm_v1", "isNew": false}, {"kppNo": 23, "chapter": "Newton's Laws of Motion", "title": "NLM, Pulleys, Monkeys & Tension", "questions": 31, "timeMin": 60, "marks": 124, "file": "kpp23.html", "storageKey": "kpp23_nlm_v1", "isNew": false}, {"kppNo": 24, "chapter": "Newton's Laws of Motion", "title": "Pulleys, Constraints & Tension", "questions": 26, "timeMin": 60, "marks": 104, "file": "kpp24.html", "storageKey": "kpp24_nlm_v1", "isNew": false}, {"kppNo": 25, "chapter": "Newton's Laws of Motion", "title": "Friction, Pulleys & Advanced NLM", "questions": 40, "timeMin": 60, "marks": 160, "file": "kpp25.html", "storageKey": "kpp25_nlm_v1", "isNew": false}, {"kppNo": 26, "chapter": "Circular Motion", "title": "Centripetal Force, Banking & VCM", "questions": 49, "timeMin": 60, "marks": 196, "file": "kpp26.html", "storageKey": "kpp26_cm_v1", "isNew": false}, {"kppNo": 27, "chapter": "Work, Energy & Power", "title": "Work Done, Energy & Line Integrals", "questions": 27, "timeMin": 30, "marks": 108, "file": "kpp27.html", "storageKey": "kpp27_wep_v1", "isNew": false}, {"kppNo": 28, "chapter": "Work, Energy & Power", "title": "Spring Energy, Inclines & Work-Energy", "questions": 14, "timeMin": 45, "marks": 56, "file": "kpp28.html", "storageKey": "kpp28_wep_v1", "isNew": false}, {"kppNo": 29, "chapter": "Work, Energy & Power", "title": "Rapid Fire WEP & Vertical Circles", "questions": 25, "timeMin": 30, "marks": 100, "file": "kpp29.html", "storageKey": "kpp29_wep_v1", "isNew": false}, {"kppNo": 30, "chapter": "Work, Energy & Power", "title": "Rapid Fire Kinetic Energy & Momentum", "questions": 16, "timeMin": 20, "marks": 64, "file": "kpp30.html", "storageKey": "kpp30_wep_v1", "isNew": false}, {"kppNo": 31, "chapter": "Work, Energy & Power", "title": "123 NEET & JEE Main WEP & Power Drill", "questions": 123, "timeMin": 90, "marks": 492, "file": "kpp31.html", "storageKey": "kpp31_wep_v1", "isNew": false}, {"kppNo": 32, "chapter": "Centre of Mass & System of Particles", "title": "COM, Explosions & Cavities", "questions": 23, "timeMin": 60, "marks": 92, "file": "kpp32.html", "storageKey": "kpp32_com_v1", "isNew": false}, {"kppNo": 33, "chapter": "Centre of Mass & System of Particles", "title": "Discrete COM, Lamina & Cavities", "questions": 37, "timeMin": 60, "marks": 148, "file": "kpp33.html", "storageKey": "kpp33_com_v1", "isNew": false}, {"kppNo": 34, "chapter": "Rotational Motion", "title": "Level-Up Moment of Inertia & Axes Theorems", "questions": 17, "timeMin": 60, "marks": 68, "file": "kpp34.html", "storageKey": "kpp34_rot_v1", "isNew": false}, {"kppNo": 35, "chapter": "Rotational Motion", "title": "Moment of Inertia of Rods, Discs & Composites", "questions": 41, "timeMin": 60, "marks": 164, "file": "kpp35.html", "storageKey": "kpp35_rot_v1", "isNew": false}, {"kppNo": 36, "chapter": "Rotational Motion", "title": "Rigid Body Statics, Torque & Equilibrium", "questions": 20, "timeMin": 30, "marks": 80, "file": "kpp36.html", "storageKey": "kpp36_rot_v1", "isNew": false}, {"kppNo": 37, "chapter": "Rotational Motion", "title": "Projectile, Vector & Rigid-Body Angular Momentum", "questions": 16, "timeMin": 40, "marks": 64, "file": "kpp37.html", "storageKey": "kpp37_rot_v1", "isNew": false}, {"kppNo": 38, "chapter": "Rotational Motion", "title": "Rapid Fire Torque & Rotational Equilibrium", "questions": 17, "timeMin": 20, "marks": 68, "file": "kpp38.html", "storageKey": "kpp38_rot_v1", "isNew": false}, {"kppNo": 39, "chapter": "Rotational Motion", "title": "Rolling on Inclined Plane, Speeds & Energy", "questions": 41, "timeMin": 60, "marks": 164, "file": "kpp39.html", "storageKey": "kpp39_rot_v1", "isNew": false}, {"kppNo": 40, "chapter": "Rotational Motion", "title": "Rapid Fire Rotational Energy & Angular Momentum", "questions": 24, "timeMin": 40, "marks": 96, "file": "kpp40.html", "storageKey": "kpp40_rot_v1", "isNew": false}, {"kppNo": 41, "chapter": "Rotational Motion", "title": "JEE Advanced PYQs (2000–2025)", "questions": 41, "timeMin": 90, "marks": 164, "file": "kpp41.html", "storageKey": "kpp41_rot_v1", "isNew": false}, {"kppNo": 42, "chapter": "Simple Harmonic Motion", "title": "SHM Kinematics, Springs, Pendulums & JEE Adv PYQs", "questions": 49, "timeMin": 75, "marks": 196, "file": "kpp42.html", "storageKey": "kpp42_shm_v1", "isNew": false}, {"kppNo": 43, "chapter": "Thermal Properties of Matter", "title": "Rapid Fire Radiation & Newton's Cooling", "questions": 22, "timeMin": 25, "marks": 88, "file": "kpp43.html", "storageKey": "kpp43_thm_v1", "isNew": false}, {"kppNo": 44, "chapter": "Thermal Properties of Matter", "title": "Thermal Expansion, Stress & Calorimetry", "questions": 20, "timeMin": 60, "marks": 80, "file": "kpp44.html", "storageKey": "kpp44_thm_v1", "isNew": false}, {"kppNo": 45, "chapter": "Thermal Properties of Matter", "title": "Expansion, Calorimetry & Radiation", "questions": 20, "timeMin": 60, "marks": 80, "file": "kpp45.html", "storageKey": "kpp45_thm_v1", "isNew": false}, {"kppNo": 46, "chapter": "Thermal Properties of Matter", "title": "Thermal Properties of Matter", "questions": 20, "timeMin": 30, "marks": 80, "file": "kpp46.html", "storageKey": "kpp46_thermal_offline_v1", "isNew": true}, {"kppNo": 47, "chapter": "Fluid Mechanics", "title": "Fluids", "questions": 23, "timeMin": 25, "marks": 92, "file": "kpp47.html", "storageKey": "kpp47_fluids_offline_v1", "isNew": true}];
 
-let selectedChapter = "All";
+let activeUnit = "all";
+let activeChapter = "All";
 let searchQuery = "";
 
 function hasSavedProgress(key) {
@@ -937,109 +861,230 @@ function hasSavedProgress(key) {
     if (!raw) return false;
     const data = JSON.parse(raw);
     return !!(data && data.started && !data.submitted);
-  } catch (e) { return false; }
+  } catch (e) {
+    return false;
+  }
 }
 
-function renderStats() {
-  const chapters = new Set(KPPS.map(k => k.chapter));
+function renderMetrics() {
   const totalQs = KPPS.reduce((acc, k) => acc + k.questions, 0);
-  document.getElementById("stat-kpps").textContent = KPPS.length;
-  document.getElementById("stat-chapters").textContent = chapters.size;
-  document.getElementById("stat-qs").textContent = totalQs;
+  document.getElementById("m-kpps").textContent = KPPS.length;
+  document.getElementById("m-chaps").textContent = CHAPTERS.length;
+  document.getElementById("m-qs").textContent = totalQs.toLocaleString("en-IN");
+  document.getElementById("rail-total-badge").textContent = KPPS.length + " KPPs";
+
+  // Live NEET 2027 countdown badge (May 2, 2027)
+  const target = new Date("2027-05-02T14:00:00+05:30").getTime();
+  const days = Math.max(0, Math.ceil((target - Date.now()) / (1000 * 60 * 60 * 24)));
+  document.getElementById("neet-countdown").textContent = `🎯 NEET 2027: ${days} Days Left`;
 }
 
-function renderFilters() {
-  const chapters = ["All", ...Array.from(new Set(KPPS.map(k => k.chapter)))];
-  const container = document.getElementById("chapter-filters");
-  container.innerHTML = chapters.map(ch => `
-    <button class="chip ${selectedChapter === ch ? "active" : ""}" onclick="setChapter('${ch.replace(/'/g, "\\'")}')">
-      ${ch === "All" ? "All Chapters" : ch}
+function renderResumeShelf() {
+  const inProgressList = KPPS.filter(k => hasSavedProgress(k.storageKey));
+  const shelf = document.getElementById("resume-shelf");
+  if (inProgressList.length === 0) {
+    shelf.classList.remove("show");
+    return;
+  }
+  shelf.classList.add("show");
+  document.getElementById("resume-chips").innerHTML = inProgressList.map(k => {
+    const code = "KPP " + String(k.kppNo).padStart(2, "0");
+    return `<a class="resume-link" href="${k.file}">▶ ${code} (${k.chapter}) →</a>`;
+  }).join("");
+}
+
+function renderUnitTabs() {
+  document.getElementById("unit-tabs").innerHTML = UNIT_GROUPS.map(u => `
+    <button type="button" class="unit-tab ${activeUnit === u.id ? "active" : ""}" onclick="selectUnit('${u.id}')">
+      ${u.label}
     </button>
   `).join("");
 }
 
-function setChapter(ch) {
-  selectedChapter = ch;
-  renderFilters();
-  renderPortal();
+function selectUnit(unitId) {
+  activeUnit = unitId;
+  activeChapter = "All";
+  renderUnitTabs();
+  renderChapterRail();
+  renderSections();
 }
 
-function renderPortal() {
-  const q = searchQuery.trim().toLowerCase();
-  const filtered = KPPS.filter(item => {
-    const matchChapter = selectedChapter === "All" || item.chapter === selectedChapter;
-    const matchSearch = !q ||
-      String(item.kppNo).includes(q) ||
-      ("kpp " + item.kppNo).includes(q) ||
-      ("kpp" + item.kppNo).includes(q) ||
-      item.chapter.toLowerCase().includes(q) ||
-      item.title.toLowerCase().includes(q);
-    return matchChapter && matchSearch;
-  });
+function renderChapterRail() {
+  const counts = {};
+  KPPS.forEach(k => { counts[k.chapter] = (counts[k.chapter] || 0) + 1; });
 
-  const host = document.getElementById("portal-content");
-  if (filtered.length === 0) {
-    host.innerHTML = `<div class="empty-state">No KPPs found for "<b>${searchQuery}</b>". Try searching a KPP number like 46 or 47.</div>`;
-    return;
+  const unitObj = UNIT_GROUPS.find(u => u.id === activeUnit) || UNIT_GROUPS[0];
+  const visibleChapters = CHAPTERS.filter(([step]) => unitObj.steps.includes(step));
+  const totalInUnit = visibleChapters.reduce((sum, [, name]) => sum + (counts[name] || 0), 0);
+
+  const allItem = `
+    <button type="button" class="rail-btn ${activeChapter === "All" ? "active" : ""}" onclick="selectChapter('All')">
+      <span class="rail-left">
+        <span class="rail-num">ALL</span>
+        <span class="rail-title">All Chapters</span>
+      </span>
+      <span class="rail-cnt">${totalInUnit}</span>
+    </button>
+  `;
+
+  const chapItems = visibleChapters.map(([step, name]) => {
+    const safeName = name.replace(/'/g, "\\'");
+    return `
+      <button type="button" class="rail-btn ${activeChapter === name ? "active" : ""}" onclick="selectChapter('${safeName}')">
+        <span class="rail-left">
+          <span class="rail-num">${step}</span>
+          <span class="rail-title">${name}</span>
+        </span>
+        <span class="rail-cnt">${counts[name] || 0}</span>
+      </button>
+    `;
+  }).join("");
+
+  document.getElementById("chapter-rail").innerHTML = allItem + chapItems;
+
+  const sel = document.getElementById("mobile-chap-select");
+  if (sel) {
+    const opts = [`<option value="All">All Chapters in View (${totalInUnit} KPPs)</option>`]
+      .concat(visibleChapters.map(([step, name]) =>
+        `<option value="${name.replace(/"/g, '&quot;')}">CH ${step} • ${name} (${counts[name] || 0})</option>`
+      ));
+    sel.innerHTML = opts.join("");
+    sel.value = activeChapter;
   }
-
-  // Group by chapter
-  const grouped = {};
-  filtered.forEach(item => {
-    if (!grouped[item.chapter]) grouped[item.chapter] = [];
-    grouped[item.chapter].push(item);
-  });
-
-  // Sort KPPs inside each chapter by KPP number descending (latest first)
-  Object.values(grouped).forEach(arr => arr.sort((a, b) => b.kppNo - a.kppNo));
-
-  host.innerHTML = Object.entries(grouped).map(([chapter, items]) => `
-    <section class="chapter-block">
-      <div class="chapter-head">
-        <h2>📘 ${chapter}</h2>
-        <span class="chapter-count">${items.length} ${items.length === 1 ? "KPP" : "KPPs"}</span>
-      </div>
-      <div class="kpp-grid">
-        ${items.map(item => {
-          const inProgress = hasSavedProgress(item.storageKey);
-          return `
-            <a class="kpp-card" href="${item.file}">
-              <div>
-                <div class="kpp-top">
-                  <span class="kpp-num">KPP ${item.kppNo}</span>
-                  ${inProgress
-                    ? `<span class="pill pill-amber">Resume Saved</span>`
-                    : item.isNew
-                      ? `<span class="pill pill-purple">Latest</span>`
-                      : ``}
-                </div>
-                <div class="kpp-title">${item.title}</div>
-                <div class="kpp-sub">${item.chapter}</div>
-              </div>
-              <div>
-                <div class="kpp-meta" style="margin-bottom:12px;">
-                  <span class="meta-tag">📝 ${item.questions} Qs</span>
-                  <span class="meta-tag">⏱ ${item.timeMin} min</span>
-                  <span class="meta-tag">🎯 ${item.marks} Marks</span>
-                </div>
-                <div class="btn-start">${inProgress ? "Continue Test →" : "Open CBT Test →"}</div>
-              </div>
-            </a>
-          `;
-        }).join("")}
-      </div>
-    </section>
-  `).join("");
 }
 
-document.getElementById("search-input").addEventListener("input", (e) => {
+function selectChapter(chapName) {
+  activeChapter = chapName;
+  renderChapterRail();
+  renderSections();
+}
+
+function matchesQuery(item, q) {
+  if (!q) return true;
+  const numStr = String(item.kppNo);
+  const padStr = numStr.padStart(2, "0");
+  return (
+    numStr === q ||
+    padStr === q ||
+    numStr.includes(q) ||
+    ("kpp " + numStr).includes(q) ||
+    ("kpp" + numStr).includes(q) ||
+    ("kpp " + padStr).includes(q) ||
+    ("kpp" + padStr).includes(q) ||
+    item.chapter.toLowerCase().includes(q) ||
+    item.title.toLowerCase().includes(q)
+  );
+}
+
+function renderSections() {
+  const q = searchQuery.trim().toLowerCase();
+  const unitObj = UNIT_GROUPS.find(u => u.id === activeUnit) || UNIT_GROUPS[0];
+  const host = document.getElementById("portal-sections");
+
+  const blocks = CHAPTERS
+    .filter(([step, chapName]) => unitObj.steps.includes(step) && (activeChapter === "All" || activeChapter === chapName))
+    .map(([step, chapName, desc, grad]) => {
+      const items = KPPS
+        .filter(k => k.chapter === chapName && matchesQuery(k, q))
+        .sort((a, b) => a.kppNo - b.kppNo);
+
+      if (items.length === 0) return "";
+
+      const cardsHtml = items.map(item => {
+        const code = "KPP " + String(item.kppNo).padStart(2, "0");
+        const inProg = hasSavedProgress(item.storageKey);
+        return `
+          <a class="kpp-card" href="${item.file}" style="--chap-grad:${grad};">
+            <div>
+              <div class="card-top">
+                <span class="kpp-tag">${code}</span>
+                ${inProg
+                  ? `<span class="status-pill st-resume">Resume</span>`
+                  : item.isNew
+                    ? `<span class="status-pill st-new">Updated</span>`
+                    : ``}
+              </div>
+              <div class="card-title">${item.title}</div>
+            </div>
+            <div>
+              <div class="card-meta">
+                <span>📝 ${item.questions} Qs</span>
+                <span>⏱ ${item.timeMin} min</span>
+                <span>🎯 ${item.marks}M</span>
+              </div>
+              <div class="card-cta">${inProg ? "Continue Test →" : "Start CBT →"}</div>
+            </div>
+          </a>
+        `;
+      }).join("");
+
+      return `
+        <section class="chap-block" style="--chap-grad:${grad};">
+          <div class="chap-header">
+            <div class="chap-h-left">
+              <span class="chap-badge">CH ${step}</span>
+              <div>
+                <div class="chap-title">${chapName}</div>
+                <div class="chap-sub">${desc}</div>
+              </div>
+            </div>
+            <span class="chap-count-pill">${items.length} ${items.length === 1 ? "KPP" : "KPPs"}</span>
+          </div>
+          <div class="kpp-grid">${cardsHtml}</div>
+        </section>
+      `;
+    })
+    .filter(Boolean)
+    .join("");
+
+  if (!blocks) {
+    host.innerHTML = `<div class="empty-state">No matching KPPs found for "<b>${searchQuery}</b>". Try searching a KPP number like <b>11</b>, <b>13</b>, <b>25</b>, or <b>47</b>.</div>`;
+  } else {
+    host.innerHTML = blocks;
+  }
+}
+
+function pickRandomKpp() {
+  const pick = KPPS[Math.floor(Math.random() * KPPS.length)];
+  const code = "KPP " + String(pick.kppNo).padStart(2, "0");
+  document.getElementById("sm-code").textContent = code;
+  document.getElementById("sm-chap").textContent = pick.chapter;
+  document.getElementById("sm-title").textContent = pick.title;
+  document.getElementById("sm-stats").textContent = `📝 ${pick.questions} Qs • ⏱ ${pick.timeMin} min • 🎯 ${pick.marks} Marks`;
+  document.getElementById("sm-launch").href = pick.file;
+}
+
+function openRandomChallenge() {
+  pickRandomKpp();
+  document.getElementById("surprise-modal").classList.add("open");
+}
+
+function closeRandomModal() {
+  document.getElementById("surprise-modal").classList.remove("open");
+}
+
+const searchEl = document.getElementById("search-input");
+const clearEl = document.getElementById("search-clear");
+
+searchEl.addEventListener("input", (e) => {
   searchQuery = e.target.value;
-  renderPortal();
+  clearEl.classList.toggle("show", searchQuery.length > 0);
+  renderSections();
 });
 
-renderStats();
-renderFilters();
-renderPortal();
+clearEl.addEventListener("click", () => {
+  searchQuery = "";
+  searchEl.value = "";
+  clearEl.classList.remove("show");
+  renderSections();
+  searchEl.focus();
+});
+
+renderMetrics();
+renderResumeShelf();
+renderUnitTabs();
+renderChapterRail();
+renderSections();
 </script>
 <script data-goatcounter="https://likhith.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
