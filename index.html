@@ -6,18 +6,21 @@
 <title>Saleem Sir KPP CBT Portal | BishwasMedDiaries</title>
 <style>
   :root {
-    --bg-base: #060913;
-    --bg-sidebar: rgba(12, 18, 34, 0.90);
-    --bg-panel: rgba(15, 23, 42, 0.84);
-    --bg-card: rgba(21, 32, 56, 0.88);
-    --bg-card-hover: rgba(30, 46, 82, 0.98);
-    --border-subtle: rgba(148, 163, 184, 0.16);
-    --border-bright: rgba(129, 140, 248, 0.58);
+    --bg-obsidian: #050811;
+    --glass-bg: rgba(13, 20, 38, 0.72);
+    --glass-card: rgba(17, 26, 48, 0.78);
+    --glass-card-hover: rgba(24, 37, 68, 0.92);
+    --glass-border: rgba(148, 163, 184, 0.16);
+    --glass-border-hi: rgba(56, 189, 248, 0.48);
     --text-bright: #f8fafc;
     --text-main: #e2e8f0;
     --text-muted: #94a3b8;
-    --grad-hero: linear-gradient(125deg, #0ea5e9 0%, #6366f1 48%, #d946ef 100%);
-    --grad-text: linear-gradient(135deg, #7dd3fc 0%, #c4b5fd 50%, #f5d0fe 100%);
+    --cyan: #38bdf8;
+    --blue: #3b82f6;
+    --violet: #a855f7;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --grad-cyber: linear-gradient(135deg, #38bdf8 0%, #6366f1 50%, #c084fc 100%);
     --grad-btn: linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #9333ea 100%);
   }
 
@@ -25,29 +28,38 @@
 
   body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg-base);
+    background-color: var(--bg-obsidian);
+    /* Deep Obsidian Dot-Grid + Ambient Cyan, Electric Blue & Violet Mesh Gradients */
     background-image:
-      radial-gradient(ellipse 75% 45% at 10% 0%, rgba(14, 165, 233, 0.22), transparent 60%),
-      radial-gradient(ellipse 65% 45% at 92% 4%, rgba(168, 85, 247, 0.22), transparent 60%),
-      radial-gradient(ellipse 60% 45% at 50% 100%, rgba(236, 72, 153, 0.12), transparent 65%);
+      radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+      radial-gradient(ellipse 70% 45% at 12% 0%, rgba(56, 189, 248, 0.22), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 4%, rgba(168, 85, 247, 0.22), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 96%, rgba(59, 130, 246, 0.15), transparent 65%);
+    background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+    background-position: 0 0, center, center, center;
     color: var(--text-main);
     line-height: 1.5;
     min-height: 100vh;
+    overflow-x: hidden;
   }
 
   a { text-decoration: none; color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
 
-  /* Top Brand Bar: BishwasMedDiaries at Top-Left + Quick Surprise Actions on Top-Right */
+  /* ================= FROSTED TOP HEADER ================= */
   .top-header {
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    background: rgba(6, 9, 19, 0.86);
-    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(5, 8, 17, 0.80);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
   }
   .top-header-inner {
-    max-width: 1340px;
+    max-width: 1360px;
     margin: 0 auto;
-    padding: 12px 18px;
+    padding: 11px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -55,15 +67,16 @@
     flex-wrap: wrap;
   }
 
+  /* BishwasMedDiaries Top-Left */
   .brand-pill {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 6px 16px 6px 7px;
+    padding: 5px 15px 5px 6px;
     border-radius: 999px;
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(168, 85, 247, 0.16));
-    border: 1px solid rgba(129, 140, 248, 0.42);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.14);
   }
   .brand-pill img {
     width: 32px;
@@ -83,65 +96,72 @@
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
-  .surprise-btn {
+  .glass-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 11px;
+    background: rgba(17, 26, 48, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: var(--text-bright);
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: all 0.16s ease;
+  }
+  .glass-chip-btn:hover {
+    border-color: var(--cyan);
+    background: rgba(24, 37, 68, 0.96);
+    transform: translateY(-1px);
+  }
+
+  .btn-cyber {
     display: inline-flex;
     align-items: center;
     gap: 7px;
     padding: 8px 14px;
     border-radius: 11px;
     border: none;
-    background: var(--grad-hero);
+    background: var(--grad-btn);
     color: #fff;
     font-size: 12.5px;
     font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.38);
-    transition: transform 0.15s ease, filter 0.15s ease;
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.38);
+    transition: all 0.16s ease;
   }
-  .surprise-btn:hover {
+  .btn-cyber:hover {
     transform: translateY(-1px);
-    filter: brightness(1.08);
+    filter: brightness(1.1);
   }
 
-  .neet-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 12px;
-    border-radius: 11px;
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(56, 189, 248, 0.32);
-    font-size: 12px;
-    font-weight: 700;
-    color: #7dd3fc;
-  }
-
-  /* Shell Layout: Left Chapter Rail (Desktop) + Right Main Content */
+  /* ================= 2-COLUMN SHELL ================= */
   .shell {
-    max-width: 1340px;
+    max-width: 1360px;
     margin: 0 auto;
     padding: 20px 18px 64px;
     display: grid;
-    grid-template-columns: 275px 1fr;
+    grid-template-columns: 278px 1fr;
     gap: 20px;
     align-items: start;
   }
 
-  /* Left Chapter Navigation Rail */
+  /* Left Frosted Chapter Rail */
   .chap-rail {
     position: sticky;
-    top: 18px;
-    background: var(--bg-sidebar);
-    border: 1px solid var(--border-subtle);
+    top: 72px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
     border-radius: 18px;
     padding: 14px 12px;
-    max-height: calc(100vh - 36px);
+    max-height: calc(100vh - 90px);
     overflow-y: auto;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
   }
   .chap-rail::-webkit-scrollbar { width: 5px; }
   .chap-rail::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
@@ -152,19 +172,15 @@
     justify-content: space-between;
     padding: 2px 6px 10px;
     margin-bottom: 8px;
-    border-bottom: 1px solid var(--border-subtle);
-    font-size: 11.5px;
+    border-bottom: 1px solid var(--glass-border);
+    font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     color: var(--text-muted);
   }
 
-  .rail-list {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
+  .rail-list { display: flex; flex-direction: column; gap: 4px; }
   .rail-btn {
     width: 100%;
     display: flex;
@@ -179,26 +195,20 @@
     font-size: 12.5px;
     font-weight: 600;
     text-align: left;
-    cursor: pointer;
     transition: all 0.15s ease;
   }
   .rail-btn:hover {
     background: rgba(30, 41, 59, 0.78);
-    border-color: rgba(148, 163, 184, 0.2);
+    border-color: rgba(148, 163, 184, 0.22);
     color: #fff;
   }
   .rail-btn.active {
     background: var(--grad-btn);
     color: #fff;
     font-weight: 700;
-    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.36);
   }
-  .rail-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
+  .rail-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .rail-num {
     font-size: 10.5px;
     font-weight: 800;
@@ -208,54 +218,52 @@
     color: #cbd5e1;
     flex-shrink: 0;
   }
-  .rail-btn.active .rail-num {
-    background: rgba(255, 255, 255, 0.22);
-    color: #fff;
-  }
-  .rail-title {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .rail-btn.active .rail-num { background: rgba(255, 255, 255, 0.22); color: #fff; }
+  .rail-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rail-cnt {
     font-size: 11px;
     font-weight: 700;
     padding: 1px 7px;
     border-radius: 999px;
-    background: rgba(15, 23, 42, 0.55);
+    background: rgba(5, 8, 17, 0.55);
     color: #94a3b8;
     flex-shrink: 0;
   }
-  .rail-btn.active .rail-cnt {
-    background: rgba(0, 0, 0, 0.28);
-    color: #fff;
-  }
+  .rail-btn.active .rail-cnt { background: rgba(0, 0, 0, 0.28); color: #fff; }
 
-  /* Right Main Area */
-  .main-col {
-    min-width: 0;
-  }
+  .main-col { min-width: 0; }
 
-  /* Vibrant Gradient Hero Card */
-  .hero-grad {
+  /* ================= FROSTED GLASS HERO + LIVE TICKING COUNTDOWN ================= */
+  .hero-glass {
     position: relative;
-    border-radius: 20px;
+    border-radius: 22px;
     padding: 24px 26px;
     margin-bottom: 18px;
     background:
-      linear-gradient(125deg, rgba(14, 165, 233, 0.28) 0%, rgba(99, 102, 241, 0.25) 50%, rgba(217, 70, 239, 0.23) 100%),
-      rgba(15, 23, 42, 0.92);
-    border: 1px solid rgba(165, 180, 252, 0.36);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      linear-gradient(130deg, rgba(56, 189, 248, 0.18) 0%, rgba(59, 130, 246, 0.16) 45%, rgba(168, 85, 247, 0.18) 100%),
+      rgba(13, 20, 38, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(125, 211, 252, 0.30);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    overflow: hidden;
   }
-  .hero-top-row {
+  .hero-glass::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--grad-cyber);
+  }
+
+  .hero-flex {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 18px;
   }
-  .hero-badge {
+  .hero-kicker {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -265,99 +273,149 @@
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    background: rgba(15, 23, 42, 0.55);
-    border: 1px solid rgba(125, 211, 252, 0.4);
-    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: #7dd3fc;
   }
-  .hero-grad h1 {
-    font-size: clamp(22px, 3.2vw, 30px);
+  .hero-glass h1 {
+    font-size: clamp(22px, 3.2vw, 31px);
     font-weight: 900;
-    margin: 9px 0 5px;
-    background: var(--grad-text);
+    margin: 9px 0 6px;
+    background: linear-gradient(135deg, #f8fafc 15%, #7dd3fc 55%, #d8b4fe 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    letter-spacing: -0.01em;
   }
-  .hero-grad p {
+  .hero-glass p {
     font-size: 13.5px;
     color: #cbd5e1;
-    max-width: 680px;
+    max-width: 610px;
   }
 
-  .metrics-grid {
+  /* Live Second-by-Second NEET 2027 Countdown Box */
+  .countdown-box {
+    background: rgba(5, 8, 17, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 12px 16px;
+    min-width: 245px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  .cd-lbl {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cd-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+    display: inline-block;
+  }
+  .cd-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(115px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    text-align: center;
+  }
+  .cd-cell {
+    background: rgba(17, 26, 48, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 9px;
+    padding: 6px 4px;
+  }
+  .cd-num {
+    font-size: 17px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+    line-height: 1.15;
+  }
+  .cd-unit {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Live Stats Pills inside Hero */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
     gap: 10px;
     margin-top: 18px;
   }
-  .metric-card {
-    background: rgba(6, 9, 19, 0.58);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+  .stat-glass {
+    background: rgba(5, 8, 17, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 13px;
-    padding: 11px 14px;
-    backdrop-filter: blur(8px);
+    padding: 10px 14px;
   }
-  .metric-card .m-lbl {
-    font-size: 11px;
+  .stat-glass .s-lbl {
+    font-size: 10.5px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #94a3b8;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
   }
-  .metric-card .m-val {
-    font-size: 21px;
+  .stat-glass .s-val {
+    font-size: 20px;
     font-weight: 900;
     color: #fff;
     margin-top: 2px;
   }
 
-  /* Continue In-Progress Banner (Auto-appears if user has saved progress!) */
+  /* Auto-Appearing Resume Shelf */
   .resume-shelf {
     display: none;
     margin-bottom: 18px;
-    padding: 14px 16px;
+    padding: 13px 16px;
     border-radius: 16px;
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(217, 70, 239, 0.12));
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(168, 85, 247, 0.12));
+    backdrop-filter: blur(12px);
     border: 1px solid rgba(251, 191, 36, 0.42);
   }
   .resume-shelf.show { display: block; }
-  .resume-shelf-head {
-    font-size: 12px;
+  .resume-head {
+    font-size: 11.5px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: #fcd34d;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
   }
-  .resume-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .resume-chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .resume-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 13px;
+    padding: 7px 13px;
     border-radius: 10px;
-    background: rgba(15, 23, 42, 0.9);
+    background: rgba(13, 20, 38, 0.92);
     border: 1px solid rgba(251, 191, 36, 0.45);
     color: #fef3c7;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     transition: transform 0.15s ease;
   }
   .resume-link:hover { transform: translateY(-1px); border-color: #fbbf24; }
 
-  /* Centered Search Bar in Middle (Just like the first version!) */
-  .center-search-section {
-    margin-bottom: 18px;
+  /* Centered Search Bar in Middle */
+  .center-search-wrap {
+    margin-bottom: 16px;
   }
-  .search-wrap {
+  .search-box {
     position: relative;
     width: 100%;
   }
-  .search-wrap .s-icon {
+  .search-box .s-icon {
     position: absolute;
     left: 16px;
     top: 50%;
@@ -369,16 +427,17 @@
     width: 100%;
     padding: 13px 42px 13px 44px;
     border-radius: 14px;
-    border: 1.5px solid rgba(129, 140, 248, 0.4);
-    background: rgba(15, 23, 42, 0.92);
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    background: rgba(13, 20, 38, 0.85);
+    backdrop-filter: blur(14px);
     color: var(--text-bright);
     font-size: 15px;
     outline: none;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
     transition: border-color 0.18s, box-shadow 0.18s;
   }
   .search-input:focus {
-    border-color: #38bdf8;
+    border-color: var(--cyan);
     box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
   }
   .search-clear {
@@ -393,46 +452,57 @@
     background: rgba(148, 163, 184, 0.22);
     color: var(--text-bright);
     font-size: 12px;
-    cursor: pointer;
     display: none;
   }
   .search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
 
-  /* Unit Filter Tabs */
-  .unit-tabs {
+  /* Filter Row: Unit Tabs + Status Filter Pills */
+  .filter-toolbar {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
     margin-bottom: 18px;
   }
-  .unit-tab {
-    padding: 8px 14px;
-    border-radius: 11px;
-    border: 1px solid var(--border-subtle);
-    background: rgba(15, 23, 42, 0.85);
+  .unit-tabs, .status-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .unit-tab, .st-tab {
+    padding: 7px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: rgba(13, 20, 38, 0.82);
     color: var(--text-muted);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
-    cursor: pointer;
     transition: all 0.15s ease;
   }
-  .unit-tab:hover {
+  .unit-tab:hover, .st-tab:hover {
     color: #fff;
-    border-color: rgba(129, 140, 248, 0.45);
+    border-color: rgba(56, 189, 248, 0.45);
   }
   .unit-tab.active {
-    background: var(--grad-hero);
+    background: var(--grad-cyber);
     border-color: transparent;
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    color: #050811;
+    font-weight: 800;
+  }
+  .st-tab.active {
+    background: rgba(56, 189, 248, 0.20);
+    border-color: var(--cyan);
+    color: #bae6fd;
   }
 
-  /* Phone Chapter Dropdown */
+  /* Mobile Chapter Dropdown */
   .mobile-chap-picker {
     display: none;
     margin-bottom: 16px;
-    background: rgba(15, 23, 42, 0.92);
-    border: 1px solid rgba(129, 140, 248, 0.38);
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 14px;
     padding: 12px 14px;
   }
@@ -442,7 +512,7 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #93c5fd;
+    color: #7dd3fc;
     margin-bottom: 6px;
   }
   .mobile-chap-select {
@@ -450,18 +520,15 @@
     padding: 10px 12px;
     border-radius: 10px;
     border: 1px solid rgba(148, 163, 184, 0.28);
-    background: #090e1c;
+    background: #070c18;
     color: var(--text-bright);
     font-size: 13.5px;
     font-weight: 700;
     outline: none;
   }
 
-  /* Chapter Section Blocks */
-  .chap-block {
-    margin-bottom: 26px;
-    scroll-margin-top: 20px;
-  }
+  /* Chapter Sections */
+  .chap-block { margin-bottom: 28px; }
   .chap-header {
     display: flex;
     align-items: center;
@@ -470,83 +537,99 @@
     gap: 10px;
     padding: 12px 16px;
     border-radius: 14px;
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid var(--border-subtle);
-    margin-bottom: 12px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 13px;
     position: relative;
     overflow: hidden;
   }
   .chap-header::before {
     content: "";
     position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
+    left: 0; top: 0; bottom: 0;
     width: 5px;
     background: var(--chap-grad);
   }
-  .chap-h-left {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding-left: 4px;
-  }
+  .chap-h-left { display: flex; align-items: center; gap: 11px; padding-left: 4px; }
   .chap-badge {
     font-size: 11.5px;
     font-weight: 900;
     padding: 4px 10px;
     border-radius: 8px;
     background: var(--chap-grad);
-    color: #060913;
+    color: #050811;
   }
-  .chap-title {
-    font-size: 16.5px;
-    font-weight: 800;
-    color: var(--text-bright);
-  }
-  .chap-sub {
-    font-size: 12.5px;
-    color: var(--text-muted);
-  }
+  .chap-title { font-size: 16.5px; font-weight: 800; color: var(--text-bright); }
+  .chap-sub { font-size: 12.5px; color: var(--text-muted); }
   .chap-count-pill {
     font-size: 12px;
     font-weight: 700;
     padding: 4px 11px;
     border-radius: 999px;
-    background: rgba(30, 41, 59, 0.95);
-    border: 1px solid var(--border-subtle);
+    background: rgba(5, 8, 17, 0.65);
+    border: 1px solid var(--glass-border);
     color: #e2e8f0;
   }
 
-  /* Cards Grid (Always Cards!) */
+  /* ================= FROSTED GLASS CARDS + CURSOR SPOTLIGHT + TOP ACCENT BAR ================= */
   .kpp-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 13px;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 14px;
   }
   .kpp-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 15px;
-    padding: 16px;
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    background: var(--glass-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 17px 16px 15px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 12px;
-    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    overflow: hidden;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+  /* Glowing Colour-Coded Top Accent Bar */
+  .kpp-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--chap-grad);
+    box-shadow: 0 0 14px var(--chap-hex, #38bdf8);
+  }
+  /* Cursor-Tracking Radial Spotlight Glow on Hover */
+  .kpp-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(280px circle at var(--mx) var(--my), var(--chap-glow, rgba(56, 189, 248, 0.20)), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    pointer-events: none;
   }
   .kpp-card:hover {
     transform: translateY(-3px);
-    border-color: var(--border-bright);
-    background: var(--bg-card-hover);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    border-color: var(--chap-hex, rgba(56, 189, 248, 0.55));
+    background: var(--glass-card-hover);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
   }
+  .kpp-card:hover::after { opacity: 1; }
+
   .card-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
   }
   .kpp-tag {
     font-size: 12.5px;
@@ -554,30 +637,58 @@
     padding: 3px 10px;
     border-radius: 7px;
     background: var(--chap-grad);
-    color: #060913;
+    color: #050811;
   }
+  .badge-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .status-pill {
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 10.5px;
+    font-weight: 800;
     padding: 2px 8px;
     border-radius: 999px;
   }
   .st-resume {
     background: rgba(245, 158, 11, 0.18);
     color: #fcd34d;
-    border: 1px solid rgba(245, 158, 11, 0.42);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+  }
+  .st-done {
+    background: rgba(16, 185, 129, 0.18);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.45);
   }
   .st-new {
     background: rgba(56, 189, 248, 0.16);
     color: #7dd3fc;
     border: 1px solid rgba(56, 189, 248, 0.38);
   }
+  .bm-btn {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #94a3b8;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+  .bm-btn.pinned {
+    background: rgba(250, 204, 21, 0.2);
+    border-color: #facc15;
+    color: #fde047;
+  }
+
   .card-title {
     font-size: 14.5px;
     font-weight: 700;
     color: var(--text-bright);
     line-height: 1.4;
+    position: relative;
+    z-index: 1;
   }
+  .card-bottom { position: relative; z-index: 1; }
   .card-meta {
     display: flex;
     align-items: center;
@@ -585,7 +696,7 @@
     font-size: 12px;
     color: var(--text-muted);
     padding-top: 9px;
-    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    border-top: 1px solid rgba(148, 163, 184, 0.13);
     margin-bottom: 10px;
   }
   .card-cta {
@@ -596,9 +707,9 @@
     border-radius: 10px;
     font-size: 13px;
     font-weight: 700;
-    background: rgba(99, 102, 241, 0.18);
-    border: 1px solid rgba(129, 140, 248, 0.36);
-    color: #e0e7ff;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    color: #e0f2fe;
     transition: all 0.15s ease;
   }
   .kpp-card:hover .card-cta {
@@ -607,12 +718,12 @@
     color: #fff;
   }
 
-  /* Surprise Modal (Daily Random KPP / Quick Revision Challenge) */
+  /* ================= MODALS (STREAK/PROGRESS + RANDOM KPP + FORMULA VAULT) ================= */
   .modal-bg {
     position: fixed;
     inset: 0;
-    background: rgba(2, 6, 23, 0.8);
-    backdrop-filter: blur(4px);
+    background: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(6px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -620,79 +731,69 @@
     padding: 16px;
   }
   .modal-bg.open { display: flex; }
-  .surprise-modal {
+  .glass-modal {
     width: 100%;
-    max-width: 440px;
+    max-width: 560px;
+    max-height: 86vh;
+    overflow-y: auto;
     border-radius: 20px;
-    padding: 24px;
-    background: linear-gradient(145deg, #0f172a, #1e1b4b);
-    border: 1px solid rgba(165, 180, 252, 0.45);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-    text-align: center;
+    padding: 22px 24px;
+    background: linear-gradient(145deg, rgba(13, 20, 38, 0.96), rgba(23, 21, 59, 0.96));
+    border: 1px solid rgba(125, 211, 252, 0.38);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.7);
   }
-  .sm-kicker {
-    display: inline-block;
-    padding: 4px 11px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    background: rgba(232, 121, 249, 0.18);
-    color: #f5d0fe;
-    border: 1px solid rgba(232, 121, 249, 0.4);
-    margin-bottom: 10px;
-  }
-  .sm-code {
-    font-size: 28px;
-    font-weight: 900;
-    background: var(--grad-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin-bottom: 4px;
-  }
-  .sm-chap { font-size: 13px; color: #7dd3fc; font-weight: 700; margin-bottom: 6px; }
-  .sm-title { font-size: 15px; color: #f8fafc; font-weight: 700; margin-bottom: 14px; }
-  .sm-stats {
+  .gm-head {
     display: flex;
-    justify-content: center;
-    gap: 12px;
-    font-size: 12.5px;
-    color: #cbd5e1;
-    margin-bottom: 18px;
-  }
-  .sm-actions {
-    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--glass-border);
   }
-  .sm-btn-sec {
-    padding: 10px 15px;
-    border-radius: 10px;
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    background: rgba(15, 23, 42, 0.85);
-    color: #e2e8f0;
-    font-size: 13px;
+  .gm-head h2 { font-size: 18px; font-weight: 800; color: var(--text-bright); }
+  .gm-close {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid var(--glass-border);
+    color: var(--text-bright);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
     font-weight: 700;
-    cursor: pointer;
   }
-  .sm-btn-go {
-    padding: 10px 20px;
+
+  .prog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .prog-box {
+    background: rgba(5, 8, 17, 0.65);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .prog-box .pl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+  .prog-box .pv { font-size: 22px; font-weight: 900; color: #fff; margin-top: 2px; }
+
+  .formula-item {
+    background: rgba(5, 8, 17, 0.62);
+    border: 1px solid var(--glass-border);
+    border-left: 3px solid var(--cyan);
     border-radius: 10px;
-    background: var(--grad-hero);
-    color: #fff;
-    font-size: 13.5px;
-    font-weight: 800;
+    padding: 10px 13px;
+    margin-bottom: 9px;
   }
+  .formula-item .ft { font-size: 12px; font-weight: 800; color: #7dd3fc; margin-bottom: 3px; }
+  .formula-item .fe { font-size: 13.5px; color: #f8fafc; font-family: "Cambria Math", Georgia, serif; }
 
   .empty-state {
     text-align: center;
     padding: 42px 20px;
     border-radius: 16px;
-    background: rgba(15, 23, 42, 0.8);
-    border: 1px dashed var(--border-subtle);
+    background: var(--glass-bg);
+    border: 1px dashed var(--glass-border);
     color: var(--text-muted);
   }
 
@@ -715,6 +816,7 @@
   }
 
   @media (max-width: 920px) {
+    .top-header { position: static; }
     .shell {
       grid-template-columns: 1fr;
       gap: 12px;
@@ -726,30 +828,29 @@
       flex-wrap: nowrap;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: 6px;
-      gap: 8px;
+      padding-bottom: 4px;
       scrollbar-width: none;
     }
     .unit-tabs::-webkit-scrollbar { display: none; }
-    .unit-tab { flex: 0 0 auto; white-space: nowrap; padding: 7px 12px; font-size: 12px; }
+    .unit-tab { flex: 0 0 auto; white-space: nowrap; }
   }
 
   @media (max-width: 600px) {
     .top-header-inner { padding: 10px 14px; }
-    .neet-badge { display: none; }
-    .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .metric-card { padding: 9px 12px; }
-    .metric-card .m-val { font-size: 18px; }
-    .hero-grad { padding: 18px 16px; border-radius: 16px; }
+    .countdown-box { width: 100%; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat-glass { padding: 9px 12px; }
+    .stat-glass .s-val { font-size: 18px; }
+    .hero-glass { padding: 18px 16px; border-radius: 16px; }
     .chap-header { padding: 10px 12px; }
     .chap-title { font-size: 15px; }
-    .kpp-grid { grid-template-columns: 1fr; gap: 10px; }
+    .kpp-grid { grid-template-columns: 1fr; gap: 11px; }
   }
 </style>
 </head>
 <body>
 
-<!-- Top Bar: BishwasMedDiaries at Top-Left + Surprise Challenge Button at Top-Right -->
+<!-- Top Header: BishwasMedDiaries Top-Left + Streak/Progress, Formula Vault & Random KPP Top-Right -->
 <header class="top-header">
   <div class="top-header-inner">
     <div class="brand-pill">
@@ -758,15 +859,16 @@
     </div>
 
     <div class="top-actions">
-      <span class="neet-badge" id="neet-countdown">🎯 NEET 2027 Mission</span>
-      <button type="button" class="surprise-btn" onclick="openRandomChallenge()">🎲 Random Revision KPP</button>
+      <button type="button" class="glass-chip-btn" onclick="openProgressModal()">🔥 <span id="streak-pill-txt">0d • Progress</span></button>
+      <button type="button" class="glass-chip-btn" onclick="openFormulaModal()">📐 Formula Vault</button>
+      <button type="button" class="btn-cyber" onclick="openRandomChallenge()">🎲 Random KPP</button>
     </div>
   </div>
 </header>
 
-<!-- Main 2-Column Dashboard Shell -->
+<!-- Main 2-Column Cyber Med-Tech Glass Shell -->
 <div class="shell">
-  <!-- Left Chapter Navigation Rail (Desktop) -->
+  <!-- Left Frosted Chapter Rail -->
   <aside class="chap-rail" aria-label="Chapters navigation">
     <div class="rail-head">
       <span>Chapters (01–14)</span>
@@ -777,41 +879,62 @@
 
   <!-- Right Main Content -->
   <main class="main-col">
-    <!-- Vibrant Gradient Hero -->
-    <section class="hero-grad">
-      <div class="hero-top-row">
+    <!-- Frosted Glass Hero + Live Second-by-Second NEET 2027 Countdown -->
+    <section class="hero-glass">
+      <div class="hero-flex">
         <div>
-          <span class="hero-badge">✨ Yakeen 2.0 2027 • Physics by Saleem Bhaiya</span>
+          <span class="hero-kicker">✨ Yakeen 2.0 2027 • Physics by Saleem Bhaiya</span>
           <h1>NTA CBT KPP Practice Portal</h1>
-          <p>Arranged in exact NEET syllabus sequence from KPP 01 to KPP 47. Search below, filter by unit, or hit <b>Random Revision KPP</b> for a surprise speed drill.</p>
+          <p>Arranged in exact NEET syllabus sequence from KPP 01 to KPP 47. Track your daily streak, bookmark tough KPPs, or spin a random speed drill.</p>
+        </div>
+
+        <div class="countdown-box" aria-label="Live NEET UG 2027 Countdown">
+          <div class="cd-lbl">
+            <span>NEET UG 2027 Countdown</span>
+            <span class="cd-dot" title="Live ticking"></span>
+          </div>
+          <div class="cd-grid">
+            <div class="cd-cell"><div class="cd-num" id="cd-days">---</div><div class="cd-unit">Days</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-hrs">--</div><div class="cd-unit">Hrs</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-min">--</div><div class="cd-unit">Min</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-sec">--</div><div class="cd-unit">Sec</div></div>
+          </div>
         </div>
       </div>
 
-      <div class="metrics-grid">
-        <div class="metric-card"><div class="m-lbl">Total KPPs</div><div class="m-val" id="m-kpps">0</div></div>
-        <div class="metric-card"><div class="m-lbl">Chapters</div><div class="m-val" id="m-chaps">0</div></div>
-        <div class="metric-card"><div class="m-lbl">Total Questions</div><div class="m-val" id="m-qs">0</div></div>
-        <div class="metric-card"><div class="m-lbl">Syllabus Order</div><div class="m-val" style="font-size:16px; padding-top:4px; color:#bae6fd;">KPP 01 → 47</div></div>
+      <div class="hero-stats">
+        <div class="stat-glass"><div class="s-lbl">Total KPPs</div><div class="s-val" id="m-kpps">0</div></div>
+        <div class="stat-glass"><div class="s-lbl">Chapters</div><div class="s-val" id="m-chaps">0</div></div>
+        <div class="stat-glass"><div class="s-lbl">Total Questions</div><div class="s-val" id="m-qs">0</div></div>
+        <div class="stat-glass"><div class="s-lbl">Your Progress</div><div class="s-val" id="m-prog" style="color:#7dd3fc;">0 / 47</div></div>
       </div>
     </section>
 
-    <!-- Auto-Appearing Resume Shelf (when you have an unfinished test) -->
+    <!-- Auto-Appearing Continue Unfinished Tests Shelf -->
     <section class="resume-shelf" id="resume-shelf">
-      <div class="resume-shelf-head">⚡ Continue Unfinished Tests</div>
+      <div class="resume-head">⚡ Continue Unfinished Tests</div>
       <div class="resume-chips" id="resume-chips"></div>
     </section>
 
-    <!-- Search Bar in the Middle (just like the first version!) -->
-    <div class="center-search-section">
-      <div class="search-wrap">
+    <!-- Centered Search Bar in the Middle -->
+    <div class="center-search-wrap">
+      <div class="search-box">
         <span class="s-icon">🔍</span>
         <input type="text" id="search-input" class="search-input" placeholder="Search by KPP number, chapter, or topic (e.g. 11, 13, Vectors, Rotational, Fluids)...">
         <button type="button" id="search-clear" class="search-clear" title="Clear">✕</button>
       </div>
     </div>
 
-    <!-- Syllabus Unit Tabs -->
-    <div class="unit-tabs" id="unit-tabs"></div>
+    <!-- Unit Tabs + Quick Status Filter -->
+    <div class="filter-toolbar">
+      <div class="unit-tabs" id="unit-tabs"></div>
+      <div class="status-tabs" id="status-tabs">
+        <button type="button" class="st-tab active" data-st="all" onclick="setStatusFilter('all')">All</button>
+        <button type="button" class="st-tab" data-st="pinned" onclick="setStatusFilter('pinned')">⭐ Pinned</button>
+        <button type="button" class="st-tab" data-st="resume" onclick="setStatusFilter('resume')">🟡 In Progress</button>
+        <button type="button" class="st-tab" data-st="done" onclick="setStatusFilter('done')">✅ Practiced</button>
+      </div>
+    </div>
 
     <!-- Clean Phone Chapter Picker -->
     <div class="mobile-chap-picker" id="mobile-chap-picker">
@@ -819,7 +942,7 @@
       <select id="mobile-chap-select" class="mobile-chap-select" onchange="selectChapter(this.value)"></select>
     </div>
 
-    <!-- Chapter-wise KPP Cards -->
+    <!-- Chapter-wise KPP Glass Cards -->
     <div id="portal-sections"></div>
 
     <div class="footer-note">
@@ -829,30 +952,106 @@
   </main>
 </div>
 
-<!-- Surprise Random Revision Modal -->
-<div class="modal-bg" id="surprise-modal" onclick="if(event.target===this) closeRandomModal()">
-  <div class="surprise-modal">
-    <span class="sm-kicker">🎲 Random Revision Pick</span>
-    <div class="sm-code" id="sm-code">KPP 11</div>
-    <div class="sm-chap" id="sm-chap">Vectors</div>
-    <div class="sm-title" id="sm-title">Vector Addition & Diagrams</div>
-    <div class="sm-stats" id="sm-stats">📝 30 Qs • ⏱ 40 min • 🎯 120 Marks</div>
-    <div class="sm-actions">
-      <button type="button" class="sm-btn-sec" onclick="pickRandomKpp()">↻ Spin Another</button>
-      <button type="button" class="sm-btn-sec" onclick="closeRandomModal()">Close</button>
-      <a href="kpp11.html" class="sm-btn-go" id="sm-launch">Launch Test →</a>
+<!-- 1. Random Revision KPP Modal -->
+<div class="modal-bg" id="surprise-modal" onclick="if(event.target===this) closeModal('surprise-modal')">
+  <div class="glass-modal" style="max-width:440px; text-align:center;">
+    <div class="gm-head">
+      <h2>🎲 Random Revision Pick</h2>
+      <button type="button" class="gm-close" onclick="closeModal('surprise-modal')">✕</button>
+    </div>
+    <div id="sm-code" style="font-size:28px; font-weight:900; background:var(--grad-cyber); -webkit-background-clip:text; background-clip:text; color:transparent;">KPP 11</div>
+    <div id="sm-chap" style="font-size:13px; color:#7dd3fc; font-weight:700; margin:4px 0;">Vectors</div>
+    <div id="sm-title" style="font-size:15px; color:#fff; font-weight:700; margin-bottom:12px;">Vector Addition</div>
+    <div id="sm-stats" style="font-size:12.5px; color:#cbd5e1; margin-bottom:18px;">📝 30 Qs • ⏱ 40 min • 🎯 120 Marks</div>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <button type="button" class="glass-chip-btn" onclick="pickRandomKpp()">↻ Spin Another</button>
+      <a href="kpp11.html" class="btn-cyber" id="sm-launch">Launch CBT Test →</a>
     </div>
   </div>
 </div>
 
+<!-- 2. Study Streak & Progress Modal -->
+<div class="modal-bg" id="progress-modal" onclick="if(event.target===this) closeModal('progress-modal')">
+  <div class="glass-modal">
+    <div class="gm-head">
+      <h2>🔥 Study Streak &amp; KPP Progress</h2>
+      <button type="button" class="gm-close" onclick="closeModal('progress-modal')">✕ Close</button>
+    </div>
+    <div class="prog-grid" id="prog-summary-grid"></div>
+    <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+      Tip: Click the <b>✅</b> button on any KPP card to mark it practiced, or <b>⭐</b> to pin high-priority revision KPPs. Your streak updates automatically every day you visit or solve tests!
+    </p>
+    <div id="prog-recent-list"></div>
+  </div>
+</div>
+
+<!-- 3. Quick Formula Vault Modal -->
+<div class="modal-bg" id="formula-modal" onclick="if(event.target===this) closeModal('formula-modal')">
+  <div class="glass-modal">
+    <div class="gm-head">
+      <h2>📐 High-Yield Physics Formula Vault</h2>
+      <button type="button" class="gm-close" onclick="closeModal('formula-modal')">✕ Close</button>
+    </div>
+    <div class="formula-item"><div class="ft">Vectors &amp; Resultant</div><div class="fe">R = √(A² + B² + 2AB cosθ)  |  tan α = (B sinθ) / (A + B cosθ)</div></div>
+    <div class="formula-item"><div class="ft">Units, Dimensions &amp; Errors</div><div class="fe">ΔZ/Z = |a|(ΔA/A) + |b|(ΔB/B)  |  True = Observed − Zero Error</div></div>
+    <div class="formula-item"><div class="ft">Kinematics &amp; Projectile</div><div class="fe">H = u² sin²θ / (2g)  |  R = u² sin 2θ / g  |  y = x tanθ − gx²/(2u² cos²θ)</div></div>
+    <div class="formula-item"><div class="ft">NLM, Friction &amp; Circular Motion</div><div class="fe">f_max = μ_s N  |  v_safe = √(rg (μ + tanθ)/(1 − μ tanθ))  |  v_top = √(gR)</div></div>
+    <div class="formula-item"><div class="ft">Work, Power, COM &amp; Rotational</div><div class="fe">K = p²/(2m)  |  I = I_cm + Md²  |  a_roll = g sinθ / (1 + I/(mR²))</div></div>
+    <div class="formula-item"><div class="ft">SHM, Thermal &amp; Fluids</div><div class="fe">T = 2π√(m/k)  |  ΔQ = mcΔT = mL  |  P + ½ρv² + ρgh = const</div></div>
+  </div>
+</div>
+
 <script>
-const CHAPTERS = [["01", "Basic Mathematics & Calculus", "Trig, Calculus, Maxima-Minima & Graphs", "linear-gradient(135deg, #38bdf8, #2563eb)"], ["02", "Vectors", "Addition, Subtraction, Resolution & Diagrams", "linear-gradient(135deg, #818cf8, #6366f1)"], ["03", "Units & Measurements", "Dimensions, Homogeneity & JEE Mains PYQs", "linear-gradient(135deg, #2dd4bf, #0d9488)"], ["04", "Motion in a Straight Line", "1D Kinematics, Graphs & Motion Under Gravity", "linear-gradient(135deg, #fbbf24, #d97706)"], ["05", "Vectors & Dimensional Analysis", "Mixed Revision & Formula Dimensions", "linear-gradient(135deg, #a78bfa, #7c3aed)"], ["06", "Motion in a Plane", "Projectile Motion & 2D Trajectories", "linear-gradient(135deg, #34d399, #059669)"], ["07", "Newton's Laws of Motion", "FBD, Equilibrium, Pulleys, Friction & Impulse", "linear-gradient(135deg, #f87171, #dc2626)"], ["08", "Circular Motion", "Centripetal Force, Banking & Vertical Circle", "linear-gradient(135deg, #60a5fa, #1d4ed8)"], ["09", "Work, Energy & Power", "Work, Potential Energy, Springs & Conservation", "linear-gradient(135deg, #c084fc, #9333ea)"], ["10", "Centre of Mass & System of Particles", "COM, Collisions, Explosions & Cavities", "linear-gradient(135deg, #fb923c, #ea580c)"], ["11", "Rotational Motion", "MI, Torque, Angular Momentum & Rolling", "linear-gradient(135deg, #f472b6, #db2777)"], ["12", "Simple Harmonic Motion", "Oscillations, Springs & Pendulums", "linear-gradient(135deg, #4ade80, #16a34a)"], ["13", "Thermal Properties of Matter", "Expansion, Calorimetry & Heat Transfer", "linear-gradient(135deg, #facc15, #ca8a04)"], ["14", "Fluid Mechanics", "Fluid Statics, Continuity & Bernoulli", "linear-gradient(135deg, #22d3ee, #0891b2)"]];
+const CHAPTERS = [["01", "Basic Mathematics & Calculus", "Trig, Calculus, Maxima-Minima & Graphs", "linear-gradient(135deg, #38bdf8, #2563eb)", "#38bdf8", "rgba(56, 189, 248, 0.22)"], ["02", "Vectors", "Addition, Subtraction, Resolution & Diagrams", "linear-gradient(135deg, #818cf8, #6366f1)", "#818cf8", "rgba(129, 140, 248, 0.22)"], ["03", "Units & Measurements", "Dimensions, Homogeneity & JEE Mains PYQs", "linear-gradient(135deg, #2dd4bf, #0d9488)", "#2dd4bf", "rgba(45, 212, 191, 0.22)"], ["04", "Motion in a Straight Line", "1D Kinematics, Graphs & Motion Under Gravity", "linear-gradient(135deg, #fbbf24, #d97706)", "#fbbf24", "rgba(251, 191, 36, 0.20)"], ["05", "Vectors & Dimensional Analysis", "Mixed Revision & Formula Dimensions", "linear-gradient(135deg, #a78bfa, #7c3aed)", "#c084fc", "rgba(192, 132, 252, 0.22)"], ["06", "Motion in a Plane", "Projectile Motion & 2D Trajectories", "linear-gradient(135deg, #34d399, #059669)", "#34d399", "rgba(52, 211, 153, 0.22)"], ["07", "Newton's Laws of Motion", "FBD, Equilibrium, Pulleys, Friction & Impulse", "linear-gradient(135deg, #f87171, #dc2626)", "#f87171", "rgba(248, 113, 113, 0.22)"], ["08", "Circular Motion", "Centripetal Force, Banking & Vertical Circle", "linear-gradient(135deg, #60a5fa, #1d4ed8)", "#60a5fa", "rgba(96, 165, 250, 0.22)"], ["09", "Work, Energy & Power", "Work, Potential Energy, Springs & Conservation", "linear-gradient(135deg, #c084fc, #9333ea)", "#e879f9", "rgba(232, 121, 249, 0.22)"], ["10", "Centre of Mass & System of Particles", "COM, Collisions, Explosions & Cavities", "linear-gradient(135deg, #fb923c, #ea580c)", "#fb923c", "rgba(251, 146, 60, 0.22)"], ["11", "Rotational Motion", "MI, Torque, Angular Momentum & Rolling", "linear-gradient(135deg, #f472b6, #db2777)", "#f472b6", "rgba(244, 114, 182, 0.22)"], ["12", "Simple Harmonic Motion", "Oscillations, Springs & Pendulums", "linear-gradient(135deg, #4ade80, #16a34a)", "#4ade80", "rgba(74, 222, 128, 0.22)"], ["13", "Thermal Properties of Matter", "Expansion, Calorimetry & Heat Transfer", "linear-gradient(135deg, #facc15, #ca8a04)", "#facc15", "rgba(250, 204, 21, 0.20)"], ["14", "Fluid Mechanics", "Fluid Statics, Continuity & Bernoulli", "linear-gradient(135deg, #22d3ee, #0891b2)", "#22d3ee", "rgba(34, 211, 238, 0.22)"]];
 const UNIT_GROUPS = [{"id": "all", "label": "All Units (Ch 01–14)", "steps": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]}, {"id": "u1", "label": "Unit 1 • Math, Vectors, Units & Kinematics", "steps": ["01", "02", "03", "04", "05", "06"]}, {"id": "u2", "label": "Unit 2 • Laws of Motion, Work, Rotational & SHM", "steps": ["07", "08", "09", "10", "11", "12"]}, {"id": "u3", "label": "Unit 3 • Thermal Properties & Fluids", "steps": ["13", "14"]}];
 const KPPS = [{"kppNo": 1, "chapter": "Basic Mathematics & Calculus", "title": "Rapid Fire Trig Values, Identities & Small-Angle", "questions": 42, "timeMin": 40, "marks": 168, "file": "kpp01.html", "storageKey": "kpp01_bm_v1", "isNew": false}, {"kppNo": 2, "chapter": "Basic Mathematics & Calculus", "title": "Rapid Fire Trigonometry & Identities", "questions": 33, "timeMin": 30, "marks": 132, "file": "kpp02.html", "storageKey": "kpp02_bm_v1", "isNew": false}, {"kppNo": 3, "chapter": "Basic Mathematics & Calculus", "title": "Trigonometry Reduction, Max/Min & Heights", "questions": 24, "timeMin": 20, "marks": 96, "file": "kpp03.html", "storageKey": "kpp03_bm_v1", "isNew": false}, {"kppNo": 4, "chapter": "Basic Mathematics & Calculus", "title": "Rapid Fire Binomial Approximation, AP/GP & Trig", "questions": 25, "timeMin": 10, "marks": 100, "file": "kpp04.html", "storageKey": "kpp04_bm_v1", "isNew": false}, {"kppNo": 5, "chapter": "Basic Mathematics & Calculus", "title": "Heights, Distances & Trigonometry", "questions": 15, "timeMin": 30, "marks": 60, "file": "kpp05.html", "storageKey": "kpp05_bm_v1", "isNew": false}, {"kppNo": 6, "chapter": "Basic Mathematics & Calculus", "title": "Language & Ratio Word Problems", "questions": 34, "timeMin": 45, "marks": 136, "file": "kpp06.html", "storageKey": "kpp06_bm_v1", "isNew": false}, {"kppNo": 7, "chapter": "Basic Mathematics & Calculus", "title": "Differentiation, Kinematics & Graphs", "questions": 23, "timeMin": 30, "marks": 92, "file": "kpp07.html", "storageKey": "kpp07_bm_v1", "isNew": false}, {"kppNo": 8, "chapter": "Basic Mathematics & Calculus", "title": "Straight Lines & Heights/Distances", "questions": 25, "timeMin": 25, "marks": 100, "file": "kpp08.html", "storageKey": "kpp08_bm_v1", "isNew": false}, {"kppNo": 9, "chapter": "Basic Mathematics & Calculus", "title": "Calculus, Maxima-Minima & Graphs", "questions": 72, "timeMin": 60, "marks": 288, "file": "kpp09.html", "storageKey": "kpp09_bm_v1", "isNew": false}, {"kppNo": 10, "chapter": "Vectors", "title": "Vector Addition, 3D Cube, Unit Vectors & Diagrams", "questions": 22, "timeMin": 20, "marks": 88, "file": "kpp10.html", "storageKey": "kpp10_vec_v2", "isNew": true}, {"kppNo": 11, "chapter": "Vectors", "title": "Vector Addition, Diagrams, Resultant & Components", "questions": 30, "timeMin": 40, "marks": 120, "file": "kpp11.html", "storageKey": "kpp11_vec_v2", "isNew": true}, {"kppNo": 12, "chapter": "Units & Measurements", "title": "Dimensional Homogeneity, Match-the-Column & Real Gas", "questions": 40, "timeMin": 55, "marks": 160, "file": "kpp12.html", "storageKey": "kpp12_um_v2", "isNew": true}, {"kppNo": 13, "chapter": "Units & Measurements", "title": "Units, Dimensions, Match-the-Column, Errors & Vernier/Screw Gauge", "questions": 194, "timeMin": 90, "marks": 776, "file": "kpp13.html", "storageKey": "kpp13_um_v3", "isNew": true}, {"kppNo": 14, "chapter": "Motion in a Straight Line", "title": "Full Kinematics & Graphs Drill", "questions": 49, "timeMin": 65, "marks": 196, "file": "kpp14.html", "storageKey": "kpp14_msl_v1", "isNew": false}, {"kppNo": 15, "chapter": "Motion in a Straight Line", "title": "Kinematics Graphs & Calculus", "questions": 25, "timeMin": 60, "marks": 100, "file": "kpp15.html", "storageKey": "kpp15_msl_v1", "isNew": false}, {"kppNo": 16, "chapter": "Motion in a Straight Line", "title": "Graphs & Kinematics", "questions": 20, "timeMin": 20, "marks": 80, "file": "kpp16.html", "storageKey": "kpp16_msl_v1", "isNew": false}, {"kppNo": 17, "chapter": "Vectors & Dimensional Analysis", "title": "Revision KPP: Exponential, Trig & Vector Dimensions", "questions": 17, "timeMin": 20, "marks": 68, "file": "kpp17.html", "storageKey": "kpp17_vec_v2", "isNew": true}, {"kppNo": 18, "chapter": "Motion in a Straight Line", "title": "104 One-Liner NEET Speed Drill", "questions": 104, "timeMin": 90, "marks": 416, "file": "kpp18.html", "storageKey": "kpp18_msl_v1", "isNew": false}, {"kppNo": 19, "chapter": "Motion in a Straight Line", "title": "Motion Under Gravity & 1D Kinematics", "questions": 19, "timeMin": 45, "marks": 76, "file": "kpp19.html", "storageKey": "kpp19_msl_v1", "isNew": false}, {"kppNo": 20, "chapter": "Motion in a Plane", "title": "Projectile Motion & Inclines", "questions": 20, "timeMin": 60, "marks": 80, "file": "kpp20.html", "storageKey": "kpp20_mip_v1", "isNew": false}, {"kppNo": 21, "chapter": "Motion in a Plane", "title": "Projectile Motion & Trajectories", "questions": 15, "timeMin": 60, "marks": 60, "file": "kpp21.html", "storageKey": "kpp21_mip_v1", "isNew": false}, {"kppNo": 22, "chapter": "Newton's Laws of Motion", "title": "Equilibrium, FBD & Impulse", "questions": 17, "timeMin": 60, "marks": 68, "file": "kpp22.html", "storageKey": "kpp22_nlm_v1", "isNew": false}, {"kppNo": 23, "chapter": "Newton's Laws of Motion", "title": "NLM, Pulleys, Monkeys & Tension", "questions": 31, "timeMin": 60, "marks": 124, "file": "kpp23.html", "storageKey": "kpp23_nlm_v1", "isNew": false}, {"kppNo": 24, "chapter": "Newton's Laws of Motion", "title": "Pulleys, Constraints & Tension", "questions": 26, "timeMin": 60, "marks": 104, "file": "kpp24.html", "storageKey": "kpp24_nlm_v1", "isNew": false}, {"kppNo": 25, "chapter": "Newton's Laws of Motion", "title": "Friction, Pulleys & Advanced NLM", "questions": 40, "timeMin": 60, "marks": 160, "file": "kpp25.html", "storageKey": "kpp25_nlm_v1", "isNew": false}, {"kppNo": 26, "chapter": "Circular Motion", "title": "Centripetal Force, Banking & VCM", "questions": 49, "timeMin": 60, "marks": 196, "file": "kpp26.html", "storageKey": "kpp26_cm_v1", "isNew": false}, {"kppNo": 27, "chapter": "Work, Energy & Power", "title": "Work Done, Energy & Line Integrals", "questions": 27, "timeMin": 30, "marks": 108, "file": "kpp27.html", "storageKey": "kpp27_wep_v1", "isNew": false}, {"kppNo": 28, "chapter": "Work, Energy & Power", "title": "Spring Energy, Inclines & Work-Energy", "questions": 14, "timeMin": 45, "marks": 56, "file": "kpp28.html", "storageKey": "kpp28_wep_v1", "isNew": false}, {"kppNo": 29, "chapter": "Work, Energy & Power", "title": "Rapid Fire WEP & Vertical Circles", "questions": 25, "timeMin": 30, "marks": 100, "file": "kpp29.html", "storageKey": "kpp29_wep_v1", "isNew": false}, {"kppNo": 30, "chapter": "Work, Energy & Power", "title": "Rapid Fire Kinetic Energy & Momentum", "questions": 16, "timeMin": 20, "marks": 64, "file": "kpp30.html", "storageKey": "kpp30_wep_v1", "isNew": false}, {"kppNo": 31, "chapter": "Work, Energy & Power", "title": "123 NEET & JEE Main WEP & Power Drill", "questions": 123, "timeMin": 90, "marks": 492, "file": "kpp31.html", "storageKey": "kpp31_wep_v1", "isNew": false}, {"kppNo": 32, "chapter": "Centre of Mass & System of Particles", "title": "COM, Explosions & Cavities", "questions": 23, "timeMin": 60, "marks": 92, "file": "kpp32.html", "storageKey": "kpp32_com_v1", "isNew": false}, {"kppNo": 33, "chapter": "Centre of Mass & System of Particles", "title": "Discrete COM, Lamina & Cavities", "questions": 37, "timeMin": 60, "marks": 148, "file": "kpp33.html", "storageKey": "kpp33_com_v1", "isNew": false}, {"kppNo": 34, "chapter": "Rotational Motion", "title": "Level-Up Moment of Inertia & Axes Theorems", "questions": 17, "timeMin": 60, "marks": 68, "file": "kpp34.html", "storageKey": "kpp34_rot_v1", "isNew": false}, {"kppNo": 35, "chapter": "Rotational Motion", "title": "Moment of Inertia of Rods, Discs & Composites", "questions": 41, "timeMin": 60, "marks": 164, "file": "kpp35.html", "storageKey": "kpp35_rot_v1", "isNew": false}, {"kppNo": 36, "chapter": "Rotational Motion", "title": "Rigid Body Statics, Torque & Equilibrium", "questions": 20, "timeMin": 30, "marks": 80, "file": "kpp36.html", "storageKey": "kpp36_rot_v1", "isNew": false}, {"kppNo": 37, "chapter": "Rotational Motion", "title": "Projectile, Vector & Rigid-Body Angular Momentum", "questions": 16, "timeMin": 40, "marks": 64, "file": "kpp37.html", "storageKey": "kpp37_rot_v1", "isNew": false}, {"kppNo": 38, "chapter": "Rotational Motion", "title": "Rapid Fire Torque & Rotational Equilibrium", "questions": 17, "timeMin": 20, "marks": 68, "file": "kpp38.html", "storageKey": "kpp38_rot_v1", "isNew": false}, {"kppNo": 39, "chapter": "Rotational Motion", "title": "Rolling on Inclined Plane, Speeds & Energy", "questions": 41, "timeMin": 60, "marks": 164, "file": "kpp39.html", "storageKey": "kpp39_rot_v1", "isNew": false}, {"kppNo": 40, "chapter": "Rotational Motion", "title": "Rapid Fire Rotational Energy & Angular Momentum", "questions": 24, "timeMin": 40, "marks": 96, "file": "kpp40.html", "storageKey": "kpp40_rot_v1", "isNew": false}, {"kppNo": 41, "chapter": "Rotational Motion", "title": "JEE Advanced PYQs (2000–2025)", "questions": 41, "timeMin": 90, "marks": 164, "file": "kpp41.html", "storageKey": "kpp41_rot_v1", "isNew": false}, {"kppNo": 42, "chapter": "Simple Harmonic Motion", "title": "SHM Kinematics, Springs, Pendulums & JEE Adv PYQs", "questions": 49, "timeMin": 75, "marks": 196, "file": "kpp42.html", "storageKey": "kpp42_shm_v1", "isNew": false}, {"kppNo": 43, "chapter": "Thermal Properties of Matter", "title": "Rapid Fire Radiation & Newton's Cooling", "questions": 22, "timeMin": 25, "marks": 88, "file": "kpp43.html", "storageKey": "kpp43_thm_v1", "isNew": false}, {"kppNo": 44, "chapter": "Thermal Properties of Matter", "title": "Thermal Expansion, Stress & Calorimetry", "questions": 20, "timeMin": 60, "marks": 80, "file": "kpp44.html", "storageKey": "kpp44_thm_v1", "isNew": false}, {"kppNo": 45, "chapter": "Thermal Properties of Matter", "title": "Expansion, Calorimetry & Radiation", "questions": 20, "timeMin": 60, "marks": 80, "file": "kpp45.html", "storageKey": "kpp45_thm_v1", "isNew": false}, {"kppNo": 46, "chapter": "Thermal Properties of Matter", "title": "Thermal Properties of Matter", "questions": 20, "timeMin": 30, "marks": 80, "file": "kpp46.html", "storageKey": "kpp46_thermal_offline_v1", "isNew": true}, {"kppNo": 47, "chapter": "Fluid Mechanics", "title": "Fluids", "questions": 23, "timeMin": 25, "marks": 92, "file": "kpp47.html", "storageKey": "kpp47_fluids_offline_v1", "isNew": true}];
 
+const PIN_KEY = "bmd_kpp_pinned_v1";
+const DONE_KEY = "bmd_kpp_done_v1";
+const STREAK_KEY = "bmd_kpp_streak_v1";
+
+let pinnedSet = new Set(JSON.parse(localStorage.getItem(PIN_KEY) || "[]"));
+let doneSet = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]"));
+
 let activeUnit = "all";
 let activeChapter = "All";
+let statusFilter = "all";
 let searchQuery = "";
+
+// Daily Streak Tracker
+function updateAndGetStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  let data = { count: 1, lastDate: today };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
+    if (saved) {
+      if (saved.lastDate === today) data = saved;
+      else if (saved.lastDate === yesterday) data = { count: (saved.count || 1) + 1, lastDate: today };
+      else data = { count: 1, lastDate: today };
+    }
+  } catch (e) {}
+  localStorage.setItem(STREAK_KEY, JSON.stringify(data));
+  return data.count;
+}
+
+// Live Second-by-Second NEET 2027 Countdown
+function startLiveCountdown() {
+  const target = new Date("2027-05-02T14:00:00+05:30").getTime();
+  function tick() {
+    const diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById("cd-days").textContent = d;
+    document.getElementById("cd-hrs").textContent = String(h).padStart(2, "0");
+    document.getElementById("cd-min").textContent = String(m).padStart(2, "0");
+    document.getElementById("cd-sec").textContent = String(s).padStart(2, "0");
+  }
+  tick();
+  setInterval(tick, 1000);
+}
 
 function hasSavedProgress(key) {
   if (!key) return false;
@@ -866,17 +1065,47 @@ function hasSavedProgress(key) {
   }
 }
 
+function getSavedMistakeCount(storageKey) {
+  if (!storageKey) return 0;
+  try {
+    const mKey = storageKey.replace(/_v(\d+)$/, "_mistakes_v$1");
+    const raw = localStorage.getItem(mKey);
+    if (!raw) return 0;
+    return Object.keys(JSON.parse(raw)).length;
+  } catch (e) {
+    return 0;
+  }
+}
+
+function togglePin(e, kppNo) {
+  e.preventDefault();
+  e.stopPropagation();
+  if (pinnedSet.has(kppNo)) pinnedSet.delete(kppNo);
+  else pinnedSet.add(kppNo);
+  localStorage.setItem(PIN_KEY, JSON.stringify([...pinnedSet]));
+  renderSections();
+}
+
+function toggleDone(e, kppNo) {
+  e.preventDefault();
+  e.stopPropagation();
+  if (doneSet.has(kppNo)) doneSet.delete(kppNo);
+  else doneSet.add(kppNo);
+  localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet]));
+  renderMetrics();
+  renderSections();
+}
+
 function renderMetrics() {
   const totalQs = KPPS.reduce((acc, k) => acc + k.questions, 0);
   document.getElementById("m-kpps").textContent = KPPS.length;
   document.getElementById("m-chaps").textContent = CHAPTERS.length;
   document.getElementById("m-qs").textContent = totalQs.toLocaleString("en-IN");
+  document.getElementById("m-prog").textContent = `${doneSet.size} / ${KPPS.length}`;
   document.getElementById("rail-total-badge").textContent = KPPS.length + " KPPs";
 
-  // Live NEET 2027 countdown badge (May 2, 2027)
-  const target = new Date("2027-05-02T14:00:00+05:30").getTime();
-  const days = Math.max(0, Math.ceil((target - Date.now()) / (1000 * 60 * 60 * 24)));
-  document.getElementById("neet-countdown").textContent = `🎯 NEET 2027: ${days} Days Left`;
+  const streak = updateAndGetStreak();
+  document.getElementById("streak-pill-txt").textContent = `${streak}d • Progress`;
 }
 
 function renderResumeShelf() {
@@ -906,6 +1135,12 @@ function selectUnit(unitId) {
   activeChapter = "All";
   renderUnitTabs();
   renderChapterRail();
+  renderSections();
+}
+
+function setStatusFilter(st) {
+  statusFilter = st;
+  document.querySelectorAll(".st-tab").forEach(b => b.classList.toggle("active", b.dataset.st === st));
   renderSections();
 }
 
@@ -960,6 +1195,10 @@ function selectChapter(chapName) {
 }
 
 function matchesQuery(item, q) {
+  if (statusFilter === "pinned" && !pinnedSet.has(item.kppNo)) return false;
+  if (statusFilter === "resume" && !hasSavedProgress(item.storageKey)) return false;
+  if (statusFilter === "done" && !doneSet.has(item.kppNo)) return false;
+
   if (!q) return true;
   const numStr = String(item.kppNo);
   const padStr = numStr.padStart(2, "0");
@@ -983,7 +1222,7 @@ function renderSections() {
 
   const blocks = CHAPTERS
     .filter(([step, chapName]) => unitObj.steps.includes(step) && (activeChapter === "All" || activeChapter === chapName))
-    .map(([step, chapName, desc, grad]) => {
+    .map(([step, chapName, desc, grad, hexC, glowC]) => {
       const items = KPPS
         .filter(k => k.chapter === chapName && matchesQuery(k, q))
         .sort((a, b) => a.kppNo - b.kppNo);
@@ -993,20 +1232,29 @@ function renderSections() {
       const cardsHtml = items.map(item => {
         const code = "KPP " + String(item.kppNo).padStart(2, "0");
         const inProg = hasSavedProgress(item.storageKey);
+        const isDone = doneSet.has(item.kppNo);
+        const isPinned = pinnedSet.has(item.kppNo);
+        const mCnt = getSavedMistakeCount(item.storageKey);
+
         return `
-          <a class="kpp-card" href="${item.file}" style="--chap-grad:${grad};">
+          <a class="kpp-card" href="${item.file}" onmousemove="trackSpotlight(event, this)"
+             style="--chap-grad:${grad}; --chap-hex:${hexC}; --chap-glow:${glowC};">
             <div>
               <div class="card-top">
                 <span class="kpp-tag">${code}</span>
-                ${inProg
-                  ? `<span class="status-pill st-resume">Resume</span>`
-                  : item.isNew
-                    ? `<span class="status-pill st-new">Updated</span>`
-                    : ``}
+                <div class="badge-group">
+                  ${inProg ? `<span class="status-pill st-resume">Resume</span>` : ``}
+                  ${isDone ? `<span class="status-pill st-done">Done</span>` : (!inProg && item.isNew ? `<span class="status-pill st-new">Updated</span>` : ``)}
+                  ${mCnt > 0 ? `<span class="status-pill st-resume" title="Tagged mistakes">${mCnt} Tags</span>` : ``}
+                  <button type="button" class="bm-btn ${isDone ? "pinned" : ""}" style="${isDone ? 'border-color:#10b981; color:#6ee7b7; background:rgba(16,185,129,0.2);' : ''}"
+                          onclick="toggleDone(event, ${item.kppNo})" title="Mark Practiced">✓</button>
+                  <button type="button" class="bm-btn ${isPinned ? "pinned" : ""}"
+                          onclick="togglePin(event, ${item.kppNo})" title="Pin for Revision">★</button>
+                </div>
               </div>
               <div class="card-title">${item.title}</div>
             </div>
-            <div>
+            <div class="card-bottom">
               <div class="card-meta">
                 <span>📝 ${item.questions} Qs</span>
                 <span>⏱ ${item.timeMin} min</span>
@@ -1038,14 +1286,26 @@ function renderSections() {
     .join("");
 
   if (!blocks) {
-    host.innerHTML = `<div class="empty-state">No matching KPPs found for "<b>${searchQuery}</b>". Try searching a KPP number like <b>11</b>, <b>13</b>, <b>25</b>, or <b>47</b>.</div>`;
+    host.innerHTML = `<div class="empty-state">No matching KPPs found. Try clearing your filter or searching another KPP number.</div>`;
   } else {
     host.innerHTML = blocks;
   }
 }
 
+// Cursor-Tracking Radial Spotlight Glow
+function trackSpotlight(e, card) {
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+  card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+}
+
+// Modals
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
 function pickRandomKpp() {
-  const pick = KPPS[Math.floor(Math.random() * KPPS.length)];
+  const pool = KPPS.filter(k => !doneSet.has(k.kppNo));
+  const src = pool.length > 0 ? pool : KPPS;
+  const pick = src[Math.floor(Math.random() * src.length)];
   const code = "KPP " + String(pick.kppNo).padStart(2, "0");
   document.getElementById("sm-code").textContent = code;
   document.getElementById("sm-chap").textContent = pick.chapter;
@@ -1059,8 +1319,21 @@ function openRandomChallenge() {
   document.getElementById("surprise-modal").classList.add("open");
 }
 
-function closeRandomModal() {
-  document.getElementById("surprise-modal").classList.remove("open");
+function openProgressModal() {
+  const streak = updateAndGetStreak();
+  const inProg = KPPS.filter(k => hasSavedProgress(k.storageKey)).length;
+  const pct = Math.round((doneSet.size / KPPS.length) * 100);
+  document.getElementById("prog-summary-grid").innerHTML = `
+    <div class="prog-box"><div class="pl">Daily Streak</div><div class="pv" style="color:#fbbf24;">🔥 ${streak} Days</div></div>
+    <div class="prog-box"><div class="pl">KPPs Practiced</div><div class="pv" style="color:#34d399;">${doneSet.size} / ${KPPS.length} (${pct}%)</div></div>
+    <div class="prog-box"><div class="pl">Pinned for Revision</div><div class="pv" style="color:#fde047;">★ ${pinnedSet.size}</div></div>
+    <div class="prog-box"><div class="pl">In-Progress Tests</div><div class="pv" style="color:#38bdf8;">▶ ${inProg}</div></div>
+  `;
+  document.getElementById("progress-modal").classList.add("open");
+}
+
+function openFormulaModal() {
+  document.getElementById("formula-modal").classList.add("open");
 }
 
 const searchEl = document.getElementById("search-input");
@@ -1080,6 +1353,7 @@ clearEl.addEventListener("click", () => {
   searchEl.focus();
 });
 
+startLiveCountdown();
 renderMetrics();
 renderResumeShelf();
 renderUnitTabs();
