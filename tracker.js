@@ -1,4 +1,4 @@
-/* BishwasMedDiaries KPP Portal — Shared Private Tracker (v1) */
+/* BishwasMedDiaries KPP Portal — Hardened Shared Private Tracker (v2) */
 (function () {
   "use strict";
 
@@ -7,24 +7,42 @@
   const DEV_KEY = "bmd_device_id_v1";
   const DONE_KEY = "bmd_kpp_done_v1";
 
+  function isValidEndpoint(u) {
+    return typeof u === "string" && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u);
+  }
+
+  // Cryptographically strong random ID (fallback to Math.random only if unavailable)
   function getDeviceId() {
     let id = localStorage.getItem(DEV_KEY);
-    if (!id) {
+    if (!id || !/^DEV-[A-Z0-9]{6}$/.test(id)) {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       let code = "";
-      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint8Array(6);
+        window.crypto.getRandomValues(arr);
+        for (let i = 0; i < 6; i++) code += chars[arr[i] % chars.length];
+      } else {
+        for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      }
       id = "DEV-" + code;
       localStorage.setItem(DEV_KEY, id);
     }
     return id;
   }
 
+  function cleanName(raw) {
+    return String(raw || "")
+      .replace(/[\x00-\x1F\x7F<>]/g, "")
+      .trim()
+      .slice(0, 60);
+  }
+
   function getSavedName() {
-    return (localStorage.getItem(NAME_KEY) || "").trim();
+    return cleanName(localStorage.getItem(NAME_KEY) || "");
   }
 
   function saveName(name) {
-    const clean = String(name || "").trim().slice(0, 60);
+    const clean = cleanName(name);
     if (clean.length >= 2) localStorage.setItem(NAME_KEY, clean);
     return clean;
   }
@@ -41,7 +59,7 @@
   }
 
   function sendTrack(payload) {
-    if (!TRACKER_URL || TRACKER_URL.indexOf("http") !== 0) return;
+    if (!isValidEndpoint(TRACKER_URL)) return;
     const body = JSON.stringify(Object.assign({
       name: getSavedName() || "Anonymous",
       deviceId: getDeviceId(),
@@ -143,6 +161,7 @@
     document.head.appendChild(st);
   }
 
+  // XSS-safe modal: static skeleton + .value / .textContent only
   function showIndexNameModal(allowCancel, onDone) {
     injectStyles();
     const old = document.getElementById("bmd-name-overlay");
@@ -155,22 +174,38 @@
     wrap.innerHTML = `
       <div class="bmd-name-card">
         <span class="bmd-name-kicker">BishwasMedDiaries • NEET 2027</span>
-        <h2>${cur ? "Update Your Name" : "Enter Your Name"}</h2>
-        <p>${cur ? "Change your display name saved on this device." : "Enter your real name once to unlock the KPP CBT Portal. Saved automatically on your device."}</p>
-        <input type="text" id="bmd-modal-name-inp" class="bmd-name-input" placeholder="e.g. Rahul Sharma" value="${cur.replace(/"/g, "&quot;")}" autocomplete="name" maxlength="60">
+        <h2 id="bmd-modal-h2"></h2>
+        <p id="bmd-modal-p"></p>
+        <input type="text" id="bmd-modal-name-inp" class="bmd-name-input" placeholder="e.g. Rahul Sharma" autocomplete="name" maxlength="60">
         <div class="bmd-name-err" id="bmd-modal-err"></div>
         <button type="button" class="bmd-name-btn" id="bmd-modal-save">Continue to KPP Portal →</button>
-        ${allowCancel ? `<button type="button" id="bmd-modal-cancel" style="width:100%;margin-top:8px;padding:9px;border-radius:9px;border:1px solid rgba(148,163,184,0.28);background:transparent;color:#94a3b8;font-weight:700;cursor:pointer;">Cancel</button>` : ""}
       </div>
     `;
     document.body.appendChild(wrap);
 
+    document.getElementById("bmd-modal-h2").textContent = cur ? "Update Your Name" : "Enter Your Name";
+    document.getElementById("bmd-modal-p").textContent = cur
+      ? "Change your display name saved on this device."
+      : "Enter your real name once to unlock the KPP CBT Portal. Saved automatically on your device.";
+
     const inp = document.getElementById("bmd-modal-name-inp");
+    inp.value = cur;
     const err = document.getElementById("bmd-modal-err");
+
+    if (allowCancel) {
+      const cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
+      cancelBtn.id = "bmd-modal-cancel";
+      cancelBtn.textContent = "Cancel";
+      cancelBtn.style.cssText = "width:100%;margin-top:8px;padding:9px;border-radius:9px;border:1px solid rgba(148,163,184,0.28);background:transparent;color:#94a3b8;font-weight:700;cursor:pointer;";
+      cancelBtn.onclick = function () { wrap.remove(); };
+      wrap.querySelector(".bmd-name-card").appendChild(cancelBtn);
+    }
+
     setTimeout(function () { inp.focus(); inp.select(); }, 50);
 
     function submit() {
-      const val = inp.value.trim();
+      const val = cleanName(inp.value);
       if (val.length < 2) {
         err.textContent = "Please enter at least 2 characters.";
         inp.focus();
@@ -183,9 +218,6 @@
 
     document.getElementById("bmd-modal-save").onclick = submit;
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
-    if (allowCancel) {
-      document.getElementById("bmd-modal-cancel").onclick = function () { wrap.remove(); };
-    }
   }
 
   // ==================== MODE A: INDEX PAGE ====================
@@ -231,7 +263,6 @@
     const kppNumMatch = kppLabel.match(/KPP\s*0*(\d+)/i) || location.pathname.match(/kpp\s*0*(\d+)/i);
     const kppNo = kppNumMatch ? parseInt(kppNumMatch[1], 10) : null;
 
-    // Inject Student Name input box inside .config-grid on #start-screen
     const cfgGrid = document.querySelector("#start-screen .config-grid");
     let nameInp = null;
     let nameBox = null;
@@ -245,15 +276,17 @@
           <span>👤 Your Name (Required to Start)</span>
           <span style="font-size:11px; color:#94a3b8; font-weight:500;">Saved automatically on this device</span>
         </label>
-        <input type="text" id="bmd-kpp-name" placeholder="Enter your full name (e.g. Rahul Sharma)..." value="${getSavedName().replace(/"/g, "&quot;")}" autocomplete="name" maxlength="60">
+        <input type="text" id="bmd-kpp-name" placeholder="Enter your full name (e.g. Rahul Sharma)..." autocomplete="name" maxlength="60">
         <div class="bmd-kpp-err-txt" id="bmd-kpp-name-err">Please enter your name (at least 2 letters) before starting the test.</div>
       `;
       cfgGrid.insertBefore(nameBox, cfgGrid.firstChild);
       nameInp = document.getElementById("bmd-kpp-name");
+      // Set value via DOM property (XSS-safe)
+      nameInp.value = getSavedName();
       errTxt = document.getElementById("bmd-kpp-name-err");
 
       nameInp.addEventListener("input", function () {
-        const v = nameInp.value.trim();
+        const v = cleanName(nameInp.value);
         if (v.length >= 2) {
           saveName(v);
           nameBox.classList.remove("err-shake");
@@ -262,7 +295,6 @@
       });
     }
 
-    // Log KPP page open once per session if name already exists
     const openKey = "bmd_open_" + kppLabel;
     if (getSavedName() && !sessionStorage.getItem(openKey)) {
       sessionStorage.setItem(openKey, "1");
@@ -271,11 +303,10 @@
 
     let submittedThisRun = false;
 
-    // Wrap startTest(resume)
     if (typeof window.startTest === "function") {
       const origStart = window.startTest;
       window.startTest = function (resume) {
-        const entered = nameInp ? nameInp.value.trim() : getSavedName();
+        const entered = cleanName(nameInp ? nameInp.value : getSavedName());
         if (entered.length < 2) {
           if (nameBox && errTxt && nameInp) {
             errTxt.style.display = "block";
@@ -311,7 +342,6 @@
       };
     }
 
-    // Wrap retakeTest() to reset submission guard
     if (typeof window.retakeTest === "function") {
       const origRetake = window.retakeTest;
       window.retakeTest = function () {
@@ -320,7 +350,6 @@
       };
     }
 
-    // Wrap finalizeTest() to log full score, accuracy, and time taken
     if (typeof window.finalizeTest === "function") {
       const origFinalize = window.finalizeTest;
       window.finalizeTest = function () {
@@ -351,13 +380,11 @@
             timeTaken = mm + ":" + ss;
           }
 
-          // Prefer exact total elapsed time shown on score-grid card #4 if present
           const scVals = document.querySelectorAll("#score-grid .score-card .sc-val");
-          if (scVals.length >= 4 && /^\d{2}:\d{2}$/.test(scVals[3].textContent.trim())) {
+          if (scVals.length >= 4 && /^\d{1,3}:\d{2}$/.test(scVals[3].textContent.trim())) {
             timeTaken = scVals[3].textContent.trim();
           }
 
-          // Auto-mark this KPP as practiced on index.html
           if (kppNo) {
             try {
               const doneArr = JSON.parse(localStorage.getItem(DONE_KEY) || "[]");
@@ -370,7 +397,7 @@
 
           sendTrack({
             type: "kpp_submit",
-            name: getSavedName() || (nameInp ? nameInp.value.trim() : "Anonymous"),
+            name: getSavedName() || cleanName(nameInp ? nameInp.value : "") || "Anonymous",
             kpp: kppLabel,
             score: score,
             maxMarks: maxMarks,
@@ -382,9 +409,8 @@
             timeTaken: timeTaken
           });
 
-          // Subtle confirmation pill on result screen
           const resH1 = document.querySelector("#result-screen .res-header h1");
-          if (resH1 && !document.getElementById("bmd-sync-pill") && TRACKER_URL.indexOf("http") === 0) {
+          if (resH1 && !document.getElementById("bmd-sync-pill") && isValidEndpoint(TRACKER_URL)) {
             const sp = document.createElement("span");
             sp.id = "bmd-sync-pill";
             sp.className = "bmd-sync-pill";
