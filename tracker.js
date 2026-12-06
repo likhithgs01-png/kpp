@@ -1,4 +1,4 @@
-/* BishwasMedDiaries KPP Portal — Hardened Shared Private Tracker (v2) */
+/* BishwasMedDiaries KPP Portal — Hardened Shared Private Tracker + Report Error (v3) */
 (function () {
   "use strict";
 
@@ -11,7 +11,6 @@
     return typeof u === "string" && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u);
   }
 
-  // Cryptographically strong random ID (fallback to Math.random only if unavailable)
   function getDeviceId() {
     let id = localStorage.getItem(DEV_KEY);
     if (!id || !/^DEV-[A-Z0-9]{6}$/.test(id)) {
@@ -96,7 +95,7 @@
         display: flex; align-items: center; justify-content: center; padding: 16px;
       }
       .bmd-name-card {
-        width: 100%; max-width: 410px; border-radius: 20px; padding: 26px 24px;
+        width: 100%; max-width: 430px; border-radius: 20px; padding: 24px;
         background: linear-gradient(145deg, rgba(13,20,38,0.98), rgba(23,21,59,0.98));
         border: 1px solid rgba(56,189,248,0.45);
         box-shadow: 0 28px 65px rgba(0,0,0,0.75);
@@ -108,19 +107,19 @@
         background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.38);
         margin-bottom: 10px;
       }
-      .bmd-name-card h2 { font-size: 20px; font-weight: 900; margin-bottom: 6px; color: #fff; }
-      .bmd-name-card p { font-size: 13px; color: #94a3b8; margin-bottom: 16px; line-height: 1.5; }
+      .bmd-name-card h2 { font-size: 19px; font-weight: 900; margin-bottom: 6px; color: #fff; }
+      .bmd-name-card p { font-size: 13px; color: #94a3b8; margin-bottom: 14px; line-height: 1.5; }
       .bmd-name-input {
-        width: 100%; padding: 12px 14px; border-radius: 11px; font-size: 15px; font-weight: 600;
+        width: 100%; padding: 11px 13px; border-radius: 11px; font-size: 14.5px; font-weight: 600;
         background: #060b16; color: #fff; border: 1.5px solid rgba(56,189,248,0.45); outline: none;
-        margin-bottom: 8px;
+        margin-bottom: 8px; font-family: inherit;
       }
       .bmd-name-input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.22); }
-      .bmd-name-err { font-size: 12px; color: #fca5a5; min-height: 18px; margin-bottom: 10px; font-weight: 600; }
+      .bmd-name-err { font-size: 12px; color: #fca5a5; min-height: 18px; margin-bottom: 8px; font-weight: 600; }
       .bmd-name-btn {
-        width: 100%; padding: 12px 16px; border: none; border-radius: 11px; cursor: pointer;
+        width: 100%; padding: 11px 16px; border: none; border-radius: 11px; cursor: pointer;
         background: linear-gradient(135deg, #0284c7, #4f46e5, #9333ea);
-        color: #fff; font-size: 14.5px; font-weight: 800;
+        color: #fff; font-size: 14px; font-weight: 800;
         box-shadow: 0 8px 22px rgba(79,70,229,0.4);
       }
       .bmd-kpp-name-box {
@@ -140,10 +139,7 @@
         font-size: 15px; font-weight: 600; outline: none;
       }
       .bmd-kpp-name-box input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.18); }
-      .bmd-kpp-name-box.err-shake {
-        border-color: #ef4444;
-        animation: bmdShake 0.32s ease;
-      }
+      .bmd-kpp-name-box.err-shake { border-color: #ef4444; animation: bmdShake 0.32s ease; }
       .bmd-kpp-name-box.err-shake input { border-color: #ef4444; }
       .bmd-kpp-err-txt { color: #fca5a5; font-size: 12px; font-weight: 600; margin-top: 6px; display: none; }
       .bmd-sync-pill {
@@ -151,6 +147,45 @@
         font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
         background: rgba(34,197,94,0.14); color: #86efac; border: 1px solid rgba(34,197,94,0.38);
         margin-left: 8px; vertical-align: middle;
+      }
+      /* Report Error Button (Test Header + Review Cards) */
+      .bmd-report-btn {
+        display: inline-flex; align-items: center; gap: 5px;
+        background: rgba(239, 68, 68, 0.13);
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.38);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .bmd-report-btn:hover {
+        background: rgba(239, 68, 68, 0.25);
+        color: #fff;
+        border-color: #ef4444;
+      }
+      .bmd-issue-grid {
+        display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px;
+      }
+      .bmd-issue-chip {
+        padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+        background: rgba(15, 23, 42, 0.9); color: #cbd5e1;
+        border: 1px solid rgba(148, 163, 184, 0.28); cursor: pointer;
+      }
+      .bmd-issue-chip.selected {
+        background: rgba(239, 68, 68, 0.22); color: #fecaca;
+        border-color: #ef4444;
+      }
+      .bmd-toast {
+        position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+        z-index: 10000; padding: 10px 18px; border-radius: 12px;
+        background: rgba(15, 23, 42, 0.96); color: #86efac;
+        border: 1px solid rgba(34, 197, 94, 0.5);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        font-size: 13px; font-weight: 700;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       }
       @keyframes bmdShake {
         0%, 100% { transform: translateX(0); }
@@ -161,7 +196,18 @@
     document.head.appendChild(st);
   }
 
-  // XSS-safe modal: static skeleton + .value / .textContent only
+  function showToast(msg) {
+    const old = document.getElementById("bmd-toast");
+    if (old) old.remove();
+    const t = document.createElement("div");
+    t.id = "bmd-toast";
+    t.className = "bmd-toast";
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.remove(); }, 3200);
+  }
+
+  // XSS-safe Name Modal
   function showIndexNameModal(allowCancel, onDone) {
     injectStyles();
     const old = document.getElementById("bmd-name-overlay");
@@ -217,7 +263,120 @@
     }
 
     document.getElementById("bmd-modal-save").onclick = submit;
-    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
+    inp.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Enter") submit(); });
+  }
+
+  // XSS-safe Report Error Modal (Works during Live Test & on Results Review)
+  const recentReports = {};
+  function showReportErrorModal(kppLabel, qLabel, contextLabel) {
+    injectStyles();
+    const old = document.getElementById("bmd-report-overlay");
+    if (old) old.remove();
+
+    const issues = [
+      "Missing Data / Value",
+      "Wrong Answer Key",
+      "Diagram / Graph Error",
+      "Typo / Formula Glitch",
+      "Wrong Solution",
+      "Other"
+    ];
+    let selectedIssue = issues[0];
+
+    const wrap = document.createElement("div");
+    wrap.id = "bmd-report-overlay";
+    wrap.className = "bmd-name-overlay";
+    wrap.onclick = function (e) { if (e.target === wrap) wrap.remove(); };
+
+    const card = document.createElement("div");
+    card.className = "bmd-name-card";
+    card.style.borderColor = "rgba(239, 68, 68, 0.45)";
+    // Stop keyboard events inside modal from triggering CBT shortcuts (1-4, M, Enter)
+    card.addEventListener("keydown", function (e) { e.stopPropagation(); });
+
+    const kicker = document.createElement("span");
+    kicker.className = "bmd-name-kicker";
+    kicker.style.cssText = "background:rgba(239,68,68,0.16);color:#fca5a5;border-color:rgba(239,68,68,0.4);";
+    kicker.textContent = "🚩 Report Question Issue";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = kppLabel + " • " + qLabel;
+
+    const p = document.createElement("p");
+    p.textContent = "Spot a missing value, wrong key, or diagram glitch? Tap an issue below and send it straight to the admin sheet.";
+
+    const chipGrid = document.createElement("div");
+    chipGrid.className = "bmd-issue-grid";
+    issues.forEach(function (iss, idx) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "bmd-issue-chip" + (idx === 0 ? " selected" : "");
+      b.textContent = iss;
+      b.onclick = function () {
+        selectedIssue = iss;
+        chipGrid.querySelectorAll(".bmd-issue-chip").forEach(function (x) { x.classList.remove("selected"); });
+        b.classList.add("selected");
+      };
+      chipGrid.appendChild(b);
+    });
+
+    const noteInp = document.createElement("textarea");
+    noteInp.className = "bmd-name-input";
+    noteInp.rows = 3;
+    noteInp.maxLength = 240;
+    noteInp.placeholder = "Optional note (e.g. Viscosity 0.8 Pa·s missing, or correct option is A)...";
+    noteInp.style.resize = "vertical";
+
+    const errDiv = document.createElement("div");
+    errDiv.className = "bmd-name-err";
+
+    const btnRow = document.createElement("div");
+    btnRow.style.cssText = "display:flex; gap:8px;";
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.textContent = "Cancel";
+    cancelBtn.style.cssText = "flex:0 0 auto;padding:11px 16px;border-radius:11px;border:1px solid rgba(148,163,184,0.3);background:transparent;color:#cbd5e1;font-weight:700;cursor:pointer;";
+    cancelBtn.onclick = function () { wrap.remove(); };
+
+    const sendBtn = document.createElement("button");
+    sendBtn.type = "button";
+    sendBtn.className = "bmd-name-btn";
+    sendBtn.style.background = "linear-gradient(135deg, #dc2626, #ea580c)";
+    sendBtn.textContent = "🚩 Submit Error Report";
+    sendBtn.onclick = function () {
+      const dedupKey = kppLabel + "|" + qLabel;
+      const now = Date.now();
+      if (recentReports[dedupKey] && now - recentReports[dedupKey] < 60000) {
+        errDiv.textContent = "Already reported this question just now — thank you!";
+        return;
+      }
+      const noteClean = String(noteInp.value || "").replace(/[\x00-\x1F\x7F]/g, " ").trim().slice(0, 240);
+      recentReports[dedupKey] = now;
+      sendTrack({
+        type: "report_error",
+        kpp: kppLabel,
+        question: qLabel,
+        issue: selectedIssue,
+        note: noteClean || "(No extra note)",
+        context: contextLabel
+      });
+      wrap.remove();
+      showToast("🚩 Reported " + qLabel + " — thanks for helping improve the portal!");
+    };
+
+    btnRow.appendChild(cancelBtn);
+    btnRow.appendChild(sendBtn);
+
+    card.appendChild(kicker);
+    card.appendChild(h2);
+    card.appendChild(p);
+    card.appendChild(chipGrid);
+    card.appendChild(noteInp);
+    card.appendChild(errDiv);
+    card.appendChild(btnRow);
+    wrap.appendChild(card);
+    document.body.appendChild(wrap);
   }
 
   // ==================== MODE A: INDEX PAGE ====================
@@ -263,6 +422,7 @@
     const kppNumMatch = kppLabel.match(/KPP\s*0*(\d+)/i) || location.pathname.match(/kpp\s*0*(\d+)/i);
     const kppNo = kppNumMatch ? parseInt(kppNumMatch[1], 10) : null;
 
+    // 1. Inject Student Name input box inside .config-grid on #start-screen
     const cfgGrid = document.querySelector("#start-screen .config-grid");
     let nameInp = null;
     let nameBox = null;
@@ -281,7 +441,6 @@
       `;
       cfgGrid.insertBefore(nameBox, cfgGrid.firstChild);
       nameInp = document.getElementById("bmd-kpp-name");
-      // Set value via DOM property (XSS-safe)
       nameInp.value = getSavedName();
       errTxt = document.getElementById("bmd-kpp-name-err");
 
@@ -293,6 +452,54 @@
           errTxt.style.display = "none";
         }
       });
+    }
+
+    // 2. Inject "🚩 Report" button into Live Test header (.q-meta-right)
+    const metaRight = document.querySelector("#test-screen .q-meta-right");
+    if (metaRight && !document.getElementById("bmd-live-report-btn")) {
+      const rBtn = document.createElement("button");
+      rBtn.type = "button";
+      rBtn.id = "bmd-live-report-btn";
+      rBtn.className = "bmd-report-btn";
+      rBtn.title = "Report a typo, missing value, or diagram issue in this question";
+      rBtn.textContent = "🚩 Report";
+      rBtn.onclick = function () {
+        const lbl = document.getElementById("q-number-lbl");
+        const m = lbl ? lbl.textContent.match(/Question\s+(\d+)/i) : null;
+        const qLabel = m ? ("Q" + m[1]) : "Current Q";
+        showReportErrorModal(kppLabel, qLabel, "Live Test (" + getDeviceType() + ")");
+      };
+      metaRight.appendChild(rBtn);
+    }
+
+    // 3. Inject "🚩 Report Error" button on every Solution Review Card after submitting
+    function attachReviewReportButtons() {
+      const cards = document.querySelectorAll("#review-list .rev-card");
+      cards.forEach(function (card) {
+        if (card.querySelector(".bmd-rev-report-btn")) return;
+        const m = (card.id || "").match(/rev-q-(\d+)/);
+        const qLabel = m ? ("Q" + m[1]) : "Q?";
+        const targetRow = card.querySelector(".mistake-row") || card.querySelector(".rev-top");
+        if (!targetRow) return;
+        const rb = document.createElement("button");
+        rb.type = "button";
+        rb.className = "bmd-report-btn bmd-rev-report-btn";
+        rb.style.marginLeft = "auto";
+        rb.textContent = "🚩 Report Error";
+        rb.onclick = function () {
+          showReportErrorModal(kppLabel, qLabel, "Review Screen (" + getDeviceType() + ")");
+        };
+        targetRow.appendChild(rb);
+      });
+    }
+
+    if (typeof window.renderReviewList === "function") {
+      const origRev = window.renderReviewList;
+      window.renderReviewList = function () {
+        const res = origRev.apply(this, arguments);
+        attachReviewReportButtons();
+        return res;
+      };
     }
 
     const openKey = "bmd_open_" + kppLabel;
@@ -354,6 +561,7 @@
       const origFinalize = window.finalizeTest;
       window.finalizeTest = function () {
         const ret = origFinalize.apply(this, arguments);
+        attachReviewReportButtons();
         if (submittedThisRun) return ret;
         submittedThisRun = true;
 
