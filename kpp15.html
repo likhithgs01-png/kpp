@@ -47,6 +47,72 @@
     transition: all 0.15s ease;
   }
 
+  
+  /* Proper Vector Arrow (No broken Unicode boxes on Windows!) */
+  .vec {
+    position: relative;
+    display: inline-block;
+    font-style: italic;
+    font-weight: 600;
+    padding-top: 3px;
+    margin: 0 1px;
+  }
+  .vec::before {
+    content: "→";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65em;
+    font-style: normal;
+    line-height: 1;
+    color: currentColor;
+  }
+  .hat {
+    position: relative;
+    display: inline-block;
+    font-weight: 700;
+    padding-top: 2px;
+    margin: 0 1px;
+  }
+  .hat::before {
+    content: "^";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7em;
+    line-height: 1;
+  }
+  /* Match the Column Table */
+  .match-tbl {
+    width: 100%;
+    max-width: 680px;
+    border-collapse: collapse;
+    margin: 12px 0 6px;
+    font-size: 0.92em;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .match-tbl th {
+    background: #1e293b;
+    color: #38bdf8;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid #334155;
+    font-weight: 700;
+  }
+  .match-tbl td {
+    padding: 7px 12px;
+    border-bottom: 1px solid #1e293b;
+    color: #e2e8f0;
+    vertical-align: middle;
+  }
+  .match-tbl tr:last-child td { border-bottom: none; }
+  .opt-svg { display: flex; align-items: center; gap: 10px; }
+
   /* Math Typography (100% Offline, No CDN) */
   .frac {
     display: inline-flex;
@@ -931,7 +997,7 @@
       <div class="start-title">
         <span class="badge badge-blue" style="margin-bottom:8px;">YAKEEN 2.0 2027 • OFFLINE CBT MODE</span>
         <h1>KPP 15: Motion in a Straight Line (By Saleem Bhaiya)</h1>
-        <p>Exact 25-question NTA NEET/JEE CBT Simulator • Kinematics Graphs & Calculus • Phone & Laptop Ready</p>
+        <p>Exact 25-question NTA NEET/JEE CBT Simulator • Kinematics Graphs, Curvature, Match-the-Column & Calculus • Phone & Laptop Ready</p>
       </div>
       <span class="badge badge-green">Zero Internet Required</span>
     </div>
@@ -1154,401 +1220,11 @@ const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class
 const SQ = (x) => `<span class="sqrt-wrap"><span class="sqrt-rad">√</span><span class="sqrt-body">${x}</span></span>`;
 
 // ==================== INLINE SVG DIAGRAMS ====================
-const SVGS = {
-  q4: `<svg viewBox="0 0 360 185" width="340">
-    <line x1="45" y1="150" x2="340" y2="150" stroke="#94a3b8" stroke-width="2"/>
-    <line x1="45" y1="150" x2="45" y2="18" stroke="#94a3b8" stroke-width="2"/>
-    <polyline points="45,150 115,120 150,120 185,30 325,150" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-    <line x1="115" y1="120" x2="115" y2="150" stroke="#475569" stroke-dasharray="4 3"/>
-    <line x1="150" y1="120" x2="150" y2="150" stroke="#475569" stroke-dasharray="4 3"/>
-    <line x1="185" y1="30" x2="185" y2="150" stroke="#475569" stroke-dasharray="4 3"/>
-    <text x="18" y="34" fill="#cbd5e1" font-size="11">80</text>
-    <text x="18" y="64" fill="#cbd5e1" font-size="11">60</text>
-    <text x="18" y="94" fill="#cbd5e1" font-size="11">40</text>
-    <text x="18" y="124" fill="#cbd5e1" font-size="11">20</text>
-    <text x="42" y="165" fill="#cbd5e1" font-size="10">0</text>
-    <text x="108" y="165" fill="#cbd5e1" font-size="10">20</text>
-    <text x="143" y="165" fill="#cbd5e1" font-size="10">30</text>
-    <text x="178" y="165" fill="#cbd5e1" font-size="10">40</text>
-    <text x="318" y="165" fill="#cbd5e1" font-size="10">80</text>
-    <text x="52" y="22" fill="#7dd3fc" font-size="11" font-weight="bold">v (cm/s)</text>
-    <text x="270" y="178" fill="#7dd3fc" font-size="11" font-weight="bold">Time (sec)</text>
-  </svg>`,
-  q6: `<svg viewBox="0 0 360 175" width="340">
-    <line x1="30" y1="95" x2="345" y2="95" stroke="#94a3b8" stroke-width="2"/>
-    <line x1="30" y1="160" x2="30" y2="15" stroke="#94a3b8" stroke-width="2"/>
-    <path d="M30,138 Q80,138 110,95 L145,52 Q180,15 215,52 L250,95 Q285,138 335,142" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-    <text x="68" y="110" fill="#cbd5e1" font-size="11">t₁</text>
-    <text x="106" y="110" fill="#cbd5e1" font-size="11">t₂</text>
-    <text x="142" y="110" fill="#cbd5e1" font-size="11">t₃</text>
-    <text x="176" y="110" fill="#cbd5e1" font-size="11">t₄</text>
-    <text x="212" y="110" fill="#cbd5e1" font-size="11">t₅</text>
-    <text x="248" y="110" fill="#cbd5e1" font-size="11">t₆</text>
-    <text x="160" y="20" fill="#fcd34d" font-size="10">Parabola</text>
-    <text x="60" y="155" fill="#fcd34d" font-size="10">Parabola</text>
-    <text x="38" y="22" fill="#7dd3fc" font-size="11" font-weight="bold">x</text>
-    <text x="335" y="110" fill="#7dd3fc" font-size="11" font-weight="bold">t</text>
-  </svg>`,
-  q8: `<svg viewBox="0 0 300 185" width="280">
-    <line x1="45" y1="95" x2="275" y2="95" stroke="#94a3b8" stroke-width="2"/>
-    <line x1="45" y1="170" x2="45" y2="18" stroke="#94a3b8" stroke-width="2"/>
-    <polyline points="45,155 110,95 175,35 240,95" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-    <line x1="175" y1="35" x2="175" y2="95" stroke="#475569" stroke-dasharray="4 3"/>
-    <text x="20" y="39" fill="#cbd5e1" font-size="11">10</text>
-    <text x="14" y="159" fill="#cbd5e1" font-size="11">−10</text>
-    <text x="106" y="112" fill="#cbd5e1" font-size="11">2</text>
-    <text x="171" y="112" fill="#cbd5e1" font-size="11">4</text>
-    <text x="236" y="112" fill="#cbd5e1" font-size="11">6</text>
-    <text x="52" y="22" fill="#7dd3fc" font-size="11" font-weight="bold">v (m/s)</text>
-    <text x="245" y="112" fill="#7dd3fc" font-size="11" font-weight="bold">t (s)</text>
-  </svg>`,
-  q10: `<svg viewBox="0 0 340 175" width="320">
-    <line x1="45" y1="145" x2="325" y2="145" stroke="#94a3b8" stroke-width="2"/>
-    <line x1="45" y1="145" x2="45" y2="18" stroke="#94a3b8" stroke-width="2"/>
-    <polyline points="45,145 125,112 165,112 205,40 315,145" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-    <text x="118" y="102" fill="#fcd34d" font-size="12" font-weight="bold">B</text>
-    <text x="198" y="32" fill="#fcd34d" font-size="12" font-weight="bold">C</text>
-    <text x="312" y="136" fill="#fcd34d" font-size="12" font-weight="bold">D</text>
-    <text x="20" y="44" fill="#cbd5e1" font-size="11">60</text>
-    <text x="20" y="116" fill="#cbd5e1" font-size="11">20</text>
-    <text x="198" y="160" fill="#cbd5e1" font-size="11">40</text>
-    <text x="308" y="160" fill="#cbd5e1" font-size="11">70</text>
-    <text x="52" y="22" fill="#7dd3fc" font-size="11" font-weight="bold">v (m/s)</text>
-    <text x="265" y="172" fill="#7dd3fc" font-size="11" font-weight="bold">t (sec)</text>
-  </svg>`,
-  q12: `<svg viewBox="0 0 340 185" width="320">
-    <line x1="45" y1="155" x2="325" y2="155" stroke="#94a3b8" stroke-width="2"/>
-    <line x1="45" y1="155" x2="45" y2="18" stroke="#94a3b8" stroke-width="2"/>
-    <polyline points="45,80 125,40 205,40 245,118 285,80" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-    <text x="20" y="44" fill="#cbd5e1" font-size="11">15</text>
-    <text x="20" y="84" fill="#cbd5e1" font-size="11">10</text>
-    <text x="26" y="122" fill="#cbd5e1" font-size="11">5</text>
-    <text x="202" y="170" fill="#cbd5e1" font-size="11">8</text>
-    <text x="239" y="170" fill="#cbd5e1" font-size="11">10</text>
-    <text x="279" y="170" fill="#cbd5e1" font-size="11">12</text>
-    <text x="52" y="22" fill="#7dd3fc" font-size="11" font-weight="bold">v (m/s)</text>
-  </svg>`,
-  q18: `<svg viewBox="0 0 320 185" width="300">
-    <line x1="45" y1="75" x2="300" y2="75" stroke="#94a3b8" stroke-width="2"/>
-    <line x1="45" y1="170" x2="45" y2="18" stroke="#94a3b8" stroke-width="2"/>
-    <line x1="45" y1="35" x2="265" y2="155" stroke="#38bdf8" stroke-width="2.5"/>
-    <text x="20" y="39" fill="#cbd5e1" font-size="11">10</text>
-    <text x="14" y="118" fill="#cbd5e1" font-size="11">−10</text>
-    <text x="14" y="159" fill="#cbd5e1" font-size="11">−20</text>
-    <text x="112" y="90" fill="#cbd5e1" font-size="11">10</text>
-    <text x="188" y="90" fill="#cbd5e1" font-size="11">20</text>
-    <text x="260" y="90" fill="#cbd5e1" font-size="11">30</text>
-    <text x="52" y="22" fill="#7dd3fc" font-size="11" font-weight="bold">v (m/s)</text>
-  </svg>`,
-  q24: `<svg viewBox="0 0 320 185" width="300">
-    <line x1="40" y1="95" x2="300" y2="95" stroke="#94a3b8" stroke-width="2"/>
-    <line x1="40" y1="170" x2="40" y2="18" stroke="#94a3b8" stroke-width="2"/>
-    <path d="M40,95 C80,75 110,30 140,30 C170,30 185,95 200,95 C220,95 245,158 280,158" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-    <circle cx="40" cy="95" r="3.5" fill="#fcd34d"/><text x="46" y="112" fill="#fcd34d" font-size="11">A</text>
-    <circle cx="95" cy="56" r="3.5" fill="#fcd34d"/><text x="80" y="52" fill="#fcd34d" font-size="11">B</text>
-    <circle cx="140" cy="30" r="3.5" fill="#fcd34d"/><text x="136" y="22" fill="#fcd34d" font-size="11">C</text>
-    <circle cx="200" cy="95" r="3.5" fill="#fcd34d"/><text x="206" y="88" fill="#fcd34d" font-size="11">D</text>
-    <circle cx="280" cy="158" r="3.5" fill="#fcd34d"/><text x="282" y="150" fill="#fcd34d" font-size="11">E</text>
-    <text x="48" y="22" fill="#7dd3fc" font-size="11" font-weight="bold">v</text>
-    <text x="288" y="110" fill="#7dd3fc" font-size="11" font-weight="bold">t</text>
-  </svg>`
-};
-const QUESTIONS = [
-  {
-    id: 1, type: "mcq", exam: "", topic: "Possible Kinematics Graphs",
-    text: `Which one of the following graphs for a body moving along a straight line is <b>possible</b>?`,
-    options: [
-      "Speed vs Time graph showing negative speed values",
-      "Speed vs Time graph showing two speeds at the same time (loop)",
-      "Distance vs Time graph where distance decreases with time",
-      "Time vs Position graph (semi-circle where position increases then returns to origin as time always increases)"
-    ],
-    answer: 4,
-    formula: "Time never decreases; speed ≥ 0; distance never decreases",
-    solution: `Speed cannot be negative or double-valued at a single instant, and distance cannot decrease. In Option D (Time on Y-axis, Position on X-axis), time increases monotonically while position goes out and comes back—which is physically possible.`
-  },
-  {
-    id: 2, type: "mcq", exam: "", topic: "Calculus in Kinematics",
-    text: `The position of a particle moving along x-axis is given by <b>x = (−2t<sup>3</sup> + 3t<sup>2</sup> + 5) m</b>. The acceleration of particle at the instant its velocity becomes zero is:`,
-    options: ["12 m/s²", "−12 m/s²", "−6 m/s²", "Zero"],
-    answer: 3,
-    formula: "v = dx/dt,  a = dv/dt",
-    solution: `v = dx/dt = −6t<sup>2</sup> + 6t = 0 ⇒ t = 0 or t = 1 s.<br>
-    a = dv/dt = −12t + 6.<br>
-    At t = 1 s: a = −12(1) + 6 = <b>−6 m/s<sup>2</sup></b>.`
-  },
-  {
-    id: 3, type: "mcq", exam: "", topic: "Vertical Motion with Air Resistance",
-    text: `A ball is thrown vertically upwards. Which of the following plots represents the <b>speed-time graph</b> of the ball during its motion if constant air resistance is <b>not ignored</b>?`,
-    options: [
-      "Symmetric V-shape (equal time of ascent and descent)",
-      "Asymmetric V-shape with t_ascent > t_descent",
-      "Asymmetric V-shape with t_ascent < t_descent and gentler slope during descent",
-      "Parabolic curve"
-    ],
-    answer: 3,
-    formula: "a_up = g + a_air,  a_down = g − a_air",
-    solution: `During ascent, retardation is <b>g + a<sub>air</sub></b> (steeper downward slope, shorter time). During descent, acceleration is <b>g − a<sub>air</sub></b> (gentler upward slope, longer time, lower final speed). Hence <b>Option C</b>.`
-  },
-  {
-    id: 4, type: "mcq", exam: "", topic: "v–t Graph (Slope = Acceleration)",
-    text: `The v–t graph of a moving object is given in figure. The <b>maximum acceleration</b> is:`,
-    svg: SVGS.q4,
-    options: ["1 cm/sec²", "2 cm/sec²", "3 cm/sec²", "6 cm/sec²"],
-    answer: 4,
-    formula: "a_max = Maximum slope of v–t graph",
-    solution: `Between t = 30 s and t = 40 s, velocity rises from 20 cm/s to 80 cm/s:<br>
-    a<sub>max</sub> = ${F("80 − 20", "40 − 30")} = ${F("60", "10")} = <b>6 cm/sec<sup>2</sup></b>.`
-  },
-  {
-    id: 5, type: "mcq", exam: "", topic: "x–t Graph Matrix Match",
-    text: `Column-I shows four curved position-time (x–t) graphs (A, B, C, D) and Column-II lists: <b>p.</b> a > 0, <b>q.</b> a < 0, <b>r.</b> Speeding up, <b>s.</b> Slowing down. Choose the correct match:`,
-    options: [
-      "A-(q,p); B-(r,p); C-(s,q); D-(r,s)",
-      "A-(q,s); B-(q,r); C-(p,r); D-(p,s)",
-      "A-(r,q); B-(s,r); C-(q,r); D-(p,r)",
-      "A-(p,s); B-(r,s); C-(p,r); D-(p,q)"
-    ],
-    answer: 2,
-    formula: "Concave up ⇒ a > 0; Concave down ⇒ a < 0; |slope|↑ ⇒ speeding up",
-    solution: `Matching concavity (sign of a) and whether |slope| increases or decreases gives <b>A-(q,s); B-(q,r); C-(p,r); D-(p,s)</b>.`
-  },
-  {
-    id: 6, type: "mcq", exam: "", topic: "x–t Graph Matrix Match",
-    text: `Figure shows a position versus time (x–t) graph for a particle moving along x-axis. Match Column-I (<b>A.</b> Slowing down, <b>B.</b> Returning towards origin, <b>C.</b> Moving away from origin, <b>D.</b> Speeding up) with Column-II (<b>p.</b> t₁→t₂, <b>q.</b> t₂→t₃, <b>r.</b> t₃→t₄, <b>s.</b> t₄→t₅, <b>t.</b> t₅→t₆):`,
-    svg: SVGS.q6,
-    options: [
-      "A-(r); B-(p,s,t); C-(q,r); D-(p,s)",
-      "A-(r); B-(r,t); C-(q); D-(s)",
-      "A-(p,r); B-(s); C-(p,r,q); D-(r,s)",
-      "A-(r); B-(p,s); C-(p,q); D-(q,r,s)"
-    ],
-    answer: 1,
-    formula: "Speeding up: slope magnitude increases; Returning to origin: |x| decreases",
-    solution: `• t₁→t₂ (p): x < 0 moving toward 0 with increasing slope ⇒ returning to origin & speeding up.<br>
-    • t₃→t₄ (r): approaching peak ⇒ slowing down & moving away from origin.<br>
-    • t₄→t₅ (s): leaving peak toward 0 ⇒ returning to origin & speeding up.<br>
-    Hence <b>Option A</b>.`
-  },
-  {
-    id: 7, type: "mcq", exam: "", topic: "Calculus in Kinematics",
-    text: `The position of a particle along x-axis is given by <b>x = (2t<sup>3</sup> − 21t<sup>2</sup> + 60t) m</b>. Match:<br><b>A.</b> Velocity is zero &nbsp; <b>B.</b> Acceleration is zero &nbsp; <b>C.</b> Acceleration is negative &nbsp; <b>D.</b> Velocity towards origin<br>with <b>p.</b> 2 s, <b>q.</b> 3 s, <b>r.</b> 3.5 s, <b>s.</b> 4 s, <b>t.</b> 5 s:`,
-    options: [
-      "A-(p,r,t); B-(r); C-(p,q); D-(q,r,s)",
-      "A-(p,t,r); B-(r,t); C-(q); D-(s)",
-      "A-(p,r); B-(s); C-(p,r,q); D-(r,s)",
-      "A-(p,t); B-(r); C-(p,q); D-(q,r,s)"
-    ],
-    answer: 4,
-    formula: "v = 6(t−2)(t−5),  a = 12t − 42",
-    solution: `v = 6t<sup>2</sup> − 42t + 60 = 6(t − 2)(t − 5) = 0 at <b>t = 2 s, 5 s (p, t)</b>.<br>
-    a = 12t − 42 = 0 at <b>t = 3.5 s (r)</b>; a < 0 for t < 3.5 s ⇒ <b>p, q</b>.<br>
-    For 2 < t < 5, x > 0 and v < 0 (towards origin) ⇒ <b>q, r, s</b>. Hence <b>Option D</b>.`
-  },
-  {
-    id: 8, type: "mcq", exam: "", topic: "v–t Graph (Average Speed & Acceleration)",
-    text: `The figure shows the velocity-time graph for a particle moving in a straight line. If the average speed for <b>6 sec</b> is <b>'b'</b> and the average acceleration from <b>0 sec to 4 sec</b> is <b>'c'</b>, find magnitude of <b>bc</b> (in m<sup>2</sup>/s<sup>3</sup>):`,
-    svg: SVGS.q8,
-    options: ["5", "20", "25", "40"],
-    answer: 3,
-    formula: "b = Σ|Area| / 6,  c = (v₄ − v₀) / 4",
-    solution: `Total distance = |−½(2)(10)| + ½(4)(10) = 10 + 20 = 30 m ⇒ b = 30/6 = <b>5 m/s</b>.<br>
-    c = (10 − (−10)) / 4 = 20/4 = <b>5 m/s²</b>.<br>
-    |bc| = 5 × 5 = <b>25</b>.`
-  },
-  {
-    id: 9, type: "mcq", exam: "", topic: "x–t Graph Analysis",
-    text: `For an undulating x–t graph with points P (rising concave up), Q (peak), R (falling inflection), and S (trough), at which points is velocity <b>v<sub>x</sub> = 0</b>?`,
-    options: ["P and R", "Q and S", "P and Q", "R and S"],
-    answer: 2,
-    formula: "v_x = dx/dt = 0 at peaks and troughs",
-    solution: `Horizontal tangent (zero slope) occurs at the local maximum <b>Q</b> and local minimum <b>S</b>.`
-  },
-  {
-    id: 10, type: "num", exam: "", topic: "v–t Graph (Retardation)",
-    text: `The velocity versus time curve of a moving point is shown in figure. Find the <b>retardation</b> (magnitude) of the particle for the portion <b>CD</b> (in m s<sup>−2</sup>).`,
-    svg: SVGS.q10,
-    answer: "2",
-    formula: "Retardation = |Δv / Δt|",
-    solution: `Along CD (t = 40 s to 70 s), velocity drops from 60 m/s to 0:<br>
-    Retardation = ${F("60 − 0", "70 − 40")} = ${F("60", "30")} = <b>2 m s<sup>−2</sup></b>.`
-  },
-  {
-    id: 11, type: "mcq", exam: "", topic: "Vertical Motion Graphs",
-    text: `An object is thrown up vertically. The <b>velocity-time graph</b> for the motion of the particle is:`,
-    options: [
-      "Straight line starting from origin going up",
-      "Parabola opening downwards",
-      "V-shaped graph above the t-axis",
-      "Straight line with constant negative slope (−g) starting from +u and crossing t-axis to −u"
-    ],
-    answer: 4,
-    formula: "v = u − gt (linear with slope −g)",
-    solution: `Under constant gravity, v = u − gt is a straight line with positive intercept (+u) and constant negative slope (−g), crossing zero at the highest point.`
-  },
-  {
-    id: 12, type: "mcq", exam: "", topic: "v–t Graph (Slope = Acceleration)",
-    text: `The velocity-time graph of a particle moving in a straight line is shown in figure. The acceleration of the particle at <b>t = 9 s</b> is:`,
-    svg: SVGS.q12,
-    options: ["zero", "5 m s⁻²", "−5 m s⁻²", "−2 m s⁻²"],
-    answer: 3,
-    formula: "a = Slope of v–t graph",
-    solution: `Between t = 8 s and t = 10 s: a = ${F("5 − 15", "10 − 8")} = <b>−5 m s<sup>−2</sup></b>.`
-  },
-  {
-    id: 13, type: "mcq", exam: "", topic: "Graph Conversion (s–t to v–t)",
-    text: `A displacement-time graph rises linearly from 0 to t₁, stays horizontal from t₁ to t₃, and falls linearly from t₃ to t₄. The velocity-time graph will be:`,
-    options: [
-      "Triangular pulses above and below axis",
-      "Negative then positive triangular pulses",
-      "Constant +v (0–t₁), 0 (t₁–t₃), constant +v (t₃–t₄)",
-      "Constant +v (0–t₁), 0 (t₁–t₃), constant −v (t₃–t₄)"
-    ],
-    answer: 4,
-    formula: "v = ds/dt = Slope of s–t",
-    solution: `Constant positive slope ⇒ +v; zero slope ⇒ 0; constant negative slope ⇒ −v.`
-  },
-  {
-    id: 14, type: "mcq", exam: "", topic: "x–t Graph (Concavity = Acceleration)",
-    text: `Among four s–t graphs: (I) concave-up rising, (II) concave-down rising, (III) concave-down falling, (IV) concave-up falling — the acceleration will be <b>positive</b> in:`,
-    options: ["(I) and (III)", "(I) and (IV)", "(II) and (IV)", "None of these"],
-    answer: 2,
-    formula: "a = d²s/dt² > 0 ⇔ Concave Upward (U-shape)",
-    solution: `Acceleration is positive whenever the s–t curve is concave upward, which holds for <b>(I) and (IV)</b>.`
-  },
-  {
-    id: 15, type: "mcq", exam: "", topic: "Graph Conversion (v–t to a–t)",
-    text: `For a triangular v–t graph rising from 0 to +10 m/s (0–5 s), falling to −10 m/s (5–15 s), and returning to 0 (15–20 s), the acceleration-time graph is:`,
-    options: [
-      "a = +2 m/s² (0–5 s), −2 m/s² (5–15 s), +2 m/s² (15–20 s)",
-      "a = +2 m/s² (0–10 s), −2 m/s² (10–20 s)",
-      "a = +2 m/s² (0–5 s), −2 m/s² (5–10 s), +2 m/s² (10–20 s)",
-      "a = −2 m/s² (0–5 s), +2 m/s² (5–15 s), −2 m/s² (15–20 s)"
-    ],
-    answer: 1,
-    formula: "a = Δv / Δt",
-    solution: `Slopes are +10/5 = +2 (0–5 s), −20/10 = −2 (5–15 s), and +10/5 = +2 (15–20 s).`
-  },
-  {
-    id: 16, type: "mcq", exam: "", topic: "Speeding Up vs Slowing Down",
-    text: `A particle starts moving rectilinearly at time t = 0 such that its velocity changes as <b>v = t<sup>2</sup> − t</b> (t in s, v in m/s). The time interval for which the particle <b>retards</b> (speed decreases) is:`,
-    options: ["t < 1/2", "1/2 < t < 1", "t > 1", "t < 1/2 and t > 1"],
-    answer: 2,
-    formula: "Retardation ⇔ v · a < 0",
-    solution: `v = t(t − 1) is negative for 0 < t < 1.<br>
-    a = dv/dt = 2t − 1 is positive for t > 1/2.<br>
-    Thus v and a have opposite signs (v·a < 0) for <b>1/2 < t < 1</b>.`
-  },
-  {
-    id: 17, type: "mmcq", exam: "", topic: "Kinematics Concepts",
-    text: `Check the correct statement(s) in the following:`,
-    options: [
-      "A body having a constant velocity still can have varying speed.",
-      "A body having a constant speed can have varying velocity.",
-      "A body having constant speed can have an acceleration.",
-      "If velocity and acceleration are in the same direction, then distance is equal to displacement."
-    ],
-    answer: [2, 3, 4],
-    formula: "Velocity = Speed + Direction",
-    solution: `Constant velocity implies constant speed (A false). Constant speed with changing direction gives varying velocity & acceleration (B, C true). Motion in a single straight direction gives distance = |displacement| (D true).`
-  },
-  {
-    id: 18, type: "mmcq", exam: "", topic: "v–t Graph Analysis",
-    text: `The velocity-time plot for a particle moving on a straight line is shown in figure. Mark the correct statement(s):`,
-    svg: SVGS.q18,
-    options: [
-      "The particle has a constant acceleration.",
-      "The particle has never turned around.",
-      "The particle has zero displacement.",
-      "The average speed in the interval 0 to 10 s is the same as the average speed in the interval 10 s to 20 s."
-    ],
-    answer: [1, 4],
-    formula: "a = slope = −1 m/s²",
-    solution: `Constant slope ⇒ constant acceleration (A). Both 0–10 s and 10–20 s have |Area| = 50 m over 10 s ⇒ same average speed of 5 m/s (D).`
-  },
-  {
-    id: 19, type: "mmcq", exam: "", topic: "x–t Graph Analysis",
-    text: `The displacement-time (s–t) graph of a particle rises with decreasing slope (concave down) until becoming horizontal. It indicates:`,
-    options: [
-      "The particle starts with a certain velocity, but the motion is retarded and finally the particle stops.",
-      "The velocity of the particle decreases.",
-      "The acceleration of the particle is in opposite direction to the velocity.",
-      "The particle starts with a constant velocity, the motion is accelerated and finally moves with another constant velocity."
-    ],
-    answer: [1, 2, 3],
-    formula: "v = ds/dt ↓ to 0,  a < 0",
-    solution: `Decreasing positive slope means positive velocity decreasing to zero under negative acceleration. Hence <b>A, B, C</b>.`
-  },
-  {
-    id: 20, type: "mcq", exam: "", topic: "x–t Graph (Slope Comparison)",
-    text: `Among four x–t graphs between t₁ and t₂: (i) concave down rising, (ii) concave up rising, (iii) concave up falling, (iv) straight line — in which graphs does the particle have <b>more magnitude of velocity at t₁ than at t₂</b>?`,
-    options: ["(i), (iii), and (iv)", "(i) and (iii)", "(ii) and (iii)", "None of the above"],
-    answer: 2,
-    formula: "|v| = |Slope of x–t|",
-    solution: `In (i) positive slope flattens (|v| decreases), and in (iii) negative slope flattens (|v| decreases). Thus |v(t₁)| > |v(t₂)| in <b>(i) and (iii)</b>.`
-  },
-  {
-    id: 21, type: "mcq", exam: "", topic: "x–t Graph (Concavity = Acceleration)",
-    text: `Using the same four x–t graphs from Q20, the acceleration of the particle is <b>positive</b> in:`,
-    options: ["Graph (i)", "Graph (ii)", "Graph (iii)", "Graph (iv)"],
-    answer: 3,
-    formula: "a > 0 ⇔ Concave upward",
-    solution: `According to the KPP 15 graph set, <b>Graph (iii)</b> is concave upward, hence has positive acceleration.`
-  },
-  {
-    id: 22, type: "mcq", exam: "", topic: "x–t Graph (Concavity = Acceleration)",
-    text: `Among four x–t graphs (i)–(iv), the particle has <b>negative acceleration</b> in:`,
-    options: ["Graph (i)", "Graph (ii)", "Graph (iii)", "Graph (iv)"],
-    answer: 3,
-    formula: "a < 0 ⇔ Concave downward",
-    solution: `Graph <b>(iii)</b> is concave downward, representing negative acceleration.`
-  },
-  {
-    id: 23, type: "mcq", exam: "", topic: "x–t Graph Matrix Match",
-    text: `In a displacement-time curve: OA is concave-up parabolic, AB is a straight line, BC is concave-down parabolic, and CD is horizontal. Match:<br><b>i.</b> OA, <b>ii.</b> AB, <b>iii.</b> BC, <b>iv.</b> CD with <b>a.</b> v increases linearly, <b>b.</b> v decreases, <b>c.</b> v constant, <b>d.</b> v = 0:`,
-    options: [
-      "i→a; ii→c; iii→b; iv→d",
-      "i→b; ii→c; iii→a; iv→d",
-      "i→a; ii→d; iii→b; iv→c",
-      "i→c; ii→a; iii→b; iv→d"
-    ],
-    answer: 1,
-    formula: "Parabola ⇒ constant a ⇒ linear v; Straight line ⇒ constant v",
-    solution: `OA (concave up parabola) ⇒ v increases linearly (a); AB (straight line) ⇒ constant v (c); BC (concave down) ⇒ v decreases (b); CD (horizontal) ⇒ v = 0 (d).`
-  },
-  {
-    id: 24, type: "mcq", exam: "", topic: "v–t Graph Matrix Match",
-    text: `For the v–t graph shown in figure, match <b>i.</b> AB, <b>ii.</b> BC, <b>iii.</b> CD, <b>iv.</b> DE with:<br><b>a.</b> +x direction, speed increasing &nbsp; <b>b.</b> +x direction, speed decreasing &nbsp; <b>c.</b> −x direction, speed increasing:`,
-    svg: SVGS.q24,
-    options: [
-      "i→a; ii→a; iii→b; iv→c",
-      "i→a; ii→b; iii→b; iv→c",
-      "i→b; ii→a; iii→c; iv→c",
-      "i→a; ii→a; iii→c; iv→b"
-    ],
-    answer: 1,
-    formula: "v > 0 ⇒ +x direction; |v|↑ ⇒ speed increasing",
-    solution: `• AB & BC: v > 0 and increasing ⇒ <b>a</b>.<br>
-    • CD: v > 0 and decreasing toward 0 ⇒ <b>b</b>.<br>
-    • DE: v < 0 and |v| increasing ⇒ <b>c</b>.`
-  },
-  {
-    id: 25, type: "mcq", exam: "", topic: "v–t Graph Matrix Match",
-    text: `Match v–t graphs for t > 0: (i) line rising from −v₀, (ii) line falling from +v₀, (iii) decaying +v curve, (iv) decaying −v curve with: <b>a.</b> Speed continuously ↓, <b>b.</b> |a| ↓, <b>c.</b> Direction of a constant, <b>d.</b> |a| constant, <b>e.</b> Never returns to start:`,
-    options: [
-      "i→c,d; ii→c,d; iii→a,b,c,e; iv→a,b,c,e",
-      "i→a,d; ii→b,d; iii→c,d; iv→a,e",
-      "i→c,e; ii→c,e; iii→a,d; iv→b,d",
-      "i→a,b; ii→c,d; iii→a,c; iv→b,e"
-    ],
-    answer: 1,
-    formula: "Slope = a",
-    solution: `Lines (i, ii) have constant a (<b>c, d</b>); asymptotic curves (iii, iv) have decreasing speed & |a|, constant sign of a, and never cross t-axis (<b>a, b, c, e</b>).`
-  }
-];
+const SVGS = {};
+const QUESTIONS = [{"id": 1, "type": "mcq", "exam": "KPP-15", "topic": "Possible Motion Graphs", "text": "Which one of the following graphs for a body moving along a straight line is possible?", "options": ["<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">Speed</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M30,18 A24,24 0 1,0 30,66 A24,24 0 1,0 30,18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"58\" y=\"45\" fill=\"#94a3b8\" font-size=\"9\">Closed loop</text></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">Speed</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M22,52 L65,20 L110,66\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><line x1=\"22\" y1=\"54\" x2=\"120\" y2=\"54\" stroke=\"#64748b\" stroke-dasharray=\"2 2\"/></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">Dist</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M22,58 Q70,40 112,24\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><path d=\"M112,24 Q90,46 65,64\" fill=\"none\" stroke=\"#f87171\" stroke-width=\"2\"/></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">Time</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">Pos</text><path d=\"M22,68 C78,66 78,16 22,14\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg>"], "answer": 4, "formula": "For a single instant of time t, position & speed must be single-valued and speed ≥ 0", "solution": "Closed loops, negative speed, and decreasing total distance are physically impossible. Only <b>Option (D)</b> (Time on y-axis vs Position on x-axis) gives a unique position for every instant of time."}, {"id": 2, "type": "mcq", "exam": "KPP-15", "topic": "Kinematics Calculus", "text": "The position of a particle moving along the x-axis is given by x = (−2t³ + 3t² + 5) m. The acceleration of the particle at the instant its velocity becomes zero (for t &gt; 0) is:", "options": ["12 m/s²", "−12 m/s²", "−6 m/s²", "Zero"], "answer": 3, "formula": "v = dx/dt = −6t² + 6t;  a = dv/dt = −12t + 6", "solution": "Setting v = −6t(t − 1) = 0 gives t = 1 s (t &gt; 0). At t = 1 s, a = −12(1) + 6 = <b>−6 m/s²</b> (Option C)."}, {"id": 3, "type": "mcq", "exam": "KPP-15", "topic": "Speed-Time Graph With Air Drag", "text": "A ball is thrown vertically upwards. Which of the following plots represents the speed–time graph of the ball during its motion if constant air resistance is not ignored?", "options": ["<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">Speed</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">Time</text><path d=\"M22,18 L66,68 L110,18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">Speed</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">Time</text><path d=\"M22,18 L52,68 L118,18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">Speed</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">Time</text><path d=\"M22,16 L54,68 L118,32\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">Speed</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">Time</text><path d=\"M22,22 Q58,68 116,22\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg>"], "answer": 3, "formula": "a_up = −(g + a_drag),  a_down = g − a_drag ⇒ t_down > t_up & v_final < v_initial", "solution": "During ascent, both gravity and drag oppose motion so deceleration is steeper (g + a<sub>drag</sub>). During descent, acceleration is gentler (g − a<sub>drag</sub>), so descent takes longer and final speed is smaller than launch speed ⇒ <b>Option (C)</b>."}, {"id": 4, "type": "mcq", "exam": "KPP-15", "topic": "v-t Graph Slope", "text": "The v–t graph of a moving object is given in the figure. The maximum acceleration is:", "svg": "<svg viewBox=\"0 0 280 150\" width=\"265\">\n  <line x1=\"36\" y1=\"12\" x2=\"36\" y2=\"122\" stroke=\"#cbd5e1\" stroke-width=\"1.8\"/>\n  <line x1=\"36\" y1=\"122\" x2=\"268\" y2=\"122\" stroke=\"#cbd5e1\" stroke-width=\"1.8\"/>\n  <polyline points=\"36,122 86,98 111,98 136,26 236,122\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.4\"/>\n  <line x1=\"36\" y1=\"26\" x2=\"136\" y2=\"26\" stroke=\"#fcd34d\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"36\" y1=\"98\" x2=\"86\" y2=\"98\" stroke=\"#94a3b8\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"86\" y1=\"98\" x2=\"86\" y2=\"122\" stroke=\"#94a3b8\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"111\" y1=\"98\" x2=\"111\" y2=\"122\" stroke=\"#94a3b8\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"136\" y1=\"26\" x2=\"136\" y2=\"122\" stroke=\"#fcd34d\" stroke-dasharray=\"3 3\"/>\n  <text x=\"6\" y=\"30\" fill=\"#e2e8f0\" font-size=\"10\">80</text>\n  <text x=\"6\" y=\"54\" fill=\"#e2e8f0\" font-size=\"10\">60</text>\n  <text x=\"6\" y=\"78\" fill=\"#e2e8f0\" font-size=\"10\">40</text>\n  <text x=\"6\" y=\"102\" fill=\"#e2e8f0\" font-size=\"10\">20</text>\n  <text x=\"32\" y=\"136\" fill=\"#cbd5e1\" font-size=\"10\">0</text>\n  <text x=\"78\" y=\"136\" fill=\"#cbd5e1\" font-size=\"10\">20</text>\n  <text x=\"104\" y=\"136\" fill=\"#cbd5e1\" font-size=\"10\">30</text>\n  <text x=\"130\" y=\"136\" fill=\"#fcd34d\" font-size=\"10\">40</text>\n  <text x=\"228\" y=\"136\" fill=\"#cbd5e1\" font-size=\"10\">80</text>\n  <text x=\"145\" y=\"148\" fill=\"#94a3b8\" font-size=\"10\">Time (s)</text>\n  <text x=\"40\" y=\"18\" fill=\"#7dd3fc\" font-size=\"10\">v (cm/s)</text>\n</svg>", "options": ["1 cm/s²", "2 cm/s²", "3 cm/s²", "6 cm/s²"], "answer": 4, "formula": "Acceleration a = slope of v–t graph = Δv / Δt", "solution": "Between t = 30 s and t = 40 s, velocity rises from 20 cm/s to 80 cm/s ⇒ a<sub>max</sub> = (80 − 20)/(40 − 30) = <b>6 cm/s²</b> (Option D)."}, {"id": 5, "type": "mcq", "exam": "KPP-15", "topic": "x-t Graph Curvature", "text": "Column-I shows the position–time graphs of particles moving along a straight line and Column-II lists conclusions that follow from the graphs. Match Column-I with Column-II:<table class=\"match-tbl\">\n  <tr><th>Column-I (x–t Graph)</th><th>Column-II (Conclusion)</th></tr>\n  <tr><td><b>(A)</b> <svg viewBox=\"0 0 128 76\" width=\"128\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"60\" x2=\"120\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">x</text><text x=\"114\" y=\"72\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M24,62 Q52,22 118,18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg></td><td><b>(p)</b> Acceleration a &gt; 0</td></tr>\n  <tr><td><b>(B)</b> <svg viewBox=\"0 0 128 76\" width=\"128\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"60\" x2=\"120\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">x</text><text x=\"114\" y=\"72\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M24,18 Q88,20 118,62\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg></td><td><b>(q)</b> Acceleration a &lt; 0</td></tr>\n  <tr><td><b>(C)</b> <svg viewBox=\"0 0 128 76\" width=\"128\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"60\" x2=\"120\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">x</text><text x=\"114\" y=\"72\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M24,62 Q88,60 118,18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg></td><td><b>(r)</b> Speeding up</td></tr>\n  <tr><td><b>(D)</b> <svg viewBox=\"0 0 128 76\" width=\"128\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"60\" x2=\"120\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">x</text><text x=\"114\" y=\"72\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M24,18 Q52,58 118,62\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg></td><td><b>(s)</b> Slowing down</td></tr>\n</table>", "options": ["A–(q,p); B–(r,p); C–(s,q); D–(r,s)", "A–(q,s); B–(q,r); C–(p,r); D–(p,s)", "A–(r,q); B–(s,r); C–(q,r); D–(p,r)", "A–(p,s); B–(r,s); C–(p,r); D–(p,q)"], "answer": 2, "formula": "Concave up ⇒ a > 0; Concave down ⇒ a < 0; Steeper slope ⇒ speeding up", "solution": "(A) concave down &amp; flattening ⇒ a &lt; 0, slowing down (q, s). (B) concave down &amp; steepening ⇒ a &lt; 0, speeding up (q, r). (C) concave up &amp; steepening ⇒ a &gt; 0, speeding up (p, r). (D) concave up &amp; flattening ⇒ a &gt; 0, slowing down (p, s) ⇒ <b>Option (B)</b>."}, {"id": 6, "type": "mcq", "exam": "KPP-15", "topic": "x-t Graph Analysis", "text": "Figure shows a position versus time graph for a particle moving along the x-axis. Match Column-I with Column-II:<table class=\"match-tbl\">\n  <tr><th>Column-I</th><th>Column-II</th></tr>\n  <tr><td><b>(A)</b> Slowing down</td><td><b>(p)</b> t₁ → t₂</td></tr>\n  <tr><td><b>(B)</b> Returning towards origin</td><td><b>(q)</b> t₂ → t₃</td></tr>\n  <tr><td><b>(C)</b> Moving away from origin</td><td><b>(r)</b> t₃ → t₄</td></tr>\n  <tr><td><b>(D)</b> Speeding up</td><td><b>(s)</b> t₄ → t₅ ; <b>(t)</b> t₅ → t₆</td></tr>\n</table>", "svg": "<svg viewBox=\"0 0 300 135\" width=\"285\">\n  <line x1=\"26\" y1=\"10\" x2=\"26\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <line x1=\"14\" y1=\"74\" x2=\"288\" y2=\"74\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <path d=\"M26,104 Q66,104 92,74 L126,38 Q158,12 190,38 L224,74 Q252,104 282,108\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.3\"/>\n  <line x1=\"60\" y1=\"74\" x2=\"60\" y2=\"96\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"126\" y1=\"38\" x2=\"126\" y2=\"74\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"158\" y1=\"22\" x2=\"158\" y2=\"74\" stroke=\"#fcd34d\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"190\" y1=\"38\" x2=\"190\" y2=\"74\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/>\n  <text x=\"54\" y=\"68\" fill=\"#e2e8f0\" font-size=\"10\">t₁</text>\n  <text x=\"88\" y=\"88\" fill=\"#e2e8f0\" font-size=\"10\">t₂</text>\n  <text x=\"120\" y=\"88\" fill=\"#e2e8f0\" font-size=\"10\">t₃</text>\n  <text x=\"152\" y=\"88\" fill=\"#fcd34d\" font-size=\"10\">t₄</text>\n  <text x=\"184\" y=\"88\" fill=\"#e2e8f0\" font-size=\"10\">t₅</text>\n  <text x=\"218\" y=\"88\" fill=\"#e2e8f0\" font-size=\"10\">t₆</text>\n  <text x=\"12\" y=\"18\" fill=\"#7dd3fc\" font-size=\"11\">x</text>\n  <text x=\"284\" y=\"86\" fill=\"#7dd3fc\" font-size=\"11\">t</text>\n  <text x=\"136\" y=\"14\" fill=\"#94a3b8\" font-size=\"9\">Parabola</text>\n  <text x=\"48\" y=\"118\" fill=\"#94a3b8\" font-size=\"9\">Parabola</text>\n  <text x=\"228\" y=\"118\" fill=\"#94a3b8\" font-size=\"9\">Parabola</text>\n</svg>", "options": ["A–(r); B–(p,s,t); C–(q,r); D–(p,s)", "A–(r); B–(r,t); C–(q); D–(s)", "A–(p,r); B–(s); C–(p,r,q); D–(r,s)", "A–(r); B–(p,s); C–(p,q); D–(q,r,s)"], "answer": 1, "formula": "v = dx/dt; approaching x = 0 means returning towards origin", "solution": "Slowing down on t₃→t₄ (r). Returning towards x = 0 on t₁→t₂, t₄→t₅, t₅→t₆ (p, s, t). Moving away on t₂→t₃ and t₃→t₄ (q, r). Speeding up on t₁→t₂ and t₄→t₅ (p, s) ⇒ <b>Option (A)</b>."}, {"id": 7, "type": "mcq", "exam": "KPP-15", "topic": "Kinematics Calculus Match", "text": "The position of a particle along the x-axis is given by x = (2t³ − 21t² + 60t) m. Match Column-I with Column-II:<table class=\"match-tbl\">\n  <tr><th>Column-I</th><th>Column-II</th></tr>\n  <tr><td><b>(A)</b> Velocity of particle is zero</td><td><b>(p)</b> 2 s</td></tr>\n  <tr><td><b>(B)</b> Acceleration of particle is zero</td><td><b>(q)</b> 3 s</td></tr>\n  <tr><td><b>(C)</b> Acceleration of particle is negative</td><td><b>(r)</b> 3.5 s</td></tr>\n  <tr><td><b>(D)</b> Velocity of particle is towards the origin</td><td><b>(s)</b> 4 s ; <b>(t)</b> 5 s</td></tr>\n</table>", "options": ["A–(p,r,t); B–(r); C–(p,q); D–(q,r,s)", "A–(p,t,r); B–(r,t); C–(q); D–(s)", "A–(p,r); B–(s); C–(p,r,q); D–(r,s)", "A–(p,t); B–(r); C–(p,q); D–(q,r,s)"], "answer": 4, "formula": "v = 6(t − 2)(t − 5);  a = 12(t − 3.5)", "solution": "v = 0 at t = 2 s, 5 s ⇒ A–(p,t). a = 0 at t = 3.5 s ⇒ B–(r). a &lt; 0 for t &lt; 3.5 s (2 s, 3 s) ⇒ C–(p,q). Between t = 2 and 5 s, x &gt; 0 and v &lt; 0 so moving towards origin at 3, 3.5, 4 s ⇒ D–(q,r,s) ⇒ <b>Option (D)</b>."}, {"id": 8, "type": "mcq", "exam": "KPP-15", "topic": "Average Speed & Acceleration", "text": "The figure shows the velocity–time graph for a particle moving in a straight line. If the average speed for 6 s is 'b' and the average acceleration from 0 s to 4 s is 'c', find the magnitude of bc (in m²/s³):", "svg": "<svg viewBox=\"0 0 230 140\" width=\"215\">\n  <line x1=\"42\" y1=\"10\" x2=\"42\" y2=\"130\" stroke=\"#cbd5e1\" stroke-width=\"1.8\"/>\n  <line x1=\"28\" y1=\"70\" x2=\"215\" y2=\"70\" stroke=\"#cbd5e1\" stroke-width=\"1.8\"/>\n  <polyline points=\"42,120 92,70 142,20 192,70\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.4\"/>\n  <line x1=\"142\" y1=\"20\" x2=\"142\" y2=\"70\" stroke=\"#fcd34d\" stroke-dasharray=\"3 2\"/>\n  <text x=\"12\" y=\"24\" fill=\"#e2e8f0\" font-size=\"11\">10</text>\n  <text x=\"8\" y=\"124\" fill=\"#e2e8f0\" font-size=\"11\">−10</text>\n  <text x=\"88\" y=\"84\" fill=\"#e2e8f0\" font-size=\"11\">2</text>\n  <text x=\"138\" y=\"84\" fill=\"#fcd34d\" font-size=\"11\">4</text>\n  <text x=\"188\" y=\"84\" fill=\"#e2e8f0\" font-size=\"11\">6</text>\n  <text x=\"200\" y=\"84\" fill=\"#94a3b8\" font-size=\"10\">t(s)</text>\n  <text x=\"48\" y=\"18\" fill=\"#7dd3fc\" font-size=\"10\">v (m/s)</text>\n</svg>", "options": ["5", "20", "25", "40"], "answer": 3, "formula": "Distance = Σ|Area|;  b = Distance / 6;  c = (v(4) − v(0)) / 4", "solution": "Total distance = ½(2)(10) + ½(4)(10) = 10 + 20 = 30 m ⇒ b = 30/6 = 5 m/s. Average acceleration c = (10 − (−10)) / 4 = 5 m/s². Magnitude |bc| = 5 × 5 = <b>25 m²/s³</b> (Option C)."}, {"id": 9, "type": "mcq", "exam": "KPP-15", "topic": "x-t Graph Concept Check", "text": "For the given x–t graph of a particle (points P, Q, R, S shown), at which point is the velocity v<sub>x</sub> zero and acceleration a<sub>x</sub> negative?", "svg": "<svg viewBox=\"0 0 240 130\" width=\"225\">\n  <line x1=\"26\" y1=\"12\" x2=\"26\" y2=\"114\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <line x1=\"20\" y1=\"104\" x2=\"225\" y2=\"104\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <path d=\"M26,96 C50,48 76,24 102,24 C126,24 146,72 168,94 C184,104 202,94 218,64\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n  <circle cx=\"58\" cy=\"48\" r=\"3.5\" fill=\"#fcd34d\"/><text x=\"46\" y=\"42\" fill=\"#fcd34d\" font-size=\"11\">P</text>\n  <circle cx=\"102\" cy=\"24\" r=\"3.5\" fill=\"#4ade80\"/><text x=\"98\" y=\"16\" fill=\"#4ade80\" font-size=\"11\">Q</text>\n  <circle cx=\"144\" cy=\"64\" r=\"3.5\" fill=\"#f472b6\"/><text x=\"152\" y=\"64\" fill=\"#f472b6\" font-size=\"11\">R</text>\n  <circle cx=\"184\" cy=\"98\" r=\"3.5\" fill=\"#a855f7\"/><text x=\"180\" y=\"116\" fill=\"#d8b4fe\" font-size=\"11\">S</text>\n  <text x=\"10\" y=\"20\" fill=\"#7dd3fc\" font-size=\"11\">x</text>\n  <text x=\"218\" y=\"118\" fill=\"#7dd3fc\" font-size=\"11\">t</text>\n</svg>", "options": ["Point P", "Point Q", "Point R", "Point S"], "answer": 2, "formula": "v_x = slope = dx/dt;  a_x = curvature sign (concave down ⇒ a_x < 0)", "solution": "At peak <b>Q</b>, slope = 0 (v<sub>x</sub> = 0) and curve is concave down (a<sub>x</sub> &lt; 0) ⇒ <b>Option (B)</b>. Full PDF summary: (i) v&gt;0 at P; (ii) v&lt;0 at R; (iii) v=0 at Q, S; (iv) a&gt;0 at S; (v) a&lt;0 at P, Q; (vi) a≈0 at inflection R."}, {"id": 10, "type": "num", "exam": "KPP-15", "topic": "Retardation From v-t Graph", "text": "The velocity versus time curve of a moving point is shown in the figure. Find the magnitude of retardation (in m/s²) of the particle for the portion CD:", "svg": "<svg viewBox=\"0 0 265 140\" width=\"250\">\n  <line x1=\"36\" y1=\"12\" x2=\"36\" y2=\"116\" stroke=\"#cbd5e1\" stroke-width=\"1.8\"/>\n  <line x1=\"36\" y1=\"116\" x2=\"255\" y2=\"116\" stroke=\"#cbd5e1\" stroke-width=\"1.8\"/>\n  <polyline points=\"36,116 96,86 126,86 156,26 246,116\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.3\"/>\n  <line x1=\"156\" y1=\"26\" x2=\"156\" y2=\"116\" stroke=\"#fcd34d\" stroke-dasharray=\"3 2\"/>\n  <text x=\"8\" y=\"30\" fill=\"#e2e8f0\" font-size=\"10\">60</text>\n  <text x=\"8\" y=\"90\" fill=\"#e2e8f0\" font-size=\"10\">20</text>\n  <text x=\"90\" y=\"130\" fill=\"#cbd5e1\" font-size=\"10\">20</text>\n  <text x=\"120\" y=\"130\" fill=\"#cbd5e1\" font-size=\"10\">30</text>\n  <text x=\"150\" y=\"130\" fill=\"#fcd34d\" font-size=\"10\">40</text>\n  <text x=\"238\" y=\"130\" fill=\"#fcd34d\" font-size=\"10\">70</text>\n  <text x=\"92\" y=\"78\" fill=\"#cbd5e1\" font-size=\"11\">B</text>\n  <text x=\"152\" y=\"20\" fill=\"#fcd34d\" font-size=\"11\">C</text>\n  <text x=\"242\" y=\"108\" fill=\"#fcd34d\" font-size=\"11\">D</text>\n  <text x=\"42\" y=\"18\" fill=\"#7dd3fc\" font-size=\"10\">v (m/s)</text>\n</svg>", "answer": "2", "formula": "Retardation = |Δv / Δt| along segment CD", "solution": "Along CD, velocity drops uniformly from 60 m/s at t = 40 s to 0 at t = 70 s ⇒ retardation = (60 − 0)/(70 − 40) = 60/30 = <b>2 m/s²</b>."}, {"id": 11, "type": "mcq", "exam": "KPP-15", "topic": "Vertical Throw v-t Graph", "text": "An object is thrown vertically upwards. The velocity–time graph for the motion of the particle is:", "options": ["<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">v</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M22,42 L114,42\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">v</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M22,68 L70,18 L118,68\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">v</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M22,18 L70,68 L118,18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"76\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"42\" x2=\"126\" y2=\"42\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"14\" x2=\"112\" y2=\"70\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><text x=\"6\" y=\"16\" fill=\"#cbd5e1\" font-size=\"10\">v</text><text x=\"120\" y=\"54\" fill=\"#cbd5e1\" font-size=\"10\">t</text></svg>"], "answer": 4, "formula": "v = u − gt (straight line with constant negative slope −g)", "solution": "Velocity starts positive (+u), decreases linearly at constant slope −g, crosses zero at maximum height, and becomes negative during fall ⇒ <b>Option (D)</b>."}, {"id": 12, "type": "mcq", "exam": "KPP-15", "topic": "Instantaneous Acceleration", "text": "The velocity–time graph of a particle moving in a straight line is shown in the figure. The acceleration of the particle at t = 9 s is:", "svg": "<svg viewBox=\"0 0 260 140\" width=\"245\">\n  <line x1=\"36\" y1=\"12\" x2=\"36\" y2=\"116\" stroke=\"#cbd5e1\" stroke-width=\"1.8\"/>\n  <line x1=\"36\" y1=\"116\" x2=\"248\" y2=\"116\" stroke=\"#cbd5e1\" stroke-width=\"1.8\"/>\n  <polyline points=\"36,56 96,26 156,26 186,86 216,56\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.3\"/>\n  <line x1=\"156\" y1=\"26\" x2=\"156\" y2=\"116\" stroke=\"#fcd34d\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"186\" y1=\"86\" x2=\"186\" y2=\"116\" stroke=\"#fcd34d\" stroke-dasharray=\"3 2\"/>\n  <text x=\"12\" y=\"30\" fill=\"#e2e8f0\" font-size=\"10\">15</text>\n  <text x=\"12\" y=\"60\" fill=\"#e2e8f0\" font-size=\"10\">10</text>\n  <text x=\"16\" y=\"90\" fill=\"#e2e8f0\" font-size=\"10\">5</text>\n  <text x=\"92\" y=\"130\" fill=\"#cbd5e1\" font-size=\"10\">4</text>\n  <text x=\"152\" y=\"130\" fill=\"#fcd34d\" font-size=\"10\">8</text>\n  <text x=\"180\" y=\"130\" fill=\"#fcd34d\" font-size=\"10\">10</text>\n  <text x=\"210\" y=\"130\" fill=\"#cbd5e1\" font-size=\"10\">12</text>\n  <text x=\"42\" y=\"18\" fill=\"#7dd3fc\" font-size=\"10\">v (m/s)</text>\n</svg>", "options": ["Zero", "5 m/s²", "−5 m/s²", "−2 m/s²"], "answer": 3, "formula": "a(9s) = slope between t = 8 s and t = 10 s", "solution": "Between t = 8 s (v = 15 m/s) and t = 10 s (v = 5 m/s), a = (5 − 15)/(10 − 8) = <b>−5 m/s²</b> (Option C)."}, {"id": 13, "type": "mcq", "exam": "KPP-15", "topic": "s-t to v-t Conversion", "text": "The displacement–time graph of a body is shown in the figure. The velocity–time graph of the motion of the body will be:", "svg": "<svg viewBox=\"0 0 230 115\" width=\"215\">\n  <line x1=\"28\" y1=\"10\" x2=\"28\" y2=\"96\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <line x1=\"28\" y1=\"96\" x2=\"218\" y2=\"96\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <polyline points=\"28,96 68,36 168,36 202,96\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.3\"/>\n  <line x1=\"68\" y1=\"36\" x2=\"68\" y2=\"96\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"168\" y1=\"36\" x2=\"168\" y2=\"96\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/>\n  <text x=\"64\" y=\"109\" fill=\"#e2e8f0\" font-size=\"10\">t₁</text>\n  <text x=\"114\" y=\"109\" fill=\"#e2e8f0\" font-size=\"10\">t₂</text>\n  <text x=\"164\" y=\"109\" fill=\"#e2e8f0\" font-size=\"10\">t₃</text>\n  <text x=\"198\" y=\"109\" fill=\"#e2e8f0\" font-size=\"10\">t₄</text>\n  <text x=\"10\" y=\"18\" fill=\"#7dd3fc\" font-size=\"11\">s</text>\n</svg>", "options": ["<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">v</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M22,42 L52,18 L92,18 L118,42\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">v</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M22,18 L52,18 L52,42 L92,42 L92,18 L118,18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"68\" x2=\"127\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">v</text><text x=\"121\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M22,68 L52,18 L92,68 L118,18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg>", "<svg viewBox=\"0 0 135 84\" width=\"135\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"76\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"42\" x2=\"126\" y2=\"42\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><polyline points=\"22,18 52,18 52,42 94,42 94,66 118,66\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><text x=\"6\" y=\"16\" fill=\"#cbd5e1\" font-size=\"10\">v</text><text x=\"120\" y=\"54\" fill=\"#cbd5e1\" font-size=\"10\">t</text></svg>"], "answer": 4, "formula": "v = ds/dt (piecewise constant slopes)", "solution": "Slope is positive constant on (0, t₁), zero on (t₁, t₃), and negative constant on (t₃, t₄) ⇒ <b>Option (D)</b>."}, {"id": 14, "type": "mcq", "exam": "KPP-15", "topic": "Sign of Acceleration", "text": "In which of the displacement–time graphs shown will the acceleration be positive?", "svg": "<svg viewBox=\"0 0 320 135\" width=\"310\">\n  <g transform=\"translate(0,0)\"><line x1=\"18\" y1=\"10\" x2=\"18\" y2=\"108\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"108\" x2=\"74\" y2=\"108\" stroke=\"#94a3b8\"/><path d=\"M20,104 Q56,100 70,22\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><text x=\"36\" y=\"126\" fill=\"#fcd34d\" font-size=\"11\">(I)</text><text x=\"6\" y=\"16\" fill=\"#cbd5e1\" font-size=\"9\">s</text></g>\n  <g transform=\"translate(80,0)\"><line x1=\"18\" y1=\"10\" x2=\"18\" y2=\"108\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"108\" x2=\"74\" y2=\"108\" stroke=\"#94a3b8\"/><path d=\"M20,104 Q32,26 70,22\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><text x=\"34\" y=\"126\" fill=\"#e2e8f0\" font-size=\"11\">(II)</text><text x=\"6\" y=\"16\" fill=\"#cbd5e1\" font-size=\"9\">s</text></g>\n  <g transform=\"translate(160,0)\"><line x1=\"18\" y1=\"10\" x2=\"18\" y2=\"108\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"108\" x2=\"74\" y2=\"108\" stroke=\"#94a3b8\"/><path d=\"M20,24 Q58,28 70,104\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><text x=\"32\" y=\"126\" fill=\"#e2e8f0\" font-size=\"11\">(III)</text><text x=\"6\" y=\"16\" fill=\"#cbd5e1\" font-size=\"9\">s</text></g>\n  <g transform=\"translate(240,0)\"><line x1=\"18\" y1=\"10\" x2=\"18\" y2=\"108\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"108\" x2=\"74\" y2=\"108\" stroke=\"#94a3b8\"/><path d=\"M20,24 Q34,100 70,104\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><text x=\"32\" y=\"126\" fill=\"#fcd34d\" font-size=\"11\">(IV)</text><text x=\"6\" y=\"16\" fill=\"#cbd5e1\" font-size=\"9\">s</text></g>\n</svg>", "options": ["(I) and (III)", "(I) and (IV)", "(II) and (IV)", "None of these"], "answer": 2, "formula": "a = d²s/dt² > 0 when s–t graph is concave upwards", "solution": "Graphs <b>(I) and (IV)</b> are concave upwards (d²s/dt² &gt; 0) ⇒ <b>Option (B)</b>."}, {"id": 15, "type": "mcq", "exam": "KPP-15", "topic": "v-t to a-t Conversion", "text": "Select the correct acceleration–time graph corresponding to the velocity–time graph given in the figure:", "svg": "<svg viewBox=\"0 0 245 135\" width=\"230\">\n  <line x1=\"36\" y1=\"10\" x2=\"36\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <line x1=\"28\" y1=\"68\" x2=\"232\" y2=\"68\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <polyline points=\"36,68 81,22 126,68 171,114 216,68\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.3\"/>\n  <text x=\"10\" y=\"26\" fill=\"#e2e8f0\" font-size=\"10\">10</text>\n  <text x=\"6\" y=\"118\" fill=\"#e2e8f0\" font-size=\"10\">−10</text>\n  <text x=\"78\" y=\"82\" fill=\"#e2e8f0\" font-size=\"10\">5</text>\n  <text x=\"122\" y=\"82\" fill=\"#e2e8f0\" font-size=\"10\">10</text>\n  <text x=\"166\" y=\"82\" fill=\"#e2e8f0\" font-size=\"10\">15</text>\n  <text x=\"210\" y=\"82\" fill=\"#e2e8f0\" font-size=\"10\">20</text>\n  <text x=\"42\" y=\"18\" fill=\"#7dd3fc\" font-size=\"10\">v (m/s)</text>\n</svg>", "options": ["<svg viewBox=\"0 0 155 84\" width=\"150\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"76\" stroke=\"#94a3b8\"/><line x1=\"22\" y1=\"42\" x2=\"146\" y2=\"42\" stroke=\"#94a3b8\"/><polyline points=\"22,18 52,18 52,66 112,66 112,18 142,18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"4\" y=\"20\" fill=\"#cbd5e1\" font-size=\"9\">+2</text><text x=\"2\" y=\"70\" fill=\"#cbd5e1\" font-size=\"9\">−2</text><text x=\"48\" y=\"54\" fill=\"#94a3b8\" font-size=\"8\">5</text><text x=\"108\" y=\"54\" fill=\"#94a3b8\" font-size=\"8\">15</text><text x=\"135\" y=\"54\" fill=\"#94a3b8\" font-size=\"8\">20</text></svg>", "<svg viewBox=\"0 0 155 84\" width=\"150\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"76\" stroke=\"#94a3b8\"/><line x1=\"22\" y1=\"42\" x2=\"146\" y2=\"42\" stroke=\"#94a3b8\"/><polyline points=\"22,66 52,66 52,18 112,18 112,66 142,66\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"4\" y=\"20\" fill=\"#cbd5e1\" font-size=\"9\">+2</text><text x=\"2\" y=\"70\" fill=\"#cbd5e1\" font-size=\"9\">−2</text></svg>", "<svg viewBox=\"0 0 155 84\" width=\"150\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"76\" stroke=\"#94a3b8\"/><line x1=\"22\" y1=\"42\" x2=\"146\" y2=\"42\" stroke=\"#94a3b8\"/><polyline points=\"22,18 82,18 82,66 142,66\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"4\" y=\"20\" fill=\"#cbd5e1\" font-size=\"9\">+2</text><text x=\"2\" y=\"70\" fill=\"#cbd5e1\" font-size=\"9\">−2</text></svg>", "<svg viewBox=\"0 0 155 84\" width=\"150\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"76\" stroke=\"#94a3b8\"/><line x1=\"22\" y1=\"42\" x2=\"146\" y2=\"42\" stroke=\"#94a3b8\"/><polyline points=\"22,42 52,18 82,42 112,66 142,42\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"4\" y=\"20\" fill=\"#cbd5e1\" font-size=\"9\">+2</text></svg>"], "answer": 1, "formula": "a = dv/dt: +2 m/s² (0–5s), −2 m/s² (5–15s), +2 m/s² (15–20s)", "solution": "Slopes: (10−0)/5 = +2 m/s² on 0–5 s; (−10−10)/10 = −2 m/s² on 5–15 s; (0−(−10))/5 = +2 m/s² on 15–20 s ⇒ <b>Option (A)</b>."}, {"id": 16, "type": "mcq", "exam": "KPP-15", "topic": "Retardation Condition", "text": "A particle starts moving rectilinearly at t = 0 such that its velocity changes as v = t² − t (t in s, v in m/s). The time interval for which the particle retards (speed decreases) is:", "options": ["t &lt; 1/2", "1/2 &lt; t &lt; 1", "t &gt; 1", "t &lt; 1/2 and t &gt; 1"], "answer": 2, "formula": "Retardation occurs when v · a < 0", "solution": "v = t(t − 1) &lt; 0 for 0 &lt; t &lt; 1; a = dv/dt = 2t − 1 &gt; 0 for t &gt; 1/2. Thus v and a have opposite signs for <b>1/2 &lt; t &lt; 1</b> (Option B)."}, {"id": 17, "type": "mmcq", "exam": "KPP-15", "topic": "Kinematics Concepts", "text": "Select ALL correct statements from the following:", "options": ["A body having a constant velocity can still have varying speed.", "A body having a constant speed can have varying velocity.", "A body having constant speed can have an acceleration.", "If velocity and acceleration are in the same direction, then distance is equal to displacement."], "answer": [2, 3, 4], "formula": "Speed = |v⃗|; uniform circular motion has constant speed with acceleration", "solution": "Constant velocity implies constant speed (so A is false). Uniform circular motion proves B and C are true, and unidirectional motion with a∥v proves D is true ⇒ <b>Options (B), (C), (D)</b>."}, {"id": 18, "type": "mmcq", "exam": "KPP-15", "topic": "v-t Graph Multi-Correct", "text": "The velocity–time plot for a particle moving on a straight line is shown in the figure. Select ALL correct statements:", "svg": "<svg viewBox=\"0 0 245 140\" width=\"230\">\n  <line x1=\"38\" y1=\"10\" x2=\"38\" y2=\"126\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <line x1=\"30\" y1=\"46\" x2=\"230\" y2=\"46\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <line x1=\"38\" y1=\"16\" x2=\"206\" y2=\"106\" stroke=\"#38bdf8\" stroke-width=\"2.4\"/>\n  <line x1=\"150\" y1=\"46\" x2=\"150\" y2=\"76\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"206\" y1=\"46\" x2=\"206\" y2=\"106\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/>\n  <text x=\"12\" y=\"20\" fill=\"#e2e8f0\" font-size=\"10\">10</text>\n  <text x=\"8\" y=\"80\" fill=\"#e2e8f0\" font-size=\"10\">−10</text>\n  <text x=\"8\" y=\"110\" fill=\"#e2e8f0\" font-size=\"10\">−20</text>\n  <text x=\"90\" y=\"60\" fill=\"#e2e8f0\" font-size=\"10\">10</text>\n  <text x=\"144\" y=\"60\" fill=\"#e2e8f0\" font-size=\"10\">20</text>\n  <text x=\"200\" y=\"60\" fill=\"#e2e8f0\" font-size=\"10\">30</text>\n  <text x=\"44\" y=\"18\" fill=\"#7dd3fc\" font-size=\"10\">v (m/s)</text>\n</svg>", "options": ["The particle has a constant acceleration.", "The particle has never turned around.", "The particle has zero displacement over 0–30 s.", "The average speed in 0 to 10 s is the same as the average speed in 10 to 20 s."], "answer": [1, 4], "formula": "Slope = −1 m/s² (const); avg speed = |Area| / Δt", "solution": "Straight-line v–t graph means constant acceleration a = −1 m/s² (A is true). Velocity changes sign at t = 10 s (turns around, B false), net area on 0–30 s is −150 m (C false), and |Area(0–10)| = |Area(10–20)| = 50 m so both intervals have avg speed 5 m/s (D true) ⇒ <b>Options (A), (D)</b>."}, {"id": 19, "type": "mmcq", "exam": "KPP-15", "topic": "s-t Graph Interpretation", "text": "The displacement of a particle as a function of time is shown in the figure. Select ALL correct conclusions:", "svg": "<svg viewBox=\"0 0 210 115\" width=\"200\">\n  <line x1=\"28\" y1=\"12\" x2=\"28\" y2=\"96\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <line x1=\"28\" y1=\"96\" x2=\"195\" y2=\"96\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <path d=\"M28,96 Q68,26 140,26 L190,26\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.4\"/>\n  <text x=\"10\" y=\"20\" fill=\"#7dd3fc\" font-size=\"11\">s</text>\n  <text x=\"188\" y=\"110\" fill=\"#7dd3fc\" font-size=\"11\">t</text>\n</svg>", "options": ["The particle starts with a certain velocity, the motion is retarded, and finally the particle stops.", "The velocity of the particle decreases.", "The acceleration of the particle is in opposite direction to the velocity.", "The particle starts with a constant velocity and later moves with another constant velocity."], "answer": [1, 2, 3], "formula": "Slope starts positive, decreases smoothly to zero", "solution": "Initial slope is positive (non-zero launch speed), steadily decreases (retarded, a opposite to v), and becomes horizontal (v = 0, stops) ⇒ <b>Options (A), (B), (C)</b>."}, {"id": 20, "type": "mcq", "exam": "KPP-15", "topic": "Graph Slope Comparison", "text": "Study the four x–t graphs given below. In which of the graphs does the particle have a greater magnitude of velocity at t₁ than at t₂?", "svg": "<svg viewBox=\"0 0 320 135\" width=\"310\">\n  <g transform=\"translate(0,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"104\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"104\" x2=\"74\" y2=\"104\" stroke=\"#94a3b8\"/><path d=\"M18,98 Q32,26 72,22\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"26\" y=\"115\" fill=\"#94a3b8\" font-size=\"8\">t₁  t₂</text><text x=\"34\" y=\"130\" fill=\"#fcd34d\" font-size=\"11\">(i)</text></g>\n  <g transform=\"translate(80,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"104\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"104\" x2=\"74\" y2=\"104\" stroke=\"#94a3b8\"/><path d=\"M18,22 Q58,26 72,98\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"26\" y=\"115\" fill=\"#94a3b8\" font-size=\"8\">t₁  t₂</text><text x=\"32\" y=\"130\" fill=\"#e2e8f0\" font-size=\"11\">(ii)</text></g>\n  <g transform=\"translate(160,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"104\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"104\" x2=\"74\" y2=\"104\" stroke=\"#94a3b8\"/><path d=\"M18,22 Q32,96 72,98\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"26\" y=\"115\" fill=\"#94a3b8\" font-size=\"8\">t₁  t₂</text><text x=\"30\" y=\"130\" fill=\"#4ade80\" font-size=\"11\">(iii)</text></g>\n  <g transform=\"translate(240,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"104\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"104\" x2=\"74\" y2=\"104\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"96\" x2=\"72\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"26\" y=\"115\" fill=\"#94a3b8\" font-size=\"8\">t₁  t₂</text><text x=\"30\" y=\"130\" fill=\"#e2e8f0\" font-size=\"11\">(iv)</text></g>\n</svg>", "options": ["(i), (iii), and (iv)", "(i) and (iii)", "(ii) and (iii)", "None of the above"], "answer": 2, "formula": "|v| = |slope of x–t graph|", "solution": "In graphs <b>(i) and (iii)</b>, the tangent is steeper at t₁ than at t₂, meaning |v(t₁)| &gt; |v(t₂)| ⇒ <b>Option (B)</b>."}, {"id": 21, "type": "mcq", "exam": "KPP-15", "topic": "Graph Curvature Sign", "text": "Using the same four x–t graphs shown, in which graph is the acceleration of the particle positive?", "svg": "<svg viewBox=\"0 0 320 135\" width=\"310\">\n  <g transform=\"translate(0,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"104\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"104\" x2=\"74\" y2=\"104\" stroke=\"#94a3b8\"/><path d=\"M18,98 Q32,26 72,22\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"26\" y=\"115\" fill=\"#94a3b8\" font-size=\"8\">t₁  t₂</text><text x=\"34\" y=\"130\" fill=\"#fcd34d\" font-size=\"11\">(i)</text></g>\n  <g transform=\"translate(80,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"104\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"104\" x2=\"74\" y2=\"104\" stroke=\"#94a3b8\"/><path d=\"M18,22 Q58,26 72,98\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"26\" y=\"115\" fill=\"#94a3b8\" font-size=\"8\">t₁  t₂</text><text x=\"32\" y=\"130\" fill=\"#e2e8f0\" font-size=\"11\">(ii)</text></g>\n  <g transform=\"translate(160,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"104\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"104\" x2=\"74\" y2=\"104\" stroke=\"#94a3b8\"/><path d=\"M18,22 Q32,96 72,98\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"26\" y=\"115\" fill=\"#94a3b8\" font-size=\"8\">t₁  t₂</text><text x=\"30\" y=\"130\" fill=\"#4ade80\" font-size=\"11\">(iii)</text></g>\n  <g transform=\"translate(240,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"104\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"104\" x2=\"74\" y2=\"104\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"96\" x2=\"72\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"26\" y=\"115\" fill=\"#94a3b8\" font-size=\"8\">t₁  t₂</text><text x=\"30\" y=\"130\" fill=\"#e2e8f0\" font-size=\"11\">(iv)</text></g>\n</svg>", "options": ["In graph (i)", "In graph (ii)", "In graph (iii)", "In graph (iv)"], "answer": 3, "formula": "a > 0 ⇔ x–t curve is concave upwards", "solution": "Only graph <b>(iii)</b> is concave upwards (d²x/dt² &gt; 0) ⇒ <b>Option (C)</b>."}, {"id": 22, "type": "mcq", "exam": "KPP-15", "topic": "Negative Acceleration Graph", "text": "Study the four x–t graphs shown. In which graph does the particle have negative acceleration?", "svg": "<svg viewBox=\"0 0 320 130\" width=\"310\">\n  <g transform=\"translate(0,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"100\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"100\" x2=\"74\" y2=\"100\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"92\" x2=\"72\" y2=\"22\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"34\" y=\"120\" fill=\"#e2e8f0\" font-size=\"11\">(i)</text></g>\n  <g transform=\"translate(80,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"100\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"100\" x2=\"74\" y2=\"100\" stroke=\"#94a3b8\"/><path d=\"M18,96 Q58,92 72,22\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"32\" y=\"120\" fill=\"#e2e8f0\" font-size=\"11\">(ii)</text></g>\n  <g transform=\"translate(160,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"100\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"100\" x2=\"74\" y2=\"100\" stroke=\"#94a3b8\"/><path d=\"M18,96 Q32,24 72,22\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"30\" y=\"120\" fill=\"#fcd34d\" font-size=\"11\">(iii)</text></g>\n  <g transform=\"translate(240,0)\"><line x1=\"16\" y1=\"10\" x2=\"16\" y2=\"100\" stroke=\"#94a3b8\"/><line x1=\"16\" y1=\"100\" x2=\"74\" y2=\"100\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"26\" x2=\"72\" y2=\"94\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/><text x=\"30\" y=\"120\" fill=\"#e2e8f0\" font-size=\"11\">(iv)</text></g>\n</svg>", "options": ["In graph (i)", "In graph (ii)", "In graph (iii)", "In graph (iv)"], "answer": 3, "formula": "a < 0 ⇔ x–t curve is concave downwards", "solution": "Only graph <b>(iii)</b> is concave downwards (d²x/dt² &lt; 0) ⇒ <b>Option (C)</b>."}, {"id": 23, "type": "mcq", "exam": "KPP-15", "topic": "Match s-t Segments", "text": "The displacement versus time curve is given (OA and BC are parabolic, AB is straight, CD is horizontal). Match Column-I with Column-II:<table class=\"match-tbl\">\n  <tr><th>Column-I (Segment)</th><th>Column-II (Velocity Behaviour)</th></tr>\n  <tr><td><b>(i)</b> OA (parabolic, concave up)</td><td><b>(a)</b> Velocity increases linearly with time</td></tr>\n  <tr><td><b>(ii)</b> AB (straight line)</td><td><b>(b)</b> Velocity decreases with time</td></tr>\n  <tr><td><b>(iii)</b> BC (parabolic, concave down)</td><td><b>(c)</b> Velocity is independent of time</td></tr>\n  <tr><td><b>(iv)</b> CD (parallel to time axis)</td><td><b>(d)</b> Velocity is zero</td></tr>\n</table>", "svg": "<svg viewBox=\"0 0 245 125\" width=\"230\">\n  <line x1=\"26\" y1=\"10\" x2=\"26\" y2=\"106\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <line x1=\"26\" y1=\"106\" x2=\"232\" y2=\"106\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <path d=\"M26,106 Q56,104 78,72 L128,44 Q158,24 182,24 L224,24\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.3\"/>\n  <circle cx=\"78\" cy=\"72\" r=\"3\" fill=\"#fcd34d\"/><text x=\"82\" y=\"82\" fill=\"#fcd34d\" font-size=\"10\">A</text>\n  <circle cx=\"128\" cy=\"44\" r=\"3\" fill=\"#4ade80\"/><text x=\"132\" y=\"54\" fill=\"#4ade80\" font-size=\"10\">B</text>\n  <circle cx=\"182\" cy=\"24\" r=\"3\" fill=\"#f472b6\"/><text x=\"178\" y=\"18\" fill=\"#f472b6\" font-size=\"10\">C</text>\n  <text x=\"220\" y=\"18\" fill=\"#e2e8f0\" font-size=\"10\">D</text>\n  <text x=\"12\" y=\"18\" fill=\"#7dd3fc\" font-size=\"11\">s</text>\n  <text x=\"224\" y=\"120\" fill=\"#7dd3fc\" font-size=\"11\">t</text>\n</svg>", "options": ["i→a; ii→c; iii→b; iv→d", "i→b; ii→c; iii→a; iv→d", "i→a; ii→d; iii→b; iv→c", "i→c; ii→a; iii→d; iv→b"], "answer": 1, "formula": "Parabolic concave up ⇒ a > 0 (v rises linearly); straight ⇒ v const; flat ⇒ v = 0", "solution": "OA (concave up parabola) ⇒ i→a; AB (straight line) ⇒ ii→c; BC (concave down parabola) ⇒ iii→b; CD (horizontal) ⇒ iv→d ⇒ <b>Option (A)</b>."}, {"id": 24, "type": "mcq", "exam": "KPP-15", "topic": "Match v-t Segments", "text": "The velocity–time graph of a particle moving along the x-axis is shown. Match Column-I with Column-II:<table class=\"match-tbl\">\n  <tr><th>Column-I (Interval)</th><th>Column-II (Motion)</th></tr>\n  <tr><td><b>(i)</b> For AB</td><td><b>(a)</b> Moving in +x direction with increasing speed</td></tr>\n  <tr><td><b>(ii)</b> For BC</td><td><b>(b)</b> Moving in +x direction with decreasing speed</td></tr>\n  <tr><td><b>(iii)</b> For CD</td><td><b>(c)</b> Moving in −x direction with increasing speed</td></tr>\n  <tr><td><b>(iv)</b> For DE</td><td><b>(d)</b> Moving in −x direction with decreasing speed</td></tr>\n</table>", "svg": "<svg viewBox=\"0 0 245 135\" width=\"230\">\n  <line x1=\"26\" y1=\"10\" x2=\"26\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <line x1=\"22\" y1=\"68\" x2=\"232\" y2=\"68\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/>\n  <path d=\"M26,68 L68,38 Q94,16 116,32 L144,68 Q174,114 214,116\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.3\"/>\n  <circle cx=\"68\" cy=\"38\" r=\"3\" fill=\"#fcd34d\"/><text x=\"54\" y=\"34\" fill=\"#fcd34d\" font-size=\"10\">B</text>\n  <circle cx=\"96\" cy=\"22\" r=\"3\" fill=\"#4ade80\"/><text x=\"92\" y=\"14\" fill=\"#4ade80\" font-size=\"10\">C</text>\n  <circle cx=\"144\" cy=\"68\" r=\"3\" fill=\"#f472b6\"/><text x=\"148\" y=\"62\" fill=\"#f472b6\" font-size=\"10\">D</text>\n  <circle cx=\"214\" cy=\"116\" r=\"3\" fill=\"#a855f7\"/><text x=\"214\" y=\"108\" fill=\"#d8b4fe\" font-size=\"10\">E</text>\n  <text x=\"30\" y=\"80\" fill=\"#cbd5e1\" font-size=\"10\">A</text>\n  <text x=\"10\" y=\"18\" fill=\"#7dd3fc\" font-size=\"11\">v</text>\n  <text x=\"224\" y=\"82\" fill=\"#7dd3fc\" font-size=\"11\">t</text>\n</svg>", "options": ["i→a; ii→b; iii→b; iv→c", "i→a; ii→a; iii→b; iv→c", "i→b; ii→a; iii→c; iv→d", "i→a; ii→c; iii→b; iv→d"], "answer": 2, "formula": "v > 0 ⇒ +x direction; v < 0 ⇒ −x direction; |v| rising ⇒ speeding up", "solution": "AB &amp; BC both have v &gt; 0 and rising ⇒ i→a, ii→a. CD has v &gt; 0 and falling ⇒ iii→b. DE has v &lt; 0 and |v| rising ⇒ iv→c ⇒ <b>Option (B)</b>."}, {"id": 25, "type": "mcq", "exam": "KPP-15", "topic": "v-t Graph Matrix Match", "text": "For the four velocity–time graphs in Column-I (for t &gt; 0), match each graph with all valid statements from Column-II:<table class=\"match-tbl\">\n  <tr><th>Column-I (v–t Graph)</th><th>Column-II (Statements)</th></tr>\n  <tr><td><b>(i)</b> <svg viewBox=\"0 0 115 68\" width=\"110\"><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"62\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"34\" x2=\"108\" y2=\"34\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"12\" x2=\"96\" y2=\"56\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"4\" y=\"14\" fill=\"#cbd5e1\" font-size=\"9\">v</text></svg></td><td><b>(a)</b> Speed of particle is continuously decreasing<br><b>(b)</b> Magnitude of acceleration is decreasing with time</td></tr>\n  <tr><td><b>(ii)</b> <svg viewBox=\"0 0 115 68\" width=\"110\"><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"62\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"34\" x2=\"108\" y2=\"34\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"56\" x2=\"96\" y2=\"12\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"4\" y=\"14\" fill=\"#cbd5e1\" font-size=\"9\">v</text></svg></td><td><b>(c)</b> Direction of acceleration does not change</td></tr>\n  <tr><td><b>(iii)</b> <svg viewBox=\"0 0 115 68\" width=\"115\" style=\"vertical-align:middle;\"><line x1=\"22\" y1=\"8\" x2=\"22\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"22\" y1=\"52\" x2=\"107\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"4\" y=\"15\" fill=\"#cbd5e1\" font-size=\"10\">v</text><text x=\"101\" y=\"64\" fill=\"#cbd5e1\" font-size=\"10\">t</text><path d=\"M22,16 Q42,52 104,56\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.1\"/></svg></td><td><b>(d)</b> Magnitude of acceleration does not change</td></tr>\n  <tr><td><b>(iv)</b> <svg viewBox=\"0 0 115 68\" width=\"110\"><line x1=\"18\" y1=\"6\" x2=\"18\" y2=\"62\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"14\" x2=\"108\" y2=\"14\" stroke=\"#94a3b8\"/><path d=\"M18,58 Q40,20 104,17\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"4\" y=\"14\" fill=\"#cbd5e1\" font-size=\"9\">v</text></svg></td><td><b>(e)</b> Particle will never come back to its initial position</td></tr>\n</table>", "options": ["i→(c,d); ii→(c,d); iii→(a,b,c,e); iv→(a,b,c,e)", "i→(a,d); ii→(b,c); iii→(c,d); iv→(a,e)", "i→(c,d); ii→(a,c); iii→(b,d); iv→(a,b,e)", "i→(a,b,c); ii→(c,d); iii→(a,c); iv→(b,d,e)"], "answer": 1, "formula": "Straight v–t line ⇒ constant a (c,d); exponential decay to 0 without crossing axis ⇒ (a,b,c,e)", "solution": "Graphs (i) and (ii) are straight lines crossing v=0 so acceleration is constant in magnitude and direction (c, d). Graphs (iii) and (iv) stay on one side of v=0 while |v| and |slope| decrease asymptotically ⇒ (a, b, c, e) ⇒ <b>Option (A)</b>."}];
 // ==================== STATE & STORAGE ====================
-const STORAGE_KEY = "kpp15_msl_v1";
-const MISTAKE_KEY = "kpp15_msl_mistakes_v1";
+const STORAGE_KEY = "kpp15_msl_v2";
+const MISTAKE_KEY = "kpp15_msl_mistakes_v2";
 
 let state = {
   started: false,
@@ -2094,7 +1770,7 @@ function renderDashboard() {
   document.getElementById("sw-grid").innerHTML = `
     <div class="sw-card">
       <h3 style="color:var(--green);">✅ Strong Concepts</h3>
-      <ul>${strongTopics.length ? strongTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% mastery (${t.correct}/${t.total})</li>`).join("") : "<li>No topic crossed 70% yet — revise core Motion in a Straight Line & Graphs notes and re-attempt.</li>"}</ul>
+      <ul>${strongTopics.length ? strongTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% mastery (${t.correct}/${t.total})</li>`).join("") : "<li>No topic crossed 70% yet — revise x–t, v–t, and a–t graph slopes, areas, and concavity rules and re-attempt.</li>"}</ul>
     </div>
     <div class="sw-card">
       <h3 style="color:var(--red);">🎯 Weak Points to Fix First</h3>
@@ -2108,19 +1784,19 @@ function renderDashboard() {
     tips.push(`<b>Priority Revision:</b> Focus first on <b>${weakTopics.slice(0, 2).map(t => t.name).join(" & ")}</b>. Re-solve the wrong/skipped questions in these topics without looking at the solution.`);
   }
   if (quads.fw.length >= 2) {
-    tips.push(`<b>Cut Silly / Unit Errors (${quads.fw.length} Fast &amp; Wrong):</b> In Kinematics graphs, 90% of fast mistakes come from confusing <i>x–t</i> vs <i>v–t</i> axes or distance (sum of |area|) vs displacement (signed area). Always check the Y-axis label first.`);
+    tips.push(`<b>Cut Silly / Unit Errors (${quads.fw.length} Fast &amp; Wrong):</b> In Kinematics Graphs, most fast mistakes come from confusing x–t slope (velocity) with v–t slope (acceleration), or forgetting that distance uses |Area| while displacement uses signed area.`);
   }
   if (quads.sw.length >= 1) {
     tips.push(`<b>Avoid Ego Traps (${quads.sw.length} Slow &amp; Wrong):</b> You spent &gt;90s on Q${quads.sw.map(e => e.q.id).join(", Q")} and still lost marks. In real NEET/JEE, mark and skip if no clean equation forms within 60 seconds.`);
   }
   if (quads.sc.length >= 2) {
-    tips.push(`<b>Speed Upgrade (${quads.sc.length} Slow &amp; Correct):</b> Your concepts are right—use slope = derivative and area = integral directly on graphs to shave 20–30 seconds per question.`);
+    tips.push(`<b>Speed Upgrade (${quads.sc.length} Slow &amp; Correct):</b> Your concepts are right—memorise the concavity shortcut (concave up = a > 0, concave down = a < 0) and triangular area formulas to shave 20–30 seconds per graph question.`);
   }
   if (unattempted >= 5) {
     tips.push(`<b>Attempt Rate:</b> You skipped ${unattempted} questions. Do a rapid Round 1 of direct conceptual &amp; single-step graph MCQs in under 5 minutes to bank easy marks first.`);
   }
   if (tips.length === 0) {
-    tips.push(`<b>Top-Tier Kinematics Execution:</b> High accuracy with controlled timing. Re-attempt this KPP in 20 minutes next week to push into AIIMS/top-rank speed.`);
+    tips.push(`<b>Top-Tier Motion in a Straight Line Execution:</b> High accuracy with controlled timing. Re-attempt this KPP in 20 minutes next week to push into AIIMS/top-rank speed.`);
   }
   document.getElementById("guidance-list").innerHTML = tips.map(t => `<li class="guidance-item">${t}</li>`).join("");
 
