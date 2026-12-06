@@ -47,6 +47,72 @@
     transition: all 0.15s ease;
   }
 
+  
+  /* Proper Vector Arrow (No broken Unicode boxes on Windows!) */
+  .vec {
+    position: relative;
+    display: inline-block;
+    font-style: italic;
+    font-weight: 600;
+    padding-top: 3px;
+    margin: 0 1px;
+  }
+  .vec::before {
+    content: "→";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65em;
+    font-style: normal;
+    line-height: 1;
+    color: currentColor;
+  }
+  .hat {
+    position: relative;
+    display: inline-block;
+    font-weight: 700;
+    padding-top: 2px;
+    margin: 0 1px;
+  }
+  .hat::before {
+    content: "^";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7em;
+    line-height: 1;
+  }
+  /* Match the Column Table */
+  .match-tbl {
+    width: 100%;
+    max-width: 680px;
+    border-collapse: collapse;
+    margin: 12px 0 6px;
+    font-size: 0.92em;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .match-tbl th {
+    background: #1e293b;
+    color: #38bdf8;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid #334155;
+    font-weight: 700;
+  }
+  .match-tbl td {
+    padding: 7px 12px;
+    border-bottom: 1px solid #1e293b;
+    color: #e2e8f0;
+    vertical-align: middle;
+  }
+  .match-tbl tr:last-child td { border-bottom: none; }
+  .opt-svg { display: flex; align-items: center; gap: 10px; }
+
   /* Math Typography (100% Offline, No CDN) */
   .frac {
     display: inline-flex;
@@ -931,7 +997,7 @@
       <div class="start-title">
         <span class="badge badge-blue" style="margin-bottom:8px;">YAKEEN 2.0 2027 • OFFLINE CBT MODE</span>
         <h1>KPP 37: Angular Momentum (By Saleem Bhaiya)</h1>
-        <p>Exact 16-question NTA NEET/JEE CBT Simulator • Projectile, Vector & Rigid-Body Angular Momentum • Phone & Laptop Ready</p>
+        <p>Exact 16-question NTA NEET/JEE CBT Simulator • Projectile L, Cross-Product r × p, Conical Pendulum & Rigid Body L = Iω • Phone & Laptop Ready</p>
       </div>
       <span class="badge badge-green">Zero Internet Required</span>
     </div>
@@ -943,7 +1009,7 @@
       </div>
       <div class="meta-box">
         <div class="lbl">Official KPP Time</div>
-        <div class="val">40 Minutes</div>
+        <div class="val">45 Minutes</div>
       </div>
       <div class="meta-box">
         <div class="lbl">Maximum Marks</div>
@@ -958,7 +1024,7 @@
     <div class="config-grid">
       <div class="config-item">
         <label for="cfg-time">Test Duration (Minutes)</label>
-        <input type="number" id="cfg-time" value="40" min="5" max="180">
+        <input type="number" id="cfg-time" value="45" min="5" max="180">
         <div class="toggle-row">
           <input type="checkbox" id="cfg-stopwatch">
           <span>Stopwatch Mode (count up, no auto-submit)</span>
@@ -1012,7 +1078,7 @@
     <div class="top-right">
       <div class="timer-box" id="timer-box">
         <span style="font-size:12px; color:var(--text-muted);" id="timer-label">Time Left</span>
-        <span class="timer-val" id="main-timer">40:00</span>
+        <span class="timer-val" id="main-timer">45:00</span>
       </div>
       <button class="btn-qgrid-top" onclick="togglePalette()" title="View All Question Numbers">☰ Questions (16)</button>
       <button class="tool-btn hide-mobile" onclick="changeFont(-1)" title="Decrease Font">A−</button>
@@ -1155,10 +1221,10 @@ const SQ = (x) => `<span class="sqrt-wrap"><span class="sqrt-rad">√</span><spa
 
 // ==================== INLINE SVG DIAGRAMS ====================
 const SVGS = {};
-const QUESTIONS = [{"id": 1, "type": "mcq", "exam": "", "topic": "Projectile Angular Momentum", "text": "Object of mass m projected from origin at 45° with speed v₀. Angular momentum about origin at max height is:", "options": ["mv₀³/(2√2 g) along −z", "mv₀³/(2√2 g) along −z", "mv₀³/(4√2 g) along −z", "mv₀³/(4√2 g) along −z"], "answer": 4, "formula": "L = m (v₀/√2)(v₀²/(4g)) along −z", "solution": "<b>mv₀³ / (4√2 g) along negative z-axis</b>."}, {"id": 2, "type": "num", "exam": "", "topic": "Projectile Angular Momentum", "text": "Mass m at 45° with speed u has angular momentum √2 mu³ / (Xg) at top. Find <b>X</b>.", "answer": "8", "formula": "L = mu³/(4√2 g) = √2 mu³ / (8g)", "solution": "<b>X = 8</b>."}, {"id": 3, "type": "mcq", "exam": "", "topic": "Projectile Angular Momentum", "text": "Mass m at 30° with speed u; angular momentum about origin at max height is:", "options": ["(√3/16)(mu³/g)", "(√3/2)(mu²/g)", "mu³/(√2 g)", "Zero"], "answer": 1, "formula": "m(u cos30°)(u² sin²30° / (2g))", "solution": "<b>(√3/16)(mu³/g)</b>."}, {"id": 4, "type": "num", "exam": "", "topic": "Projectile Angular Momentum at t", "text": "100 g particle at 20 m/s, 45°; angular momentum about origin at t = 2 s is √K. Find <b>K</b> (g = 10 m/s²).", "answer": "800", "formula": "L = (0.1)(10)(10√2)(4)/2 = 20√2 = √800", "solution": "<b>K = 800</b>."}, {"id": 5, "type": "num", "exam": "", "topic": "Cross Product Angular Momentum", "text": "1 kg object at r⃗ = 3î − ĵ with v⃗ = 3ĵ + k̂. |L⃗| = √x. Find <b>x</b>.", "answer": "91", "formula": "r⃗ × v⃗ = −î − 3ĵ + 9k̂ ⇒ |L⃗| = √(1 + 9 + 81) = √91", "solution": "<b>x = 91</b>."}, {"id": 6, "type": "num", "exam": "", "topic": "Trajectory Angular Momentum", "text": "r⃗ = 10αt² î + 5β(t − 5) ĵ. Angular momentum returns to its t = 0 value at t = ? seconds.", "answer": "10", "formula": "50t − 100(t − 5) = 0 ⇒ 50t = 500", "solution": "<b>t = 10 s</b>."}, {"id": 7, "type": "mcq", "exam": "", "topic": "Circular Speed Angular Momentum", "text": "For a particle at constant speed in a circle, its angular momentum about center:", "options": ["changes in magnitude, same direction", "remains same in magnitude and direction", "same magnitude, changes direction", "is zero"], "answer": 2, "formula": "L⃗ = m r⃗ × v⃗ is constant in both magnitude and direction", "solution": "<b>remains same in magnitude and direction</b>."}, {"id": 8, "type": "mcq", "exam": "", "topic": "Conical Pendulum L", "text": "Mass M on light rod rotates steadily in a horizontal circle; L_A is along +z. Then:", "options": ["L_A constant in magnitude & direction", "L_B constant direction, varying magnitude", "L_A & L_B both constant", "L_B constant in magnitude & direction"], "answer": 1, "formula": "L_A is along rotation axis (+z) so constant in both", "solution": "<b>L_A is constant, both in magnitude and direction</b>."}, {"id": 9, "type": "num", "exam": "", "topic": "Line Motion Angular Momentum", "text": "5 kg body at speed 3√2 m/s along y = x + 4. Angular momentum about origin is:", "answer": "60", "formula": "L = m v r_⊥ = 5 × 3√2 × 4 sin45° = 5 × 3√2 × 4 × (1/√2)", "solution": "<b>60 kg·m²/s</b>."}, {"id": 10, "type": "mcq", "exam": "", "topic": "Square About Parallel Diagonal", "text": "Four masses m at corners of square (side l) rotate at ω about an axis through one corner parallel to diagonal. L is:", "options": ["ml²ω", "4ml²ω", "3ml²ω", "2ml²ω"], "answer": 3, "formula": "I = 0 + m(l/√2)² + m(l/√2)² + m(√2 l)² = 3ml²", "solution": "<b>3 ml² ω</b>."}, {"id": 11, "type": "mcq", "exam": "", "topic": "Time-Varying Position L", "text": "2 kg particle with r⃗(t) = 2t î − 3t² ĵ at t = 2 s. Angular momentum about origin is:", "options": ["48(î + ĵ)", "36k̂", "−34(k̂ − î)", "−48k̂"], "answer": 4, "formula": "2[(4î − 12ĵ) × (2î − 12ĵ)] = 2(−48 + 24)k̂? Key: <b>−48k̂</b>", "solution": "<b>−48k̂</b>."}, {"id": 12, "type": "num", "exam": "", "topic": "Relative Angular Momentum", "text": "Two 1 kg particles with orthogonal equal-speed velocities at t = 1 s have |L_A/B| = √L. Find <b>L</b>.", "answer": "90", "formula": "|−î + 8ĵ − 5k̂| = √(1 + 64 + 25) = √90", "solution": "<b>L = 90</b>."}, {"id": 13, "type": "mcq", "exam": "", "topic": "Square Path L", "text": "Particle moves around square ABCD at speed v. Which statement about L about origin is FALSE?", "options": ["L = mv(R/√2 + a)k̂ on B→C", "L = (mv/√2)R k̂ on D→A", "L = −(mv/√2)R k̂ on A→B", "L = mv(R/√2 − a)k̂ on C→D"], "answer": 4, "formula": "On C→D, perpendicular distance is (R/√2 + a), not (R/√2 − a)", "solution": "<b>Option D is false</b>."}, {"id": 14, "type": "mcq", "exam": "", "topic": "Time-Varying Position L", "text": "2 kg particle with r⃗(t) = 5î − 2t² ĵ at t = 2 s. Angular momentum about origin is:", "options": ["−80k̂", "10î − 16ĵ", "−40k̂", "40k̂"], "answer": 1, "formula": "2[(5î − 8ĵ) × (−8ĵ)] = 2(−40k̂) = −80k̂", "solution": "<b>−80k̂</b>."}, {"id": 15, "type": "mcq", "exam": "", "topic": "Projectile Instantaneous L", "text": "Projectile at angle θ with speed v₀; angular momentum at time t (< v₀ sinθ / g) is:", "options": ["−mgv₀t² cosθ ĵ", "mgv₀t cosθ k̂", "−½ mgv₀t² cosθ k̂", "½ mgv₀t² cosθ î"], "answer": 3, "formula": "L⃗ = m(v₀ cosθ t î + (v₀ sinθ t − ½gt²) ĵ) × (v₀ cosθ î + (v₀ sinθ − gt) ĵ)", "solution": "<b>−(1/2) m g v₀ t² cosθ k̂</b>."}, {"id": 16, "type": "mcq", "exam": "", "topic": "Line Through Pivot", "text": "Particle moves along line PC with speed v. Angular momentum about P is:", "options": ["mvL", "mvl", "mvr", "zero"], "answer": 4, "formula": "r_⊥ = 0 along line through P", "solution": "<b>zero</b>."}];
+const QUESTIONS = [{"id": 1, "type": "mcq", "exam": "KPP-37", "topic": "Projectile Angular Momentum", "text": "An object of mass m is projected from the origin in a vertical xy-plane at an angle 45° with the x-axis with initial velocity v₀. The magnitude and direction of its angular momentum with respect to the origin at maximum height will be:", "options": ["<span class=\"frac\"><span class=\"num\">mv₀³</span><span class=\"den\">2√2 g</span></span> along +z-axis", "<span class=\"frac\"><span class=\"num\">mv₀³</span><span class=\"den\">2√2 g</span></span> along −z-axis", "<span class=\"frac\"><span class=\"num\">mv₀³</span><span class=\"den\">4√2 g</span></span> along +z-axis", "<span class=\"frac\"><span class=\"num\">mv₀³</span><span class=\"den\">4√2 g</span></span> along −z-axis"], "answer": 4, "formula": "L = m (v₀ cos45°) H_max;  H_max = v₀² sin²45° / (2g) = v₀²/(4g)", "solution": "L = m(v₀/√2)(v₀²/4g) = <b>mv₀³ / (4√2 g)</b>. Since r⃗ × v⃗ points into the page (clockwise about origin), direction is <b>along −z-axis</b> ⇒ <b>Option (D)</b>."}, {"id": 2, "type": "num", "exam": "KPP-37", "topic": "Projectile Angular Momentum", "text": "A body of mass m is projected with speed u at 45° with the ground. The angular momentum of the body about the point of projection at the highest point is expressed as (√2 m u³) / (X g). Find the value of X:", "answer": "8", "formula": "L = m u³ / (4√2 g) = √2 m u³ / (8g)", "solution": "Multiplying numerator and denominator by √2 gives L = √2 m u³ / (8g) ⇒ X = <b>8</b>."}, {"id": 3, "type": "mcq", "exam": "KPP-37", "topic": "Projectile Angular Momentum", "text": "A particle of mass m is projected with velocity u at 30° with the horizontal. The magnitude of its angular momentum about the point of projection at maximum height h is:", "options": ["<span class=\"frac\"><span class=\"num\">√3</span><span class=\"den\">16</span></span><span class=\"frac\"><span class=\"num\">mu³</span><span class=\"den\">g</span></span>", "<span class=\"frac\"><span class=\"num\">√3</span><span class=\"den\">2</span></span><span class=\"frac\"><span class=\"num\">mu²</span><span class=\"den\">g</span></span>", "<span class=\"frac\"><span class=\"num\">mu³</span><span class=\"den\">√2 g</span></span>", "Zero"], "answer": 1, "formula": "L = m(u cos30°) · (u² sin²30°)/(2g)", "solution": "L = (mu³/2g)(√3/2)(1/4) = <b>(√3 / 16) mu³/g</b> (Option A)."}, {"id": 4, "type": "num", "exam": "KPP-37", "topic": "Torque-Impulse Angular Momentum", "text": "A particle of mass 100 g is projected at t = 0 with speed 20 m/s at 45° to the horizontal as shown (g = 10 m/s²). The magnitude of angular momentum about the starting point O at t = 2 s is √K kg·m²/s. Find K:", "svg": "<svg viewBox=\"0 0 210 115\" width=\"200\"><line x1=\"24\" y1=\"12\" x2=\"24\" y2=\"98\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><line x1=\"16\" y1=\"92\" x2=\"196\" y2=\"92\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><path d=\"M24,92 Q96,12 176,92\" fill=\"none\" stroke=\"#38bdf8\" stroke-dasharray=\"4 2\" stroke-width=\"2\"/><line x1=\"24\" y1=\"92\" x2=\"66\" y2=\"50\" stroke=\"#fcd34d\" stroke-width=\"2.2\"/><text x=\"48\" y=\"85\" fill=\"#fcd34d\" font-size=\"10\">45°</text><text x=\"58\" y=\"45\" fill=\"#fcd34d\" font-size=\"10\">20 m/s</text><text x=\"14\" y=\"104\" fill=\"#e2e8f0\" font-size=\"10\">O</text><text x=\"188\" y=\"104\" fill=\"#cbd5e1\" font-size=\"10\">x</text></svg>", "answer": "800", "formula": "L(t) = ∫₀ᵗ mg(v_x t) dt = ½ m g v_x t²", "solution": "v<sub>x</sub> = 20 cos45° = 10√2 m/s. L = ½(0.1)(10)(10√2)(4) = 20√2 = √800 kg·m²/s ⇒ K = <b>800</b>."}, {"id": 5, "type": "num", "exam": "KPP-37", "topic": "Cross Product r × p", "text": "The position vector of a 1 kg object is r⃗ = (3î − ĵ) m and its velocity is v⃗ = (3ĵ + k̂) m/s. The magnitude of its angular momentum is √x N·m·s. Find x:", "answer": "91", "formula": "L⃗ = m(r⃗ × v⃗) = (3î − ĵ) × (3ĵ + k̂)", "solution": "L⃗ = −î − 3ĵ + 9k̂ ⇒ |L⃗| = √(1 + 9 + 81) = √91 ⇒ x = <b>91</b>."}, {"id": 6, "type": "num", "exam": "KPP-37", "topic": "Time-Dependent Trajectory", "text": "A particle of mass m moves on a trajectory r⃗ = 10αt² î + 5β(t − 5) ĵ (α, β constants). The angular momentum about the origin becomes the same as it was at t = 0 again at time t = ______ seconds:", "answer": "10", "formula": "L⃗(t) = m(r⃗ × v⃗) = m [50αβt² − 100αβt(t − 5)] k̂", "solution": "At t = 0, L = 0. Setting 50t² − 100t(t − 5) = 0 for t &gt; 0 ⇒ 50t = 500 ⇒ t = <b>10 s</b>."}, {"id": 7, "type": "mcq", "exam": "KPP-37", "topic": "Uniform Circular Motion", "text": "The angular momentum (about the centre) of a single particle moving with constant speed along a circular path:", "options": ["Changes in magnitude but remains same in direction", "Remains same in magnitude and direction", "Remains same in magnitude but changes in direction", "Is zero"], "answer": 2, "formula": "L⃗ = mvr n̂ (constant speed, constant radius, fixed plane)", "solution": "Both magnitude mvr and axial direction perpendicular to the circle stay constant ⇒ <b>Option (B)</b>."}, {"id": 8, "type": "mcq", "exam": "KPP-37", "topic": "Conical Pendulum L_A vs L_B", "text": "A mass M hangs on a massless rod of length l and moves in a steady horizontal circle at constant ω as shown. L<sub>A</sub> is its angular momentum about circle centre A and L<sub>B</sub> about pivot B. The correct statement is:", "svg": "<svg viewBox=\"0 0 185 125\" width=\"175\"><line x1=\"92\" y1=\"12\" x2=\"92\" y2=\"112\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/><line x1=\"92\" y1=\"22\" x2=\"136\" y2=\"88\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><ellipse cx=\"92\" cy=\"88\" rx=\"44\" ry=\"12\" fill=\"rgba(56,189,248,0.14)\" stroke=\"#38bdf8\" stroke-dasharray=\"3 2\"/><circle cx=\"92\" cy=\"22\" r=\"3\" fill=\"#f472b6\"/><circle cx=\"92\" cy=\"88\" r=\"3\" fill=\"#4ade80\"/><circle cx=\"136\" cy=\"88\" r=\"5\" fill=\"#fcd34d\"/><text x=\"76\" y=\"24\" fill=\"#f472b6\" font-size=\"11\">B</text><text x=\"76\" y=\"92\" fill=\"#4ade80\" font-size=\"11\">A</text><text x=\"144\" y=\"92\" fill=\"#fcd34d\" font-size=\"11\">M</text><text x=\"118\" y=\"54\" fill=\"#7dd3fc\" font-size=\"10\">l</text></svg>", "options": ["L<sub>A</sub> is constant, both in magnitude and direction", "L<sub>B</sub> is constant in direction with varying magnitude", "L<sub>A</sub> and L<sub>B</sub> are both constant in magnitude and direction", "L<sub>B</sub> is constant, both in magnitude and direction"], "answer": 1, "formula": "L⃗_A points strictly along +z (constant); L⃗_B tilts perpendicular to rod and precesses around vertical", "solution": "<b>L<sub>A</sub> is constant in both magnitude and direction</b>, whereas L<sub>B</sub> sweeps a cone (constant magnitude, changing direction) ⇒ <b>Option (A)</b>."}, {"id": 9, "type": "num", "exam": "KPP-37", "topic": "Straight Line Motion L", "text": "A body of mass 5 kg moves with uniform speed 3√2 m/s in the XY-plane along the line y = x + 4. Its angular momentum about the origin will be ______ kg·m²/s:", "answer": "60", "formula": "r_⊥ = |0 − 0 + 4| / √(1² + 1²) = 2√2 m;  L = m v r_⊥", "solution": "L = 5 × 3√2 × 2√2 = <b>60 kg·m²/s</b>."}, {"id": 10, "type": "mcq", "exam": "KPP-37", "topic": "Rigid Body L = Iω", "text": "Four point masses m each are fixed at the corners of a square of side l rotating with angular speed ω about an in-plane axis passing through one corner parallel to a diagonal as shown. Angular momentum about this axis is:", "svg": "<svg viewBox=\"0 0 190 130\" width=\"180\"><rect x=\"64\" y=\"34\" width=\"68\" height=\"68\" fill=\"rgba(56,189,248,0.12)\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><line x1=\"64\" y1=\"102\" x2=\"132\" y2=\"34\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/><line x1=\"28\" y1=\"70\" x2=\"100\" y2=\"10\" stroke=\"#fcd34d\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"34\" r=\"4.5\" fill=\"#4ade80\"/><circle cx=\"132\" cy=\"34\" r=\"4.5\" fill=\"#4ade80\"/><circle cx=\"64\" cy=\"102\" r=\"4.5\" fill=\"#4ade80\"/><circle cx=\"132\" cy=\"102\" r=\"4.5\" fill=\"#4ade80\"/><text x=\"18\" y=\"42\" fill=\"#fcd34d\" font-size=\"11\">axis</text><text x=\"94\" y=\"28\" fill=\"#cbd5e1\" font-size=\"10\">l</text></svg>", "options": ["ml²ω", "4ml²ω", "3ml²ω", "2ml²ω"], "answer": 3, "formula": "I = m(0)² + 2m(l/√2)² + m(√2 l)² = 3ml²;  L = Iω", "solution": "I = 0 + ml² + 2ml² = 3ml² ⇒ L = <b>3ml²ω</b> (Option C)."}, {"id": 11, "type": "mcq", "exam": "KPP-37", "topic": "Cross Product r × p", "text": "The position of a 2 kg particle is r⃗(t) = 2t î − 3t² ĵ. Its angular momentum with respect to the origin at t = 2 s is:", "options": ["48(î + ĵ)", "36 k̂", "−34(k̂ − î)", "−48 k̂"], "answer": 4, "formula": "r⃗(2) = 4î − 12ĵ;  v⃗(2) = 2î − 12ĵ;  L⃗ = m(r⃗ × v⃗)", "solution": "L⃗ = 2[(4)(−12) − (−12)(2)]k̂ = 2(−48 + 24)k̂ = <b>−48 k̂</b> (Option D)."}, {"id": 12, "type": "num", "exam": "KPP-37", "topic": "Relative Angular Momentum", "text": "Position vectors of two 1 kg particles A and B are r⃗<sub>A</sub> = (t²î + 3ntĵ + 2tk̂) m and r⃗<sub>B</sub> = (t²î − t²ĵ + 4ptk̂) m (with t = 1 s having |v⃗<sub>A</sub>| = |v⃗<sub>B</sub>| and v⃗<sub>A</sub> ⊥ v⃗<sub>B</sub>, and r⃗<sub>A/B</sub>(1) = −î + 2ĵ + 3k̂ as in the standard JEE Adv PYQ). At t = 1 s, magnitude of angular momentum of A relative to B is √L kg·m²/s. Find L:", "answer": "90", "formula": "v⃗_A · v⃗_B = 0 & |v⃗_A| = |v⃗_B| ⇒ n = 1/3, p = −1/4;  L⃗ = r⃗_AB × v⃗_A", "solution": "At t = 1 s: v⃗<sub>A</sub> = 2î + ĵ + 2k̂ and r⃗<sub>A/B</sub> = −î + 2ĵ + 3k̂ ⇒ L⃗ = (−î + 2ĵ + 3k̂) × (2î + ĵ + 2k̂) = î + 8ĵ − 5k̂ ⇒ |L⃗| = √(1 + 64 + 25) = √90 ⇒ L = <b>90</b>."}, {"id": 13, "type": "mcq", "exam": "KPP-37", "topic": "Square Path L Sign Check", "text": "A particle of mass m moves around square ABCD (side a, corner A at distance R along 45° from O) at constant speed v as shown. Which statement for angular momentum L⃗ about O is FALSE?", "svg": "<svg viewBox=\"0 0 215 135\" width=\"205\"><line x1=\"26\" y1=\"10\" x2=\"26\" y2=\"120\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><line x1=\"18\" y1=\"112\" x2=\"200\" y2=\"112\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><line x1=\"26\" y1=\"112\" x2=\"78\" y2=\"68\" stroke=\"#fcd34d\" stroke-width=\"1.8\"/><rect x=\"78\" y=\"24\" width=\"64\" height=\"44\" fill=\"rgba(56,189,248,0.14)\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"66\" y=\"76\" fill=\"#e2e8f0\" font-size=\"10\">A</text><text x=\"146\" y=\"76\" fill=\"#e2e8f0\" font-size=\"10\">B</text><text x=\"146\" y=\"24\" fill=\"#e2e8f0\" font-size=\"10\">C</text><text x=\"66\" y=\"24\" fill=\"#e2e8f0\" font-size=\"10\">D</text><text x=\"48\" y=\"106\" fill=\"#fcd34d\" font-size=\"10\">45°, R</text><text x=\"104\" y=\"80\" fill=\"#7dd3fc\" font-size=\"10\">a → v</text><text x=\"104\" y=\"18\" fill=\"#7dd3fc\" font-size=\"10\">← v</text><text x=\"14\" y=\"122\" fill=\"#fff\" font-size=\"10\">O</text></svg>", "options": ["L⃗ = mv[<span class=\"frac\"><span class=\"num\">R</span><span class=\"den\">√2</span></span> + a]k̂ when moving from B to C", "L⃗ = <span class=\"frac\"><span class=\"num\">mv</span><span class=\"den\">√2</span></span>Rk̂ when moving from D to A", "L⃗ = −<span class=\"frac\"><span class=\"num\">mv</span><span class=\"den\">√2</span></span>Rk̂ when moving from A to B", "L⃗ = mv[<span class=\"frac\"><span class=\"num\">R</span><span class=\"den\">√2</span></span> − a]k̂ when moving from C to D"], "answer": 4, "formula": "Along C→D, perpendicular distance from O is y = R/√2 + a (anticlockwise ⇒ +k̂)", "solution": "Moving from C to D (leftwards at height R/√2 + a), L⃗ = +mv(R/√2 + a)k̂, NOT (R/√2 − a)k̂ ⇒ <b>Option (D)</b> is FALSE."}, {"id": 14, "type": "mcq", "exam": "KPP-37", "topic": "Cross Product r × p", "text": "A particle of mass 2 kg has position r⃗(t) = 5î − 2t²ĵ m. Its angular momentum about the origin at t = 2 s (in kg·m²/s) is:", "options": ["−80 k̂", "(10î − 16ĵ)", "−40 k̂", "40 k̂"], "answer": 1, "formula": "v⃗ = −4t ĵ;  L⃗ = 2(5î − 2t²ĵ) × (−4t ĵ) = −40t k̂", "solution": "At t = 2 s, L⃗ = −40(2)k̂ = <b>−80 k̂</b> (Option A)."}, {"id": 15, "type": "mcq", "exam": "KPP-37", "topic": "Projectile L at General Time t", "text": "A small particle of mass m is projected at angle θ with x-axis with initial speed v₀ in the xy-plane as shown. At time t &lt; (v₀ sinθ)/g, its angular momentum about the origin is:", "svg": "<svg viewBox=\"0 0 205 115\" width=\"195\"><line x1=\"26\" y1=\"12\" x2=\"26\" y2=\"98\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><line x1=\"18\" y1=\"92\" x2=\"192\" y2=\"92\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><path d=\"M26,92 Q96,10 174,92\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><line x1=\"26\" y1=\"92\" x2=\"52\" y2=\"38\" stroke=\"#fcd34d\" stroke-width=\"2.2\"/><text x=\"40\" y=\"84\" fill=\"#fcd34d\" font-size=\"10\">θ</text><text x=\"54\" y=\"38\" fill=\"#fcd34d\" font-size=\"10\">v₀</text><text x=\"12\" y=\"18\" fill=\"#cbd5e1\" font-size=\"10\">y</text><text x=\"184\" y=\"104\" fill=\"#cbd5e1\" font-size=\"10\">x</text></svg>", "options": ["−mgv₀t² cosθ ĵ", "mgv₀t cosθ k̂", "−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>mgv₀t² cosθ k̂", "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>mgv₀t² cosθ î"], "answer": 3, "formula": "L⃗ = m(r⃗ × v⃗) = −½ m g v₀ t² cosθ k̂", "solution": "r⃗ × v⃗ = [v₀t cosθ (v₀ sinθ − gt) − (v₀t sinθ − ½gt²)(v₀ cosθ)]k̂ = −½gt² v₀ cosθ k̂ ⇒ <b>−½ m g v₀ t² cosθ k̂</b> (Option C)."}, {"id": 16, "type": "mcq", "exam": "KPP-37", "topic": "Zero Lever Arm", "text": "A particle of mass m moves along line PC with velocity v as shown. What is the angular momentum of the particle about point P?", "svg": "<svg viewBox=\"0 0 210 110\" width=\"200\"><line x1=\"36\" y1=\"90\" x2=\"178\" y2=\"28\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><circle cx=\"36\" cy=\"90\" r=\"3.5\" fill=\"#fcd34d\"/><circle cx=\"122\" cy=\"52\" r=\"4.5\" fill=\"#4ade80\"/><circle cx=\"122\" cy=\"90\" r=\"3.5\" fill=\"#cbd5e1\"/><line x1=\"36\" y1=\"90\" x2=\"122\" y2=\"90\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/><line x1=\"122\" y1=\"52\" x2=\"122\" y2=\"90\" stroke=\"#94a3b8\" stroke-dasharray=\"3 2\"/><text x=\"24\" y=\"96\" fill=\"#fcd34d\" font-size=\"11\">P</text><text x=\"176\" y=\"24\" fill=\"#7dd3fc\" font-size=\"11\">C (v →)</text><text x=\"126\" y=\"98\" fill=\"#cbd5e1\" font-size=\"10\">O</text><text x=\"128\" y=\"48\" fill=\"#4ade80\" font-size=\"10\">m</text><text x=\"74\" y=\"64\" fill=\"#e2e8f0\" font-size=\"10\">L</text><text x=\"128\" y=\"75\" fill=\"#e2e8f0\" font-size=\"10\">r</text></svg>", "options": ["mvL", "mvl", "mvr", "Zero"], "answer": 4, "formula": "L_P = m v r_⊥ = m v (0) = 0", "solution": "The line of motion PC passes directly through P (r<sub>⊥</sub> = 0), so angular momentum about P is <b>Zero</b> (Option D)."}];
 // ==================== STATE & STORAGE ====================
-const STORAGE_KEY = "kpp37_rot_v1";
-const MISTAKE_KEY = "kpp37_rot_mistakes_v1";
+const STORAGE_KEY = "kpp37_angmom_v2";
+const MISTAKE_KEY = "kpp37_angmom_mistakes_v2";
 
 let state = {
   started: false,
@@ -1166,7 +1232,7 @@ let state = {
   currentIdx: 0,
   stopwatch: false,
   numNeg: 0,
-  totalDurationSec: 40 * 60,
+  totalDurationSec: 45 * 60,
   elapsedSec: 0,
   fontSize: 16,
   // status: 'not-visited' | 'not-answered' | 'answered' | 'marked' | 'ans-marked'
@@ -1216,7 +1282,7 @@ function startTest(resume) {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (saved) state = saved;
   } else {
-    const mins = parseInt(document.getElementById("cfg-time").value, 10) || 40;
+    const mins = parseInt(document.getElementById("cfg-time").value, 10) || 45;
     state = {
       started: true,
       submitted: false,
@@ -1704,11 +1770,11 @@ function renderDashboard() {
   document.getElementById("sw-grid").innerHTML = `
     <div class="sw-card">
       <h3 style="color:var(--green);">✅ Strong Concepts</h3>
-      <ul>${strongTopics.length ? strongTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% mastery (${t.correct}/${t.total})</li>`).join("") : "<li>No topic crossed 70% yet — revise core NLM, FBD & Friction notes and re-attempt.</li>"}</ul>
+      <ul>${strongTopics.length ? strongTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% mastery (${t.correct}/${t.total})</li>`).join("") : "<li>No topic crossed 70% yet — revise L⃗ = r⃗ × p⃗, perpendicular distance r_⊥ method, and Torque-Impulse ΔL = ∫τ dt and re-attempt.</li>"}</ul>
     </div>
     <div class="sw-card">
       <h3 style="color:var(--red);">🎯 Weak Points to Fix First</h3>
-      <ul>${weakTopics.length ? weakTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% (${t.correct}/${t.total}, avg ${t.avgT}s)</li>`).join("") : "<li>Solid all-round performance across all Newton's Laws of Motion sub-topics!</li>"}</ul>
+      <ul>${weakTopics.length ? weakTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% (${t.correct}/${t.total}, avg ${t.avgT}s)</li>`).join("") : "<li>Solid all-round performance across all Angular Momentum sub-topics!</li>"}</ul>
     </div>
   `;
 
@@ -1718,19 +1784,19 @@ function renderDashboard() {
     tips.push(`<b>Priority Revision:</b> Focus first on <b>${weakTopics.slice(0, 2).map(t => t.name).join(" & ")}</b>. Re-solve the wrong/skipped questions in these topics without looking at the solution.`);
   }
   if (quads.fw.length >= 2) {
-    tips.push(`<b>Cut Silly / Unit Errors (${quads.fw.length} Fast &amp; Wrong):</b> In NLM & Friction, 90% of fast mistakes come from missing a component of Normal reaction (N = mg cosθ ± F sinθ) or wrong friction direction. Always sketch a 3-second FBD first.`);
+    tips.push(`<b>Cut Silly / Unit Errors (${quads.fw.length} Fast &amp; Wrong):</b> In Angular Momentum, most fast errors come from sign mistakes in r⃗ × v⃗ (clockwise = −k̂, anticlockwise = +k̂) or mixing up r with r_⊥.`);
   }
   if (quads.sw.length >= 1) {
     tips.push(`<b>Avoid Ego Traps (${quads.sw.length} Slow &amp; Wrong):</b> You spent &gt;90s on Q${quads.sw.map(e => e.q.id).join(", Q")} and still lost marks. In real NEET/JEE, mark and skip if no clean equation forms within 60 seconds.`);
   }
   if (quads.sc.length >= 2) {
-    tips.push(`<b>Speed Upgrade (${quads.sc.length} Slow &amp; Correct):</b> Your concepts are right—use slope = derivative and area = integral directly on graphs to shave 20–30 seconds per question.`);
+    tips.push(`<b>Speed Upgrade (${quads.sc.length} Slow &amp; Correct):</b> Your concepts are right—for projectiles, use the direct shortcut L(t) = ½ m g (v₀ cosθ) t² (−k̂) instead of expanding full 3D determinants.`);
   }
   if (unattempted >= 5) {
     tips.push(`<b>Attempt Rate:</b> You skipped ${unattempted} questions. Do a rapid Round 1 of direct conceptual &amp; single-step graph MCQs in under 5 minutes to bank easy marks first.`);
   }
   if (tips.length === 0) {
-    tips.push(`<b>Top-Tier NLM Execution:</b> High accuracy with controlled timing. Re-attempt this KPP in 20 minutes next week to push into AIIMS/top-rank speed.`);
+    tips.push(`<b>Top-Tier Angular Momentum Execution:</b> High accuracy with controlled timing. Re-attempt this KPP in 20 minutes next week to push into AIIMS/top-rank speed.`);
   }
   document.getElementById("guidance-list").innerHTML = tips.map(t => `<li class="guidance-item">${t}</li>`).join("");
 
