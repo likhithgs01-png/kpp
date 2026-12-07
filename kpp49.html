@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPP 49: Mechanical Properties of Fluids | NTA CBT Mode</title>
+<style>
+  :root {
+    --bg-main: #0b1120;
+    --bg-panel: #111827;
+    --bg-card: #1e293b;
+    --bg-card-hover: #263449;
+    --border: #2e3d54;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-bright: #f8fafc;
+    --accent: #38bdf8;
+    --accent-dark: #0284c7;
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.14);
+    --purple: #a855f7;
+    --purple-bg: rgba(168, 85, 247, 0.16);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --grey: #475569;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.15s ease;
+  }
+
+  /* Proper Vector Arrow */
+  .vec {
+    position: relative;
+    display: inline-block;
+    font-style: italic;
+    font-weight: 600;
+    padding-top: 3px;
+    margin: 0 1px;
+  }
+  .vec::before {
+    content: "→";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65em;
+    font-style: normal;
+    line-height: 1;
+    color: currentColor;
+  }
+  .hat {
+    position: relative;
+    display: inline-block;
+    font-weight: 700;
+    padding-top: 2px;
+    margin: 0 1px;
+  }
+  .hat::before {
+    content: "^";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7em;
+    line-height: 1;
+  }
+
+  /* Math Typography (100% Offline, No CDN) */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 0.92em;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 1px; }
+  .frac .den { padding: 1px 4px 0; }
+  .sqrt-wrap { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 2px; }
+  .sqrt-rad { font-size: 1.15em; line-height: 1; margin-right: 1px; }
+  .sqrt-body { border-top: 1.5px solid currentColor; padding: 0 3px; line-height: 1.25; }
+  .math { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 1.05em; letter-spacing: 0.01em; }
+  sup, sub { font-size: 0.72em; line-height: 0; }
+
+  /* Group Brand & Credit */
+  .group-brand-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 4px 11px 4px 5px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text-bright);
+    flex-shrink: 0;
+  }
+  .group-logo-sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--accent);
+    background: #fff;
+  }
+  .group-name-sm {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text-bright);
+    letter-spacing: 0.02em;
+  }
+  .page-credit {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(148, 163, 184, 0.38);
+    margin-top: 20px;
+    padding: 6px 0;
+    letter-spacing: 0.04em;
+    user-select: none;
+  }
+  .test-credit-bar {
+    background: #090e1a;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 10.5px;
+    color: rgba(148, 163, 184, 0.35);
+    padding: 3px 10px;
+    user-select: none;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .badge-blue { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3); }
+  .badge-purple { background: var(--purple-bg); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
+  .badge-green { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+  .badge-red { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .badge-amber { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+
+  /* ================= START SCREEN ================= */
+  #start-screen {
+    max-width: 920px;
+    margin: 32px auto;
+    padding: 0 18px 40px;
+  }
+  .start-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+  }
+  .start-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+  .start-title h1 { font-size: 26px; color: var(--text-bright); margin-bottom: 4px; }
+  .start-title p { color: var(--text-muted); font-size: 14px; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .meta-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .meta-box .lbl { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .meta-box .val { font-size: 19px; font-weight: 700; color: var(--text-bright); margin-top: 2px; }
+
+  .config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .config-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .config-item label { display: block; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+  .config-item input[type="number"], .config-item select {
+    width: 100%;
+    background: var(--bg-panel);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .toggle-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--text-muted); }
+  .toggle-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+  .legend-box {
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+  .legend-box h3 { font-size: 14px; color: var(--text-bright); margin-bottom: 12px; }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 10px; }
+
+  .start-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(37,99,235,0.35);
+  }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .btn-secondary:hover { background: var(--bg-card-hover); }
+
+  /* ================= NTA PALETTE SHAPES ================= */
+  .nta-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    position: relative;
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .st-not-visited {
+    background: #334155;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    border-radius: 6px;
+  }
+  .st-not-answered {
+    background: #dc2626;
+    color: #fff;
+    border-radius: 6px 6px 14px 14px;
+  }
+  .st-answered {
+    background: #16a34a;
+    color: #fff;
+    border-radius: 14px 14px 6px 6px;
+  }
+  .st-marked {
+    background: #9333ea;
+    color: #fff;
+    border-radius: 50%;
+  }
+  .st-ans-marked {
+    background: #9333ea;
+    color: #fff;
+    border-radius: 50%;
+  }
+  .st-ans-marked::after {
+    content: "✓";
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 15px;
+    height: 15px;
+    background: #22c55e;
+    color: #052e16;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #0b1120;
+  }
+  .nta-btn.current-q {
+    box-shadow: 0 0 0 2.5px #38bdf8, 0 0 12px rgba(56,189,248,0.65);
+    transform: scale(1.06);
+  }
+
+  /* ================= CBT TEST SCREEN ================= */
+  #test-screen {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  .top-bar {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    z-index: 20;
+  }
+  .top-left { display: flex; align-items: center; gap: 12px; }
+  .top-title { font-weight: 700; font-size: 15px; color: var(--text-bright); }
+  .top-sub { font-size: 12px; color: var(--text-muted); }
+
+  .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .timer-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-box.low-time { border-color: var(--red); background: var(--red-bg); color: #fca5a5; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+  .timer-val { font-size: 17px; font-weight: 800; color: var(--text-bright); }
+  .tool-btn {
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tool-btn:hover { background: var(--bg-card-hover); }
+  .btn-submit-top {
+    background: #16a34a;
+    color: #fff;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .btn-submit-top:hover { background: #15803d; }
+
+  .cbt-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+  }
+  .q-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .q-header {
+    background: rgba(17, 24, 39, 0.85);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-num-title { font-size: 16px; font-weight: 700; color: var(--text-bright); display: flex; align-items: center; gap: 10px; }
+  .q-meta-right { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-muted); }
+  .q-timer-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 26px 28px;
+    font-size: var(--q-font-size);
+  }
+  .q-text {
+    color: var(--text-bright);
+    margin-bottom: 18px;
+    max-width: 860px;
+  }
+  .q-exam-tag {
+    display: inline-block;
+    font-size: 12px;
+    color: #93c5fd;
+    background: rgba(59,130,246,0.14);
+    border: 1px solid rgba(59,130,246,0.3);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .q-diagram {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 14px 0 20px;
+    max-width: 480px;
+    display: flex;
+    justify-content: center;
+  }
+  .q-diagram svg { max-width: 100%; height: auto; }
+
+  /* MCQ Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 760px;
+  }
+  .opt-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opt-card:hover { background: var(--bg-card-hover); border-color: #475569; }
+  .opt-card.selected {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(56,189,248,0.4);
+  }
+  .opt-radio {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .opt-card.selected .opt-radio {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b1120;
+  }
+
+  /* Numerical Input & Virtual Keypad */
+  .num-wrap {
+    max-width: 360px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .num-label { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+  .num-input {
+    width: 100%;
+    background: #0b1120;
+    border: 2px solid var(--accent-dark);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  .num-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .kp-btn {
+    background: var(--bg-card);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .kp-btn:hover { background: var(--bg-card-hover); }
+  .kp-btn.kp-act { background: #334155; font-size: 13px; }
+  .kp-btn.kp-clear { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.35); }
+
+  /* Bottom Action Bar */
+  .q-footer {
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-nta {
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .btn-save { background: #16a34a; color: #fff; }
+  .btn-save:hover { background: #15803d; }
+  .btn-save-mark { background: #d97706; color: #fff; }
+  .btn-save-mark:hover { background: #b45309; }
+  .btn-mark { background: #9333ea; color: #fff; }
+  .btn-mark:hover { background: #7e22ce; }
+  .btn-clear { background: var(--bg-card); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .btn-clear:hover { background: var(--red-bg); }
+  .btn-nav { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
+  .btn-nav:hover { background: var(--bg-card-hover); }
+
+  .btn-qgrid-top {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-qgrid-top:hover { background: rgba(56, 189, 248, 0.26); color: #e0f2fe; }
+
+  .palette-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    z-index: 70;
+    backdrop-filter: blur(2px);
+  }
+  .palette-backdrop.show { display: block; }
+
+  .palette-pane {
+    width: 310px;
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, width 0.2s ease;
+    flex-shrink: 0;
+  }
+  .palette-pane.collapsed { width: 0; overflow: hidden; border-left: none; }
+  .palette-drawer-head {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    background: #0f172a;
+    border-bottom: 1px solid var(--border);
+  }
+  .palette-drawer-head span { font-size: 15px; font-weight: 700; color: var(--text-bright); }
+  .btn-close-drawer {
+    background: var(--bg-card);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .btn-close-drawer:hover { background: var(--red-bg); color: #fca5a5; border-color: var(--red); }
+  .palette-stats {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .p-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+  }
+  .p-stat .nta-btn { width: 24px; height: 24px; font-size: 11px; }
+  .palette-title {
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-bright);
+    background: rgba(30,41,59,0.5);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+  }
+  .palette-grid {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    overflow-y: auto;
+    align-content: start;
+    flex: 1;
+  }
+  .palette-footer {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 480px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+  }
+  .modal-card h2 { font-size: 20px; color: var(--text-bright); margin-bottom: 10px; }
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 14px;
+  }
+  .summary-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .summary-table td:last-child { text-align: right; font-weight: 700; color: var(--text-bright); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+  /* ================= ANALYTICS DASHBOARD ================= */
+  #result-screen {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+  .res-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .res-header h1 { font-size: 25px; color: var(--text-bright); }
+  .res-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .score-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .score-card .sc-lbl { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .score-card .sc-val { font-size: 28px; font-weight: 800; color: var(--text-bright); margin-top: 4px; }
+  .score-card .sc-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .dash-section {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .dash-section h2 {
+    font-size: 17px;
+    color: var(--text-bright);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .quad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .quad-box {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 14px;
+    border-left: 4px solid var(--grey);
+  }
+  .q-fc { border-left-color: var(--green); }
+  .q-sc { border-left-color: var(--accent); }
+  .q-fw { border-left-color: var(--amber); }
+  .q-sw { border-left-color: var(--red); }
+  .quad-title { font-size: 14px; font-weight: 700; color: var(--text-bright); margin-bottom: 4px; }
+  .quad-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .q-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .q-chip {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .q-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  .topic-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .topic-table th, .topic-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  .topic-table th { color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
+  .bar-track { width: 120px; height: 8px; background: #0b1120; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  .sw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .sw-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .sw-card h3 { font-size: 14px; margin-bottom: 8px; }
+  .sw-card ul { padding-left: 18px; font-size: 13px; color: var(--text-main); }
+  .sw-card li { margin-bottom: 5px; }
+
+  .guidance-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .guidance-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .filter-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .filter-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+
+  .rev-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .rev-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rev-ans-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 12px 0;
+    padding: 10px 14px;
+    background: var(--bg-panel);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .sol-box {
+    background: rgba(11, 17, 32, 0.75);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .sol-box .formula-pill {
+    display: inline-block;
+    background: rgba(56,189,248,0.12);
+    color: #7dd3fc;
+    border: 1px solid rgba(56,189,248,0.3);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .mistake-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .mtag-btn {
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  .mtag-btn.active { background: var(--red-bg); color: #fca5a5; border-color: var(--red); font-weight: 700; }
+
+  @media (max-width: 860px) {
+    #test-screen { height: 100dvh; }
+    .top-bar { padding: 8px 12px; gap: 8px; }
+    .top-left { gap: 8px; flex: 1 1 auto; min-width: 0; }
+    .top-title { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-sub { display: none; }
+    .top-right { width: 100%; justify-content: space-between; gap: 6px; }
+    .timer-box { padding: 5px 9px; gap: 5px; }
+    .timer-val { font-size: 14px; }
+    .btn-qgrid-top { padding: 6px 10px; font-size: 12px; }
+    .btn-submit-top { padding: 6px 11px; font-size: 12px; }
+    .hide-mobile { display: none !important; }
+
+    .palette-pane {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(88vw, 340px) !important;
+      z-index: 80;
+      box-shadow: -12px 0 35px rgba(0,0,0,0.75);
+      transform: translateX(0);
+      border-left: 1px solid var(--border);
+    }
+    .palette-pane.collapsed {
+      width: min(88vw, 340px) !important;
+      transform: translateX(105%);
+      pointer-events: none;
+    }
+    .palette-drawer-head { display: flex; }
+
+    .q-header { padding: 8px 14px; }
+    .q-num-title { font-size: 14px; gap: 6px; }
+    .q-scroll { padding: 14px 14px 22px; }
+    .q-footer { padding: 10px 12px; gap: 8px; }
+    .footer-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-nta { padding: 9px 8px; font-size: 12px; text-align: center; }
+    .btn-save { grid-column: span 2; }
+  }
+
+  @media print {
+    body { background: #fff !important; color: #111 !important; }
+    #start-screen, #test-screen, .res-actions, .filter-bar, .mistake-row { display: none !important; }
+    .dash-section, .score-card, .rev-card, .sol-box, .quad-box, .sw-card {
+      background: #fff !important;
+      color: #111 !important;
+      border: 1px solid #cbd5e1 !important;
+      break-inside: avoid;
+    }
+    .sc-val, h1, h2, h3, .q-text { color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== START SCREEN ==================== -->
+<div id="start-screen">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+    <div class="group-brand-sm">
+      <img src="data:image/jpeg;base64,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" alt="BishwasMedDiaries" class="group-logo-sm">
+      <span class="group-name-sm">BishwasMedDiaries</span>
+    </div>
+    <a href="index.html" style="font-size:12.5px; color:var(--accent); text-decoration:none; font-weight:600;">← All KPPs</a>
+  </div>
+  <div class="start-card">
+    <div class="start-header">
+      <div class="start-title">
+        <span class="badge badge-blue" style="margin-bottom:8px;">YAKEEN 2.0 2027 • OFFLINE CBT MODE</span>
+        <h1>KPP 49: Mechanical Properties of Fluids (By Saleem Bhaiya)</h1>
+        <p>Exact 42-question NTA NEET/JEE CBT Simulator • Surface Energy, Surface Tension, Capillarity &amp; Terminal Velocity • Phone &amp; Laptop Ready</p>
+      </div>
+      <span class="badge badge-green">Zero Internet Required</span>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <div class="lbl">Total Questions</div>
+        <div class="val">42 (33 MCQ + 9 Num)</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Official KPP Time</div>
+        <div class="val">60 Minutes</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Maximum Marks</div>
+        <div class="val">168 Marks</div>
+      </div>
+      <div class="meta-box">
+        <div class="lbl">Marking Scheme</div>
+        <div class="val">+4 / −1 (MCQ)</div>
+      </div>
+    </div>
+
+    <div class="config-grid">
+      <div class="config-item">
+        <label for="cfg-time">Test Duration (Minutes)</label>
+        <input type="number" id="cfg-time" value="60" min="5" max="180">
+        <div class="toggle-row">
+          <input type="checkbox" id="cfg-stopwatch">
+          <span>Stopwatch Mode (count up, no auto-submit)</span>
+        </div>
+      </div>
+      <div class="config-item">
+        <label for="cfg-num-neg">Numerical Question Marking</label>
+        <select id="cfg-num-neg">
+          <option value="0">+4 Correct / 0 Wrong (Standard JEE Numerical)</option>
+          <option value="-1">+4 Correct / −1 Wrong (Strict NTA Negative)</option>
+        </select>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">
+          Keyboard shortcuts: <b>1–4</b> select option, <b>Enter</b> Save &amp; Next, <b>M</b> Mark for Review.
+        </div>
+      </div>
+    </div>
+
+    <div class="legend-box">
+      <h3>NTA Question Palette Status Legend</h3>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="nta-btn st-not-visited">1</span> Not Visited yet</div>
+        <div class="legend-item"><span class="nta-btn st-not-answered">2</span> Visited, Not Answered</div>
+        <div class="legend-item"><span class="nta-btn st-answered">3</span> Answered (Evaluated)</div>
+        <div class="legend-item"><span class="nta-btn st-marked">4</span> Marked for Review</div>
+        <div class="legend-item"><span class="nta-btn st-ans-marked">5</span> Answered &amp; Marked (Evaluated)</div>
+      </div>
+    </div>
+
+    <div class="start-actions">
+      <button class="btn-primary" onclick="startTest(false)">Start KPP 49 Test</button>
+      <button class="btn-secondary hidden" id="btn-resume" onclick="startTest(true)">Resume Saved Session</button>
+      <button class="btn-secondary hidden" id="btn-reset-save" onclick="clearSavedSession()">Clear Saved Data</button>
+    </div>
+  </div>
+  <div class="page-credit">by likhith</div>
+</div>
+
+<!-- ==================== TEST SCREEN ==================== -->
+<div id="test-screen" class="hidden">
+  <div class="top-bar">
+    <div class="top-left">
+      <div class="group-brand-sm">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABgcFCAABBAMC/8QAPxAAAgEDAwIDBgEKBQMFAAAAAQIDBAURAAYHEiETMUEIFCJRYXGBFSMkMkJSgpGhsRYlMzRyU2KDF3OSosH/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQIDBP/EACQRAAICAgIBAwUAAAAAAAAAAAABAhEhMQMSUUFx8AQTYaGx/9oADAMBAAIRAxEAPwC13nrNZ89bA9BoEaAJ+evoIfM4A1x368Wnb9qkul6uFNQUcX68879Kg/IfM/QZOq38k85cj7rrBauDNqXGut8mYjffyc0nVL+0Iy35tABj4mye/ppZeg7RuvUsrcayhttvnuFxrIKSjp0Mk088gSONR5szHsBqN2nunbG7aKSt2xfLfeKeJ/DlekmD9DeeGHmPxHf00koeNeV96+zTdNmb8vKx7mmuXvVJLVVQm64kKssUzpnsW68Yzj4fQYHr7IvCu6OLqq+XTdFbRia4wx08VJSTGVQqt1dbtgDPoAM4BPz1JRYExIR5Y+x15tTnuUkIP1GvfWaLYEdPJJTjM6dK/vDuP56xJlbBB1IkZ7eh9DqEultnhBqbWPiHdqfPZv8Aj8j9PI/TVKQV4O8EHWj9NQtpvMNWuASHBwynsQR5gj0OpZXDDtqkSdnmQND/ACTvKz7B2lU7hvUuI4h0xRBsPPIR2Rf7k+gBOiOME+Xc+g+uq11cS84+0PJQ1OZ9mbP+OWM/qVUvVhVPzDupJ/7I8euhK8vSMuWbVRjt/Gzp2HsO+8xXKn5D5YMv5Ff85ZtugskRiPdZJB5hD5hfN/NjggGxFHSQ0dLFR0dPHTU8KhI4YowiRqP2Qo7AD5DQndae4bj3bXWRb1cbRarbSQNKttkEM9TLN1kZlwWRFVOwTBJPngAaEdscGpYONt37Kpt8XyVNxzGVa2QDxaXy7D4vjLYw5yvUPlqHKzWEFBUhwdgcEYOsOlTa9oVXE2wqSa0bqvt0itPhCqpbhUCSCpjaRVk6EIJib4iV6WwMYOc6azgByuc4JGpLNHvrQ1s61nvpkmxrDrNZoGBfINpmp1bclrU+PAOqsiUf60Y/b/5KP5j7a1tm+Q3GmSRHByM9jo0Pl6fiNJG6xvszkCa2R5S31P6TRjPYIx7p/C2R9saaYNWMXlm//wCF+M77ekfomhpGWFvlI/wL/InP4aCPZD26LPxBS3WVP0y/1Elxmc+ZQnoiH4Kuf4jrh9tSuek4bWFDgVVwiRvqFR2/uBpocb0aUHHu3KGMAJBaaVBj/wBpdaSxx+7OWOfqG/CS+fo5JpBbeVqcN2ivlpaMH5z0z9QH3Mcrf/HRXkar57aP5YtNq2fvSy3CWiqLNdSokyTHE0ihkkZfI94mU/MMR66L6Tkfe1JTpR3riLclZdCvwT2SSGe31Pbs6Ss4ManscMMgH11n1xZ097dBNyTIKwWLbaZL3e6ReKAfKngPjSn7fAq/xal943KptG1bxeaSGGeooaGerSKUkI5jRn6SR3GenGRpAcW1u797e1PdLnuhYKM7WoZYPcqKoMkNMZAEWEv2EjdTylz5Fk7dlGrA7qtUl82xdbLHVCka4UctJ4/h+J4YkQoW6cjJAJx389KqCMuwAbV5Ulu1tuNVLDYWWjS24qYrg8dO01WQGgJdSwdARggFXLKuVOcTO8OQ7ZaRQSWusoq6I32nttxJEhMKSNIhZOkYZg8TLgdQyGHmNRFw4qqK5HqbluhGqkt9DbopY7csUaU1LUpUDqXxCWZmjUFiwCjqwBknX3TcfRRVX5b/AMW0yUJvVNemSKBUpDJE0pZh+dKI0hlHWy4BKA9OSSQeQnXf2zPcxVtuW3JB7k1eZJHKAU6y+E0hyBgLIQhz3DdiBrouG89r2+SSOtvdLA0UzwSBg+I3QordRC4UAyRgscKC4Ge+hVOKLRXWyzwXi4tc46GquM5ZIhGlXDWs8jwuAxygdkcHPcxrrgvfFJu20aHatLvWp92oqOSlrfFiE5qJ3kSX3h1WRcS5Qj4uodLtgA4OgBi2u/Wi61tZRW6viqZ6KRoqlUDYjdWKsvURgkMCpwTggg4Ol97R1ATtm332IfnbdVhGYefhy9j/APYL/PRRtTaM1k3Veb690WT8q4aalp6bwIWk62bxmXrYGXpIQsoXqCgtlu+vHmmnFTxZuJCMlKTxV+hRlb/80hx2L/22aSSp4cimRcinucTN9AySL/cjTS4zrY7lxztuviOUntNK4P8A4lB/qDqL5r28+6eKNwWaFOupkpDLTqPMyxkSKPxK4/HQX7Hm5kvXEkNod/0uxTvSOpPfwmJeI/bBZf4dbSzx+zOVPrzv8r+DN37te1bz2jcNs3hGajrY+ksmOuNgcpIuf2lYAj+R7HVXavdHOOwN003C1puttutU6RxWisalDT+7uG6GV2OECKjZ6w3R0HBYAat9gHtqm3FldXX325LxXXEsZoLhcYlDHPRHDFLEij5AKB/PUQNeRaa2Ne2cY784+4zFNxvd7VUbxrLgtdea25KSlaArZiUsDgZYYLEE/ESQW7TvCvKtZuu5V20t42M7c3nbP91RFsxzKAMvHnJ8iDjJ7EEEjOGp6aR/NsNPbOc+Nb7SOsVxqJJqSXHnLEkkXQD8/wDVkUfRzoiuzpi5Z/ah2XpQ66yWKKkmmmZFiSNmdnx0gAEnOe2MaqbcRV27hy9bPEGNve4Um56WfA8ExT+HmlHpkVQlfp+S6sLeNy7hj5Al2pZ7Ja60JaFuayVNc8LSZmMXh4EbAHIyGPbv3187Y5Cst9ooat0W20xpGmqGraqFGppknaB6d06urqEisOoDobGASTjUGoI3zk7cNBeN2mit1nlo7AtV4dtaYrVzxR06SRVCKuWaJixyQOkIOxLAgy3C9ZDW7k35PHerfeHkuVFI1XRRLHFNmhi+JQCcjIYdWTnp88g6LLlu3bdFTSzJebRNUrRmphgFwgR54+hnXpLMB0sFOGJ6fM5wDrpp77Zlgj8atoKKX3RamSB6mINDH0hiTg4wAfMdsdx2OgCWOhHmOdYOLtxyN60LRj7sQo/vojguVDU2z8p0tXDU0fQzrNC4dWAyDgjz7gj79tLL2mLwKLYEFr6ume5VSKVHn0R/G39ekfjoAaqMQ3bt8tVZuzScCe0Kbt0OmzdzZ8XpGViVmy34xOeoD9xtWi9dDnJey7RyDtGp29dwU6vzlPUKuXp5R+rIv9iPUEjWsXWHpmPLxuSTjtaCinmjngSWKRJY5FDI6NlXUjIIPqCO+dVN5YqpuMfa0h3Tt/btVejcaD3+toacEyMHjkjnkjwD3AjD9wRnOcA9pLjbkK+cLX5eNuUI5RZ0P+WXRFZ0hjz2wfN4ft8UZyCMdgQe0NXRbd39xtzJQTLV2ekqDQ1tRTP1oYJclXDL2IKtMB9QB66XVxdCXIuSF+qOqT2qOOPdf0e3boqLgRgUAt6rJ1fuli/T+Iz9tc/Gu2t5cjcq0vLO/rY9jt9sjKbfs8metc5xI4IBGCS2SAWbpwAqjL4pRQ1Ajr6YU0wlRZI6mNVJkUjKsGHcggg5zrpPnn11N+DWr2Btz23uL/1EbdlnudohVrQttEFXSSyFcTGXxMq657nHT27Dz0MRcUXa11lPUWLc0MTx0yRTy1FM3i1UjVrVc7l42BjEjOwHRgqMYOmwWxrNTZQp9tcT19p29crTPdrVVGp2uNvwTe4uGjAeobxWyxzn3g/CCP1R318wcQiOouRqpLBc4q6AZ9+oJXkil90jpnVWWUYiZY8j9tckA+RDZz2xpRbu5Nrtw7hl2FxKYLnfB2uN6Px0NmTyLsw7SS+fSgyM/PBAdgTO0TWJW02wvys95eyMaq9VzZPSXdnpqQse7yYIZmb4isYLd5NJrl3cB3ryW0FDL4tvt36JTsDkOQcyOPu3YfRRov5AvFs4x2UOPtq1U9ReqwNLca6R+qoLS95J5W9ZpPT91fsuhninazh0qZo8E4x28hoSAsz29dY2e2D3HrrPXWj8/TWlEkJvTbW3N5WZrNui3RVdMTlGb4Wib95HHdG+o8/XOq8bz4H5K2paLnbuOL7DuLbdwUipsFzKr1DzBUHCdYIBDoY2yAdWekVWXBGdRtVHcqZS1tqgh/6Uq9cZ/DzH4EaWaE4Rb7VkqZxNyryPw5DHtrkDZ17ksUTdMaz07JJSg/8ARlI6GTzPQTj90jy08Ld7S/D9XGrS7grKFz5pU22YEfigYf10Yy7xudApjum3Kh4/2noZhIp+6Ng/1OoC733ii6j/AD7bVNK3r75t8MQfuFP99S35EotaZw13tI8M00RkbdrSgekduqCf6oNDU/tO228zmh452Dundtc3ZCtP4MOfqR1sB9wNTqXTgu1v4tDsy2tKvceDtxSf5so16VvLzR0/um1dmVAXGENSVgiH/jjz/caWDVJ1kgP8F8ycnoX5M3DBsvbTDqlsVkcCeZPPpmmycD55Zv8AiNbvW+9q7CsC7J4lttKhjyrVcK9UUbeRYMe80n/ccgfXy1G3mLkHfLeHfLg8NCx/2dOvhQj7qO7fxE6I9pcb0lAEeSMO48yRp02IB9kbMrbjXG5XVpZ5pnMjvISzMxOSzE+Z07tv2aKihVVQDA13W21w0qBUQAD6ak40x9tVVEn/2Q==" alt="BishwasMedDiaries" class="group-logo-sm">
+        <span class="group-name-sm">BishwasMedDiaries</span>
+      </div>
+      <div>
+        <div class="top-title">KPP 49: Mechanical Properties of Fluids — Saleem Bhaiya</div>
+        <div class="top-sub">Yakeen 2.0 2027 • 42 Questions</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="timer-box" id="timer-box">
+        <span style="font-size:12px; color:var(--text-muted);" id="timer-label">Time Left</span>
+        <span class="timer-val" id="main-timer">60:00</span>
+      </div>
+      <button class="btn-qgrid-top" onclick="togglePalette()" title="View All Question Numbers">☰ Questions (42)</button>
+      <button class="tool-btn hide-mobile" onclick="changeFont(-1)" title="Decrease Font">A−</button>
+      <button class="tool-btn hide-mobile" onclick="changeFont(1)" title="Increase Font">A+</button>
+      <button class="tool-btn hide-mobile" onclick="toggleFullscreen()">Fullscreen</button>
+      <button class="btn-submit-top" onclick="openSubmitModal()">Submit</button>
+    </div>
+  </div>
+
+  <div class="cbt-body">
+    <div class="q-pane">
+      <div class="q-header">
+        <div class="q-num-title">
+          <span id="q-number-lbl">Question 1 of 42</span>
+          <span class="badge badge-blue" id="q-type-badge">Single Choice MCQ</span>
+          <span class="badge badge-purple" id="q-topic-badge">Surface Energy</span>
+        </div>
+        <div class="q-meta-right">
+          <span id="q-marks-lbl">Marks: +4 / −1</span>
+          <span class="q-timer-pill" id="q-time-lbl">⏱ 00:00</span>
+        </div>
+      </div>
+
+      <div class="q-scroll" id="q-scroll-area">
+        <div class="q-text" id="q-text"></div>
+        <div class="q-diagram hidden" id="q-diagram"></div>
+        <div id="q-interaction"></div>
+      </div>
+
+      <div class="q-footer">
+        <div class="footer-group">
+          <button class="btn-nta btn-nav" onclick="goPrev()">← Previous</button>
+          <button class="btn-nta btn-clear" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <div class="footer-group">
+          <button class="btn-nta btn-mark" onclick="markAndNext()">Mark for Review &amp; Next</button>
+          <button class="btn-nta btn-save-mark" onclick="saveAndMark()">Save &amp; Mark for Review</button>
+          <button class="btn-nta btn-save" onclick="saveAndNext()">Save &amp; Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="palette-backdrop" id="palette-backdrop" onclick="closePalette()"></div>
+    <div class="palette-pane" id="palette-pane">
+      <div class="palette-drawer-head">
+        <span>All Questions (1–42)</span>
+        <button class="btn-close-drawer" onclick="closePalette()">✕ Close</button>
+      </div>
+      <div class="palette-stats">
+        <div class="p-stat"><span class="nta-btn st-answered" id="cnt-ans">0</span> Answered</div>
+        <div class="p-stat"><span class="nta-btn st-not-answered" id="cnt-not-ans">0</span> Not Answered</div>
+        <div class="p-stat"><span class="nta-btn st-not-visited" id="cnt-not-vis">42</span> Not Visited</div>
+        <div class="p-stat"><span class="nta-btn st-marked" id="cnt-marked">0</span> Marked</div>
+        <div class="p-stat" style="grid-column: span 2;"><span class="nta-btn st-ans-marked" id="cnt-ans-marked">0</span> Answered &amp; Marked (Evaluated)</div>
+      </div>
+      <div class="palette-title">
+        <span>Question Palette</span>
+        <span style="color:var(--text-muted); font-weight:500;">KPP 49 (Q1–Q42)</span>
+      </div>
+      <div class="palette-grid" id="palette-grid"></div>
+      <div class="palette-footer">
+        Auto-saved locally in Chrome. Safe against accidental refresh.
+      </div>
+    </div>
+  </div>
+  <div class="test-credit-bar">by likhith</div>
+</div>
+
+<!-- ==================== SUBMIT CONFIRM MODAL ==================== -->
+<div id="submit-modal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <h2>Submit KPP 49 Test?</h2>
+    <p style="font-size:13px; color:var(--text-muted);">Review your attempt summary before generating the detailed analytics dashboard.</p>
+    <table class="summary-table">
+      <tr><td>Total Questions</td><td id="m-total">42</td></tr>
+      <tr><td>Answered (incl. Answered &amp; Marked)</td><td id="m-ans" style="color:var(--green);">0</td></tr>
+      <tr><td>Not Answered</td><td id="m-not-ans" style="color:var(--red);">0</td></tr>
+      <tr><td>Marked for Review (Unanswered)</td><td id="m-marked" style="color:var(--purple);">0</td></tr>
+      <tr><td>Not Visited</td><td id="m-not-vis">0</td></tr>
+    </table>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeSubmitModal()">Return to Test</button>
+      <button class="btn-primary" onclick="finalizeTest()">Confirm &amp; View Analysis</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== RESULT DASHBOARD ==================== -->
+<div id="result-screen" class="hidden">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+    <div class="group-brand-sm">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABgcFCAABBAMC/8QAPxAAAgEDAwIDBgEKBQMFAAAAAQIDBAURAAYHEiETMUEIFCJRYXGBFSMkMkJSgpGhsRYlMzRyU2KDF3OSosH/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQIDBP/EACQRAAICAgIBAwUAAAAAAAAAAAABAhEhMQMSUUFx8AQTYaGx/9oADAMBAAIRAxEAPwC13nrNZ89bA9BoEaAJ+evoIfM4A1x368Wnb9qkul6uFNQUcX68879Kg/IfM/QZOq38k85cj7rrBauDNqXGut8mYjffyc0nVL+0Iy35tABj4mye/ppZeg7RuvUsrcayhttvnuFxrIKSjp0Mk088gSONR5szHsBqN2nunbG7aKSt2xfLfeKeJ/DlekmD9DeeGHmPxHf00koeNeV96+zTdNmb8vKx7mmuXvVJLVVQm64kKssUzpnsW68Yzj4fQYHr7IvCu6OLqq+XTdFbRia4wx08VJSTGVQqt1dbtgDPoAM4BPz1JRYExIR5Y+x15tTnuUkIP1GvfWaLYEdPJJTjM6dK/vDuP56xJlbBB1IkZ7eh9DqEultnhBqbWPiHdqfPZv8Aj8j9PI/TVKQV4O8EHWj9NQtpvMNWuASHBwynsQR5gj0OpZXDDtqkSdnmQND/ACTvKz7B2lU7hvUuI4h0xRBsPPIR2Rf7k+gBOiOME+Xc+g+uq11cS84+0PJQ1OZ9mbP+OWM/qVUvVhVPzDupJ/7I8euhK8vSMuWbVRjt/Gzp2HsO+8xXKn5D5YMv5Ff85ZtugskRiPdZJB5hD5hfN/NjggGxFHSQ0dLFR0dPHTU8KhI4YowiRqP2Qo7AD5DQndae4bj3bXWRb1cbRarbSQNKttkEM9TLN1kZlwWRFVOwTBJPngAaEdscGpYONt37Kpt8XyVNxzGVa2QDxaXy7D4vjLYw5yvUPlqHKzWEFBUhwdgcEYOsOlTa9oVXE2wqSa0bqvt0itPhCqpbhUCSCpjaRVk6EIJib4iV6WwMYOc6azgByuc4JGpLNHvrQ1s61nvpkmxrDrNZoGBfINpmp1bclrU+PAOqsiUf60Y/b/5KP5j7a1tm+Q3GmSRHByM9jo0Pl6fiNJG6xvszkCa2R5S31P6TRjPYIx7p/C2R9saaYNWMXlm//wCF+M77ekfomhpGWFvlI/wL/InP4aCPZD26LPxBS3WVP0y/1Elxmc+ZQnoiH4Kuf4jrh9tSuek4bWFDgVVwiRvqFR2/uBpocb0aUHHu3KGMAJBaaVBj/wBpdaSxx+7OWOfqG/CS+fo5JpBbeVqcN2ivlpaMH5z0z9QH3Mcrf/HRXkar57aP5YtNq2fvSy3CWiqLNdSokyTHE0ihkkZfI94mU/MMR66L6Tkfe1JTpR3riLclZdCvwT2SSGe31Pbs6Ss4ManscMMgH11n1xZ097dBNyTIKwWLbaZL3e6ReKAfKngPjSn7fAq/xal943KptG1bxeaSGGeooaGerSKUkI5jRn6SR3GenGRpAcW1u797e1PdLnuhYKM7WoZYPcqKoMkNMZAEWEv2EjdTylz5Fk7dlGrA7qtUl82xdbLHVCka4UctJ4/h+J4YkQoW6cjJAJx389KqCMuwAbV5Ulu1tuNVLDYWWjS24qYrg8dO01WQGgJdSwdARggFXLKuVOcTO8OQ7ZaRQSWusoq6I32nttxJEhMKSNIhZOkYZg8TLgdQyGHmNRFw4qqK5HqbluhGqkt9DbopY7csUaU1LUpUDqXxCWZmjUFiwCjqwBknX3TcfRRVX5b/AMW0yUJvVNemSKBUpDJE0pZh+dKI0hlHWy4BKA9OSSQeQnXf2zPcxVtuW3JB7k1eZJHKAU6y+E0hyBgLIQhz3DdiBrouG89r2+SSOtvdLA0UzwSBg+I3QordRC4UAyRgscKC4Ge+hVOKLRXWyzwXi4tc46GquM5ZIhGlXDWs8jwuAxygdkcHPcxrrgvfFJu20aHatLvWp92oqOSlrfFiE5qJ3kSX3h1WRcS5Qj4uodLtgA4OgBi2u/Wi61tZRW6viqZ6KRoqlUDYjdWKsvURgkMCpwTggg4Ol97R1ATtm332IfnbdVhGYefhy9j/APYL/PRRtTaM1k3Veb690WT8q4aalp6bwIWk62bxmXrYGXpIQsoXqCgtlu+vHmmnFTxZuJCMlKTxV+hRlb/80hx2L/22aSSp4cimRcinucTN9AySL/cjTS4zrY7lxztuviOUntNK4P8A4lB/qDqL5r28+6eKNwWaFOupkpDLTqPMyxkSKPxK4/HQX7Hm5kvXEkNod/0uxTvSOpPfwmJeI/bBZf4dbSzx+zOVPrzv8r+DN37te1bz2jcNs3hGajrY+ksmOuNgcpIuf2lYAj+R7HVXavdHOOwN003C1puttutU6RxWisalDT+7uG6GV2OECKjZ6w3R0HBYAat9gHtqm3FldXX325LxXXEsZoLhcYlDHPRHDFLEij5AKB/PUQNeRaa2Ne2cY784+4zFNxvd7VUbxrLgtdea25KSlaArZiUsDgZYYLEE/ESQW7TvCvKtZuu5V20t42M7c3nbP91RFsxzKAMvHnJ8iDjJ7EEEjOGp6aR/NsNPbOc+Nb7SOsVxqJJqSXHnLEkkXQD8/wDVkUfRzoiuzpi5Z/ah2XpQ66yWKKkmmmZFiSNmdnx0gAEnOe2MaqbcRV27hy9bPEGNve4Um56WfA8ExT+HmlHpkVQlfp+S6sLeNy7hj5Al2pZ7Ja60JaFuayVNc8LSZmMXh4EbAHIyGPbv3187Y5Cst9ooat0W20xpGmqGraqFGppknaB6d06urqEisOoDobGASTjUGoI3zk7cNBeN2mit1nlo7AtV4dtaYrVzxR06SRVCKuWaJixyQOkIOxLAgy3C9ZDW7k35PHerfeHkuVFI1XRRLHFNmhi+JQCcjIYdWTnp88g6LLlu3bdFTSzJebRNUrRmphgFwgR54+hnXpLMB0sFOGJ6fM5wDrpp77Zlgj8atoKKX3RamSB6mINDH0hiTg4wAfMdsdx2OgCWOhHmOdYOLtxyN60LRj7sQo/vojguVDU2z8p0tXDU0fQzrNC4dWAyDgjz7gj79tLL2mLwKLYEFr6ume5VSKVHn0R/G39ekfjoAaqMQ3bt8tVZuzScCe0Kbt0OmzdzZ8XpGViVmy34xOeoD9xtWi9dDnJey7RyDtGp29dwU6vzlPUKuXp5R+rIv9iPUEjWsXWHpmPLxuSTjtaCinmjngSWKRJY5FDI6NlXUjIIPqCO+dVN5YqpuMfa0h3Tt/btVejcaD3+toacEyMHjkjnkjwD3AjD9wRnOcA9pLjbkK+cLX5eNuUI5RZ0P+WXRFZ0hjz2wfN4ft8UZyCMdgQe0NXRbd39xtzJQTLV2ekqDQ1tRTP1oYJclXDL2IKtMB9QB66XVxdCXIuSF+qOqT2qOOPdf0e3boqLgRgUAt6rJ1fuli/T+Iz9tc/Gu2t5cjcq0vLO/rY9jt9sjKbfs8metc5xI4IBGCS2SAWbpwAqjL4pRQ1Ajr6YU0wlRZI6mNVJkUjKsGHcggg5zrpPnn11N+DWr2Btz23uL/1EbdlnudohVrQttEFXSSyFcTGXxMq657nHT27Dz0MRcUXa11lPUWLc0MTx0yRTy1FM3i1UjVrVc7l42BjEjOwHRgqMYOmwWxrNTZQp9tcT19p29crTPdrVVGp2uNvwTe4uGjAeobxWyxzn3g/CCP1R318wcQiOouRqpLBc4q6AZ9+oJXkil90jpnVWWUYiZY8j9tckA+RDZz2xpRbu5Nrtw7hl2FxKYLnfB2uN6Px0NmTyLsw7SS+fSgyM/PBAdgTO0TWJW02wvys95eyMaq9VzZPSXdnpqQse7yYIZmb4isYLd5NJrl3cB3ryW0FDL4tvt36JTsDkOQcyOPu3YfRRov5AvFs4x2UOPtq1U9ReqwNLca6R+qoLS95J5W9ZpPT91fsuhninazh0qZo8E4x28hoSAsz29dY2e2D3HrrPXWj8/TWlEkJvTbW3N5WZrNui3RVdMTlGb4Wib95HHdG+o8/XOq8bz4H5K2paLnbuOL7DuLbdwUipsFzKr1DzBUHCdYIBDoY2yAdWekVWXBGdRtVHcqZS1tqgh/6Uq9cZ/DzH4EaWaE4Rb7VkqZxNyryPw5DHtrkDZ17ksUTdMaz07JJSg/8ARlI6GTzPQTj90jy08Ld7S/D9XGrS7grKFz5pU22YEfigYf10Yy7xudApjum3Kh4/2noZhIp+6Ng/1OoC733ii6j/AD7bVNK3r75t8MQfuFP99S35EotaZw13tI8M00RkbdrSgekduqCf6oNDU/tO228zmh452Dundtc3ZCtP4MOfqR1sB9wNTqXTgu1v4tDsy2tKvceDtxSf5so16VvLzR0/um1dmVAXGENSVgiH/jjz/caWDVJ1kgP8F8ycnoX5M3DBsvbTDqlsVkcCeZPPpmmycD55Zv8AiNbvW+9q7CsC7J4lttKhjyrVcK9UUbeRYMe80n/ccgfXy1G3mLkHfLeHfLg8NCx/2dOvhQj7qO7fxE6I9pcb0lAEeSMO48yRp02IB9kbMrbjXG5XVpZ5pnMjvISzMxOSzE+Z07tv2aKihVVQDA13W21w0qBUQAD6ak40x9tVVEn/2Q==" alt="BishwasMedDiaries" class="group-logo-sm">
+      <span class="group-name-sm">BishwasMedDiaries</span>
+    </div>
+    <a href="index.html" style="font-size:13px; color:var(--accent); text-decoration:none; font-weight:600;">← Back to All KPPs</a>
+  </div>
+  <div class="res-header">
+    <div>
+      <span class="badge badge-blue" style="margin-bottom:6px;">POST-TEST PERFORMANCE LAB</span>
+      <h1>KPP 49: Mechanical Properties of Fluids — Detailed Analysis</h1>
+    </div>
+    <div class="res-actions">
+      <button class="btn-secondary" onclick="window.print()">Print / Save Mistake Sheet</button>
+      <button class="btn-primary" onclick="retakeTest()">Retake KPP 49</button>
+    </div>
+  </div>
+
+  <div class="score-grid" id="score-grid"></div>
+
+  <div class="dash-section">
+    <h2>4-Quadrant Time vs. Accuracy Matrix <span style="font-size:12px; color:var(--text-muted); font-weight:500;">Threshold: 90s/question • Click any chip to jump to solution</span></h2>
+    <div class="quad-grid" id="quad-grid"></div>
+  </div>
+
+  <div class="dash-section">
+    <h2>Sub-Topic Mastery &amp; Concept Breakdown</h2>
+    <div style="overflow-x:auto;">
+      <table class="topic-table" id="topic-table"></table>
+    </div>
+    <div class="sw-grid" id="sw-grid"></div>
+  </div>
+
+  <div class="dash-section">
+    <h2>Personalized Physics Guidance</h2>
+    <ul class="guidance-list" id="guidance-list"></ul>
+  </div>
+
+  <div class="dash-section">
+    <h2>Question-by-Question Review &amp; Solutions</h2>
+    <div class="filter-bar" id="filter-bar"></div>
+    <div id="review-list"></div>
+  </div>
+  <div class="page-credit">by likhith</div>
+</div>
+
+<script>
+// ==================== INLINE SVG DIAGRAMS & QUESTIONS ====================
+const SVGS = {};
+const QUESTIONS = [
+  {
+    "id": 1,
+    "type": "mcq",
+    "exam": "JM 20 Jul, 2021",
+    "topic": "Surface Energy",
+    "text": "Two small drops of mercury each of radius R coalesce to form a single large drop. The ratio of total surface energy before and after the change is:",
+    "options": ["2<sup>1/3</sup> : 1", "1 : 2<sup>1/3</sup>", "2 : 1", "1 : 2"],
+    "answer": 1,
+    "formula": "Volume conservation: R' = 2^(1/3) R; U_i / U_f = (2 R²) / (R'²)",
+    "solution": "From volume conservation, 2 × (4/3)πR³ = (4/3)πR'³ ⇒ R' = 2<sup>1/3</sup>R. Therefore U<sub>i</sub> / U<sub>f</sub> = (2 × 4πR²T) / (4πR'²T) = 2 / 2<sup>2/3</sup> = <b>2<sup>1/3</sup> : 1</b> (Option A)."
+  },
+  {
+    "id": 2,
+    "type": "mcq",
+    "exam": "JM 28 Jun, 2022 (I)",
+    "topic": "Surface Energy",
+    "text": "A water drop of diameter 2 cm is broken into 64 equal droplets. The surface tension of water is 0.075 N/m. In this process, the gain in surface energy will be:",
+    "options": ["2.8 × 10<sup>−4</sup> J", "1.5 × 10<sup>−3</sup> J", "1.9 × 10<sup>−4</sup> J", "9.4 × 10<sup>−5</sup> J"],
+    "answer": 1,
+    "formula": "ΔE = 4πR²T (n^(1/3) − 1)",
+    "solution": "Radius R = 1 cm = 10<sup>−2</sup> m and n<sup>1/3</sup> = 64<sup>1/3</sup> = 4. Thus ΔE = 4π(10<sup>−2</sup>)²(0.075)(4 − 1) = 0.9π × 10<sup>−4</sup> J ≈ <b>2.8 × 10<sup>−4</sup> J</b> (Option A)."
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "exam": "JM 26 Jul, 2022 (I)",
+    "topic": "Surface Energy",
+    "text": "A water drop of radius 1 cm is broken into 729 equal droplets. If surface tension of water is 75 dyne/cm, then the gain in surface energy up to first decimal place will be (given π = 3.14):",
+    "options": ["8.5 × 10<sup>−4</sup> J", "8.2 × 10<sup>−4</sup> J", "7.5 × 10<sup>−4</sup> J", "5.3 × 10<sup>−4</sup> J"],
+    "answer": 3,
+    "formula": "ΔE = 4πR²T (n^(1/3) − 1), with 75 dyne/cm = 0.075 N/m",
+    "solution": "Here n<sup>1/3</sup> = 729<sup>1/3</sup> = 9, R = 10<sup>−2</sup> m, T = 0.075 N/m. ΔE = 4 × 3.14 × 10<sup>−4</sup> × 0.075 × (9 − 1) = 7.536 × 10<sup>−4</sup> J ≈ <b>7.5 × 10<sup>−4</sup> J</b> (Option C)."
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "exam": "JM 31 Jan, 2023 (I)",
+    "topic": "Surface Energy",
+    "text": "If 1000 droplets of water of surface tension 0.07 N/m, having the same radius 1 mm each, combine to form a single drop, then the surface energy released in the process is (take π = 22/7):",
+    "options": ["7.92 × 10<sup>−6</sup> J", "7.92 × 10<sup>−4</sup> J", "9.68 × 10<sup>−4</sup> J", "8.8 × 10<sup>−5</sup> J"],
+    "answer": 2,
+    "formula": "ΔE = 4πT (n r² − R²) with R = n^(1/3) r = 10 r",
+    "solution": "With r = 10<sup>−3</sup> m and R = 10r, ΔE = 4 × (22/7) × 0.07 × (1000 − 100) × 10<sup>−6</sup> = 0.88 × 900 × 10<sup>−6</sup> = <b>7.92 × 10<sup>−4</sup> J</b> (Option B)."
+  },
+  {
+    "id": 5,
+    "type": "mcq",
+    "exam": "JM 01 Feb, 2023 (I)",
+    "topic": "Surface Energy",
+    "text": "A mercury drop of radius 10<sup>−3</sup> m is broken into 125 equal size droplets. Surface tension of mercury is 0.45 N m<sup>−1</sup>. The gain in surface energy is:",
+    "options": ["5 × 10<sup>−5</sup> J", "2.26 × 10<sup>−5</sup> J", "17.5 × 10<sup>−5</sup> J", "28 × 10<sup>−5</sup> J"],
+    "answer": 2,
+    "formula": "ΔE = 4πR²T (n^(1/3) − 1)",
+    "solution": "Here 125<sup>1/3</sup> = 5. Gain in surface energy ΔE = 4π(10<sup>−3</sup>)²(0.45)(5 − 1) = 7.2π × 10<sup>−6</sup> J ≈ <b>2.26 × 10<sup>−5</sup> J</b> (Option B)."
+  },
+  {
+    "id": 6,
+    "type": "num",
+    "exam": "JM 30 Jan, 2024 (II)",
+    "topic": "Surface Energy",
+    "text": "A big drop is formed by coalescing 1000 small identical drops of water. If E<sub>1</sub> is the total surface energy of the 1000 small drops and E<sub>2</sub> is the surface energy of the single big drop, then E<sub>1</sub> : E<sub>2</sub> is x : 1. Find the value of x:",
+    "answer": "10",
+    "formula": "E₁ / E₂ = n^(1/3)",
+    "solution": "From volume conservation, R = 1000<sup>1/3</sup> r = 10r. Hence E<sub>1</sub> / E<sub>2</sub> = (1000 × 4πr²T) / (4π(10r)²T) = 1000 / 100 = <b>10</b>."
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "exam": "JM 01 Feb, 2024 (II)",
+    "topic": "Surface Energy",
+    "text": "A big drop is formed by coalescing 1000 small identical droplets of water. The surface energy will become:",
+    "options": ["<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">100</span></span>th", "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">10</span></span>th", "100 times", "10 times"],
+    "answer": 2,
+    "formula": "E_f / E_i = n^(-1/3)",
+    "solution": "Since R = 10r, E<sub>f</sub> / E<sub>i</sub> = R² / (1000 r²) = 100 / 1000 = <b>1/10th</b> (Option B)."
+  },
+  {
+    "id": 8,
+    "type": "mcq",
+    "exam": "JM 02 Apr, 2025 (II)",
+    "topic": "Surface Energy",
+    "text": "Two water drops each of radius r coalesce to form a bigger drop. If T is the surface tension, the surface energy released in this process is:",
+    "options": ["4πr²T [2 − 2<sup>2/3</sup>]", "4πr²T [2 − 2<sup>1/3</sup>]", "4πr²T [1 + √2]", "4πr²T [√2 − 1]"],
+    "answer": 1,
+    "formula": "R = 2^(1/3) r ⇒ ΔU = U_i − U_f = 4πT (2r² − R²)",
+    "solution": "Volume conservation gives R = 2<sup>1/3</sup>r, so R² = 2<sup>2/3</sup>r². Energy released = 2(4πr²T) − 4π(2<sup>2/3</sup>r²)T = <b>4πr²T [2 − 2<sup>2/3</sup>]</b> (Option A)."
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "exam": "JM 2011",
+    "topic": "Work Done (Bubbles & Drops)",
+    "text": "Work done in increasing the size of a soap bubble from a radius of 3 cm to 5 cm is nearly (surface tension of soap solution = 0.03 N m<sup>−1</sup>):",
+    "options": ["0.2π mJ", "2π mJ", "0.4π mJ", "4π mJ"],
+    "answer": 3,
+    "formula": "Soap bubble has 2 free surfaces: W = 8πT (R₂² − R₁²)",
+    "solution": "W = 8π(0.03)(5² − 3²) × 10<sup>−4</sup> = 8π(0.03)(16) × 10<sup>−4</sup> = 0.384π mJ ≈ <b>0.4π mJ</b> (Option C)."
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "exam": "JM 29 Jan, 2023 (I)",
+    "topic": "Work Done (Bubbles & Drops)",
+    "text": "Surface tension of a soap bubble is 2.0 × 10<sup>−2</sup> N m<sup>−1</sup>. Work done to increase the radius of the soap bubble from 3.5 cm to 7 cm will be (take π = 22/7):",
+    "options": ["0.72 × 10<sup>−4</sup> J", "5.76 × 10<sup>−4</sup> J", "18.48 × 10<sup>−4</sup> J", "9.24 × 10<sup>−4</sup> J"],
+    "answer": 3,
+    "formula": "W = 8πT (R₂² − R₁²)",
+    "solution": "W = 8 × (22/7) × (2 × 10<sup>−2</sup>) × (49 − 12.25) × 10<sup>−4</sup> = 8 × (22/7) × 0.02 × 36.75 × 10<sup>−4</sup> = <b>18.48 × 10<sup>−4</sup> J</b> (Option C)."
+  },
+  {
+    "id": 11,
+    "type": "num",
+    "exam": "JM 11 Apr, 2023 (II)",
+    "topic": "Work Done (Bubbles & Drops)",
+    "text": "The surface tension of a soap solution is 3.5 × 10<sup>−2</sup> N m<sup>−1</sup>. The amount of work done required to increase the radius of a soap bubble from 10 cm to 20 cm is ______ × 10<sup>−4</sup> J (take π = 22/7):",
+    "answer": "264",
+    "formula": "W = 8πT (R₂² − R₁²)",
+    "solution": "W = 8 × (22/7) × 3.5 × 10<sup>−2</sup> × (400 − 100) × 10<sup>−4</sup> = 0.88 × 300 × 10<sup>−4</sup> = <b>264 × 10<sup>−4</sup> J</b>."
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "exam": "JM 24 Jan, 2025",
+    "topic": "Work Done (Bubbles & Drops)",
+    "text": "The amount of work done to break a big water drop of radius R into 27 small drops of equal radius is 10 J. The work done required to break the same big drop into 64 small drops of equal radius will be:",
+    "options": ["15 J", "10 J", "20 J", "5 J"],
+    "answer": 1,
+    "formula": "W = 4πR²T (n^(1/3) − 1) ⇒ W₂ / W₁ = (n₂^(1/3) − 1) / (n₁^(1/3) − 1)",
+    "solution": "W<sub>2</sub> / 10 = (64<sup>1/3</sup> − 1) / (27<sup>1/3</sup> − 1) = (4 − 1) / (3 − 1) = 3/2 ⇒ W<sub>2</sub> = <b>15 J</b> (Option A)."
+  },
+  {
+    "id": 13,
+    "type": "num",
+    "exam": "JM 30 Jun, 2022 (I)",
+    "topic": "Excess Pressure & Surface Tension",
+    "text": "The excess pressure inside a liquid drop is 500 N m<sup>−2</sup>. If the radius of the drop is 2 mm, the surface tension of the liquid is x × 10<sup>−3</sup> N m<sup>−1</sup>. The value of x is:",
+    "answer": "500",
+    "formula": "ΔP = 2T / R",
+    "solution": "T = (ΔP × R) / 2 = (500 × 2 × 10<sup>−3</sup>) / 2 = 500 × 10<sup>−3</sup> N m<sup>−1</sup> ⇒ x = <b>500</b>."
+  },
+  {
+    "id": 14,
+    "type": "mcq",
+    "exam": "JM 2012",
+    "topic": "Excess Pressure & Surface Tension",
+    "text": "A thin liquid film formed between a U-shaped wire and a light slider supports a weight of 1.5 × 10<sup>−2</sup> N (see figure). The length of the slider is 30 cm and its weight is negligible. The surface tension of the liquid film is:",
+    "svg": "<svg viewBox=\"0 0 210 130\" width=\"200\"><rect x=\"48\" y=\"20\" width=\"114\" height=\"52\" fill=\"rgba(56,189,248,0.22)\" stroke=\"none\"/><polyline points=\"48,90 48,20 162,20 162,90\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"2.6\"/><line x1=\"44\" y1=\"72\" x2=\"166\" y2=\"72\" stroke=\"#fcd34d\" stroke-width=\"3.2\"/><line x1=\"105\" y1=\"72\" x2=\"105\" y2=\"106\" stroke=\"#f87171\" stroke-width=\"2\"/><polygon points=\"105,112 100,103 110,103\" fill=\"#f87171\"/><text x=\"92\" y=\"50\" fill=\"#7dd3fc\" font-size=\"11\" font-weight=\"700\">Film</text><text x=\"112\" y=\"100\" fill=\"#fca5a5\" font-size=\"10\">W = 1.5×10⁻² N</text><text x=\"76\" y=\"14\" fill=\"#cbd5e1\" font-size=\"10\">l = 30 cm</text></svg>",
+    "options": ["0.0125 N m<sup>−1</sup>", "0.1 N m<sup>−1</sup>", "0.05 N m<sup>−1</sup>", "0.025 N m<sup>−1</sup>"],
+    "answer": 4,
+    "formula": "Two free film surfaces pull upward: 2Tl = W",
+    "solution": "T = W / (2l) = (1.5 × 10<sup>−2</sup>) / (2 × 0.30) = <b>0.025 N m<sup>−1</sup></b> (Option D)."
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "exam": "JM 2004",
+    "topic": "Excess Pressure & Surface Tension",
+    "text": "If two soap bubbles of different radii are connected by a narrow tube:",
+    "options": ["Air flows from the smaller bubble to the bigger bubble", "Air flows from the bigger bubble to the smaller bubble till the sizes are interchanged", "Air flows from the bigger bubble to the smaller bubble till the sizes become equal", "There is no flow of air"],
+    "answer": 1,
+    "formula": "P = P₀ + 4T / r ⇒ smaller radius has higher internal pressure",
+    "solution": "Since excess pressure 4T/r is inversely proportional to radius, the smaller bubble is at higher pressure; thus <b>air flows from the smaller bubble to the bigger bubble</b> (Option A)."
+  },
+  {
+    "id": 16,
+    "type": "mcq",
+    "exam": "JM 17 Mar, 2021 (I)",
+    "topic": "Excess Pressure & Surface Tension",
+    "text": "When two soap bubbles of radii a and b (b &gt; a) coalesce, the radius of curvature of the common surface is:",
+    "options": ["<span class=\"frac\"><span class=\"num\">ab</span><span class=\"den\">b − a</span></span>", "<span class=\"frac\"><span class=\"num\">ab</span><span class=\"den\">a + b</span></span>", "<span class=\"frac\"><span class=\"num\">b − a</span><span class=\"den\">ab</span></span>", "<span class=\"frac\"><span class=\"num\">a + b</span><span class=\"den\">ab</span></span>"],
+    "answer": 1,
+    "formula": "4T / R = 4T / a − 4T / b",
+    "solution": "Equating pressure difference across the common interface: 1/R = 1/a − 1/b = (b − a)/(ab) ⇒ R = <b>ab / (b − a)</b> (Option A)."
+  },
+  {
+    "id": 17,
+    "type": "mcq",
+    "exam": "JM 26 Aug, 2021 (I)",
+    "topic": "Capillarity",
+    "text": "Two narrow bores of diameter 5.0 mm and 8.0 mm are joined together to form a U-shaped tube open at both ends. If this U-tube contains water (T = 7.3 × 10<sup>−2</sup> N m<sup>−1</sup>, contact angle = 0°, g = 10 m s<sup>−2</sup>, ρ = 1.0 × 10<sup>3</sup> kg m<sup>−3</sup>), what is the difference in the water level of the two limbs?",
+    "options": ["3.62 mm", "2.19 mm", "5.34 mm", "4.97 mm"],
+    "answer": 2,
+    "formula": "Δh = (2T / ρg) (1/r₁ − 1/r₂)",
+    "solution": "r<sub>1</sub> = 2.5 mm = 2.5 × 10<sup>−3</sup> m and r<sub>2</sub> = 4.0 mm = 4.0 × 10<sup>−3</sup> m. Δh = [2 × 7.3 × 10<sup>−2</sup> / (10<sup>3</sup> × 10)] × (400 − 250) = 1.46 × 10<sup>−5</sup> × 150 = <b>2.19 mm</b> (Option B)."
+  },
+  {
+    "id": 18,
+    "type": "num",
+    "exam": "JM 15 Apr, 2023 (I)",
+    "topic": "Excess Pressure & Surface Tension",
+    "text": "There is an air bubble of radius 1.0 mm in a liquid of surface tension 0.075 N m<sup>−1</sup> and density 1000 kg m<sup>−3</sup> at a depth of 10 cm below the free surface. The amount by which the pressure inside the bubble is greater than the atmospheric pressure is ______ Pa (g = 10 m s<sup>−2</sup>):",
+    "answer": "1150",
+    "formula": "P − P₀ = hρg + 2T / r",
+    "solution": "P − P<sub>0</sub> = (0.10)(1000)(10) + (2 × 0.075) / (10<sup>−3</sup>) = 1000 + 150 = <b>1150 Pa</b>."
+  },
+  {
+    "id": 19,
+    "type": "mcq",
+    "exam": "JM 24 Jan, 2025 (I)",
+    "topic": "Excess Pressure & Surface Tension",
+    "text": "An air bubble of radius 0.1 cm lies at a depth of 20 cm below the free surface of a liquid of density 1000 kg/m<sup>3</sup>. If the pressure inside the bubble is 2100 N/m<sup>2</sup> greater than the atmospheric pressure, then the surface tension of the liquid (in N/m) is (use g = 10 m/s<sup>2</sup>):",
+    "options": ["0.02", "0.1", "0.25", "0.05"],
+    "answer": 4,
+    "formula": "P_in − P₀ = ρgh + 2T / R",
+    "solution": "Hydrostatic term ρgh = 1000 × 10 × 0.20 = 2000 Pa. Excess surface tension pressure 2T / (10<sup>−3</sup>) = 2100 − 2000 = 100 Pa ⇒ T = 100 × 10<sup>−3</sup> / 2 = <b>0.05 N/m</b> (Option D)."
+  },
+  {
+    "id": 20,
+    "type": "mcq",
+    "exam": "JM 28 Jan, 2025",
+    "topic": "Fluid Concepts & Viscosity",
+    "text": "Consider the following statements:<br>(A) Surface tension arises due to extra energy of the molecules at the interior as compared to the molecules at the surface of a liquid.<br>(B) As the temperature of a liquid rises, its coefficient of viscosity increases.<br>(C) As the temperature of a gas increases, its coefficient of viscosity increases.<br>(D) In a steady flow, two streamlines never intersect.<br>(E) Flow becomes turbulent when the Reynolds number exceeds 2000.<br>Choose the correct answer from the options given below:",
+    "options": ["A, D, E only", "C, D, E only", "B, C, D only", "A, B, C only"],
+    "answer": 2,
+    "formula": "Surface molecules have higher PE; η_liquid ↓ with T; η_gas ↑ with T",
+    "solution": "(A) is false (surface molecules have extra energy, not interior); (B) is false (liquid viscosity decreases with temperature); (C), (D), and (E) are all true ⇒ <b>C, D, E only (Option B)</b>."
+  },
+  {
+    "id": 21,
+    "type": "mcq",
+    "exam": "JM 07 Apr, 2025 (II)",
+    "topic": "Capillarity",
+    "text": "A capillary tube of radius 0.1 mm is partly dipped in water (surface tension 70 dyn/cm, density 1 g/cm<sup>3</sup>, glass–water contact angle ≈ 0°, g = 980 cm/s<sup>2</sup>) inclined at 30° with the vertical as shown. The length l of water risen in the capillary is approximately (in cm):",
+    "svg": "<svg viewBox=\"0 0 215 125\" width=\"205\"><line x1=\"18\" y1=\"96\" x2=\"198\" y2=\"96\" stroke=\"#38bdf8\" stroke-width=\"2\"/><line x1=\"18\" y1=\"106\" x2=\"198\" y2=\"106\" stroke=\"#38bdf8\" stroke-dasharray=\"5 4\" stroke-opacity=\"0.6\"/><polygon points=\"86,96 116,42 138,42 108,96\" fill=\"rgba(56,189,248,0.28)\"/><line x1=\"86\" y1=\"96\" x2=\"130\" y2=\"16\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"108\" y1=\"96\" x2=\"152\" y2=\"16\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><line x1=\"97\" y1=\"96\" x2=\"97\" y2=\"40\" stroke=\"#fcd34d\" stroke-dasharray=\"3 2\"/><line x1=\"156\" y1=\"42\" x2=\"156\" y2=\"96\" stroke=\"#4ade80\" stroke-width=\"1.6\"/><text x=\"102\" y=\"64\" fill=\"#fcd34d\" font-size=\"10\">30°</text><text x=\"162\" y=\"72\" fill=\"#4ade80\" font-size=\"11\">h</text><text x=\"76\" y=\"66\" fill=\"#e2e8f0\" font-size=\"11\">l</text></svg>",
+    "options": ["<span class=\"frac\"><span class=\"num\">82</span><span class=\"den\">5</span></span>", "<span class=\"frac\"><span class=\"num\">57</span><span class=\"den\">2</span></span>", "<span class=\"frac\"><span class=\"num\">71</span><span class=\"den\">5</span></span>", "<span class=\"frac\"><span class=\"num\">68</span><span class=\"den\">5</span></span>"],
+    "answer": 1,
+    "formula": "h = 2T / (ρgr);  l = h / cos 30°",
+    "solution": "Vertical height h = (2 × 70) / (1 × 980 × 0.01) = 100/7 cm. Slant length l = h / cos 30° = 200 / (7√3) ≈ 16.49 cm, which is closest to 82/5 = <b>16.4 cm (Option A)</b>."
+  },
+  {
+    "id": 22,
+    "type": "num",
+    "exam": "JM 26 Aug, 2021 (I)",
+    "topic": "Excess Pressure & Surface Tension",
+    "text": "A soap bubble of radius 3 cm is formed inside another soap bubble of radius 6 cm. The radius (in cm) of an equivalent single soap bubble which has the same excess pressure as inside the smaller bubble with respect to atmospheric pressure is:",
+    "answer": "2",
+    "formula": "4T / R_eq = 4T / r₁ + 4T / r₂ ⇒ R_eq = (r₁ r₂) / (r₁ + r₂)",
+    "solution": "R<sub>eq</sub> = (3 × 6) / (3 + 6) = 18 / 9 = <b>2 cm</b>."
+  },
+  {
+    "id": 23,
+    "type": "mcq",
+    "exam": "JM 06 Apr, 2024 (II)",
+    "topic": "Excess Pressure & Surface Tension",
+    "text": "Pressure inside a soap bubble is greater than the pressure outside by an amount (where R = radius of bubble, S = surface tension):",
+    "options": ["<span class=\"frac\"><span class=\"num\">4S</span><span class=\"den\">R</span></span>", "<span class=\"frac\"><span class=\"num\">4R</span><span class=\"den\">S</span></span>", "<span class=\"frac\"><span class=\"num\">S</span><span class=\"den\">R</span></span>", "<span class=\"frac\"><span class=\"num\">2S</span><span class=\"den\">R</span></span>"],
+    "answer": 1,
+    "formula": "Soap bubble has two liquid–air interfaces ⇒ ΔP = 2(2S/R) = 4S/R",
+    "solution": "Excess pressure inside a soap bubble is <b>4S / R</b> (Option A)."
+  },
+  {
+    "id": 24,
+    "type": "mcq",
+    "exam": "JM 09 Apr, 2024 (II)",
+    "topic": "Excess Pressure & Surface Tension",
+    "text": "The excess pressure inside a first soap bubble is thrice the excess pressure inside a second soap bubble. The ratio between the volume of the first and the second bubble is:",
+    "options": ["1 : 9", "1 : 3", "1 : 81", "1 : 27"],
+    "answer": 4,
+    "formula": "ΔP ∝ 1/R and V ∝ R³ ⇒ V₁ / V₂ = (ΔP₂ / ΔP₁)³",
+    "solution": "ΔP<sub>1</sub> / ΔP<sub>2</sub> = 3 ⇒ R<sub>1</sub> / R<sub>2</sub> = 1/3 ⇒ V<sub>1</sub> / V<sub>2</sub> = (1/3)³ = <b>1 : 27</b> (Option D)."
+  },
+  {
+    "id": 25,
+    "type": "num",
+    "exam": "JM 03 Sep, 2020 (I)",
+    "topic": "Capillarity",
+    "text": "When a long glass capillary tube of radius 0.015 cm is dipped in a liquid (ρ = 900 kg m<sup>−3</sup>, g = 10 m s<sup>−2</sup>), the liquid rises to a height of 15 cm within it. If the contact angle is close to 0°, the surface tension of the liquid (in mN m<sup>−1</sup>, closest integer) is:",
+    "answer": "101",
+    "formula": "T = (r h ρ g) / 2",
+    "solution": "T = (1.5 × 10<sup>−4</sup> × 0.15 × 900 × 10) / 2 = 0.10125 N m<sup>−1</sup> = 101.25 mN m<sup>−1</sup> ≈ <b>101</b>."
+  },
+  {
+    "id": 26,
+    "type": "mcq",
+    "exam": "JM 2005",
+    "topic": "Capillarity",
+    "text": "A 20 cm long capillary tube is dipped in water and water rises up to 8 cm. If the entire arrangement is put in a freely falling elevator, the length of the water column in the capillary tube will be:",
+    "options": ["10 cm", "8 cm", "20 cm", "4 cm"],
+    "answer": 3,
+    "formula": "In free fall g_eff = 0 ⇒ water fills the entire tube without overflowing",
+    "solution": "With zero effective gravity, water rises to the full available length of the capillary tube, i.e., <b>20 cm</b> (Option C)."
+  },
+  {
+    "id": 27,
+    "type": "mcq",
+    "exam": "JM 2013",
+    "topic": "Capillarity",
+    "text": "Wax is coated on the inner wall of a glass capillary tube and it is then dipped in water. Compared to the unwaxed capillary, the angle of contact θ and the height h to which water rises change such that:",
+    "options": ["θ increases and h also increases", "θ decreases and h also decreases", "θ increases and h decreases", "θ decreases and h increases"],
+    "answer": 3,
+    "formula": "Wax reduces adhesion ⇒ θ increases ⇒ cos θ decreases ⇒ h = 2T cosθ / (rρg) decreases",
+    "solution": "Water is non-wetting on wax, so <b>θ increases and h decreases</b> (Option C)."
+  },
+  {
+    "id": 28,
+    "type": "mcq",
+    "exam": "JM 10 Apr, 2019 (I)",
+    "topic": "Capillarity",
+    "text": "The ratio of surface tensions of mercury and water is 7.5 while the ratio of their densities is 13.6. Their contact angles with glass are close to 135° and 0° respectively. Mercury gets depressed by h in a capillary of radius r<sub>1</sub>, while water rises by the same amount h in a capillary of radius r<sub>2</sub>. The ratio r<sub>1</sub> / r<sub>2</sub> is close to:",
+    "options": ["4/5", "2/5", "3/5", "2/3"],
+    "answer": 2,
+    "formula": "r₁ / r₂ = (T_Hg / T_w) × (ρ_w / ρ_Hg) × (|cos 135°| / cos 0°)",
+    "solution": "r<sub>1</sub> / r<sub>2</sub> = 7.5 × (1 / 13.6) × (1 / √2) ≈ 0.39 ≈ <b>2/5</b> (Option B)."
+  },
+  {
+    "id": 29,
+    "type": "mcq",
+    "exam": "JM 03 Sep, 2020 (I)",
+    "topic": "Excess Pressure & Surface Tension",
+    "text": "Pressures inside two soap bubbles are 1.01 atm and 1.02 atm respectively (outside atmospheric pressure is 1.00 atm). The ratio of their volumes is:",
+    "options": ["4 : 1", "0.8 : 1", "8 : 1", "2 : 1"],
+    "answer": 3,
+    "formula": "ΔP₁ = 0.01 atm, ΔP₂ = 0.02 atm ⇒ R₁ / R₂ = 2 ⇒ V₁ / V₂ = 2³",
+    "solution": "Excess pressures are in ratio 1 : 2, so radii are in ratio 2 : 1 and volumes in ratio 2³ : 1³ = <b>8 : 1</b> (Option C)."
+  },
+  {
+    "id": 30,
+    "type": "mcq",
+    "exam": "JM 29 Jan, 2024 (I)",
+    "topic": "Capillarity",
+    "text": "Given below are two statements:<br><b>Statement-I:</b> If a capillary tube is immersed first in cold water and then in hot water, the height of capillary rise will be smaller in hot water.<br><b>Statement-II:</b> If a capillary tube is immersed first in cold water and then in hot water, the height of capillary rise will be smaller in cold water.<br>Choose the most appropriate option:",
+    "options": ["Statement I is false but Statement II is true", "Both Statement I and Statement II are false", "Statement I is true but Statement II is false", "Both Statement I and Statement II are true"],
+    "answer": 3,
+    "formula": "Surface tension S decreases as temperature increases ⇒ h ∝ S is smaller in hot water",
+    "solution": "Raising temperature lowers surface tension, so capillary rise is smaller in hot water ⇒ <b>Statement I is true, Statement II is false (Option C)</b>."
+  },
+  {
+    "id": 31,
+    "type": "mcq",
+    "exam": "JM 04 Apr, 2024",
+    "topic": "Capillarity",
+    "text": "Given below are two statements:<br><b>Statement-I:</b> The contact angle between a solid and a liquid is a property of the material of the solid and liquid as well.<br><b>Statement-II:</b> The rise of a liquid in a capillary tube does not depend on the inner radius of the tube.<br>Choose the correct option:",
+    "options": ["Both Statement I and Statement II are false", "Statement I is false but Statement II is true", "Statement I is true but Statement II is false", "Both Statement I and Statement II are true"],
+    "answer": 3,
+    "formula": "h = 2T cosθ / (rρg) ⇒ h ∝ 1/r",
+    "solution": "Contact angle depends on both solid and liquid materials (Statement I true), while capillary rise varies inversely with inner radius r (Statement II false) ⇒ <b>Option (C)</b>."
+  },
+  {
+    "id": 32,
+    "type": "mcq",
+    "exam": "JM 09 Apr, 2016",
+    "topic": "Terminal Velocity & Stokes' Law",
+    "text": "Which of the following options correctly describes the variation of speed v and acceleration a with time t of a point mass falling vertically from rest in a viscous medium that applies drag F = −kv (k &gt; 0)?",
+    "options": [
+      "<svg viewBox=\"0 0 185 68\" width=\"175\" style=\"vertical-align:middle;\"><line x1=\"18\" y1=\"8\" x2=\"18\" y2=\"56\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"56\" x2=\"84\" y2=\"56\" stroke=\"#94a3b8\"/><path d=\"M18,56 Q34,18 80,15\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"6\" y=\"15\" fill=\"#7dd3fc\" font-size=\"9\">v</text><text x=\"78\" y=\"65\" fill=\"#94a3b8\" font-size=\"8\">t</text><line x1=\"106\" y1=\"8\" x2=\"106\" y2=\"56\" stroke=\"#94a3b8\"/><line x1=\"106\" y1=\"56\" x2=\"174\" y2=\"56\" stroke=\"#94a3b8\"/><line x1=\"106\" y1=\"56\" x2=\"168\" y2=\"14\" stroke=\"#fcd34d\" stroke-width=\"2\"/><text x=\"94\" y=\"15\" fill=\"#fcd34d\" font-size=\"9\">a</text><text x=\"168\" y=\"65\" fill=\"#94a3b8\" font-size=\"8\">t</text></svg>",
+      "<svg viewBox=\"0 0 185 68\" width=\"175\" style=\"vertical-align:middle;\"><line x1=\"18\" y1=\"8\" x2=\"18\" y2=\"56\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"56\" x2=\"84\" y2=\"56\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"56\" x2=\"78\" y2=\"14\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"6\" y=\"15\" fill=\"#7dd3fc\" font-size=\"9\">v</text><text x=\"78\" y=\"65\" fill=\"#94a3b8\" font-size=\"8\">t</text><line x1=\"106\" y1=\"8\" x2=\"106\" y2=\"56\" stroke=\"#94a3b8\"/><line x1=\"106\" y1=\"56\" x2=\"174\" y2=\"56\" stroke=\"#94a3b8\"/><path d=\"M106,14 Q122,52 170,55\" fill=\"none\" stroke=\"#fcd34d\" stroke-width=\"2\"/><text x=\"94\" y=\"15\" fill=\"#fcd34d\" font-size=\"9\">a</text><text x=\"168\" y=\"65\" fill=\"#94a3b8\" font-size=\"8\">t</text></svg>",
+      "<svg viewBox=\"0 0 185 68\" width=\"175\" style=\"vertical-align:middle;\"><line x1=\"18\" y1=\"8\" x2=\"18\" y2=\"56\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"56\" x2=\"84\" y2=\"56\" stroke=\"#94a3b8\"/><path d=\"M18,56 Q34,18 80,15\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><line x1=\"18\" y1=\"15\" x2=\"80\" y2=\"15\" stroke=\"#64748b\" stroke-dasharray=\"2 2\"/><text x=\"6\" y=\"15\" fill=\"#7dd3fc\" font-size=\"9\">v</text><text x=\"78\" y=\"65\" fill=\"#94a3b8\" font-size=\"8\">t</text><line x1=\"106\" y1=\"8\" x2=\"106\" y2=\"56\" stroke=\"#94a3b8\"/><line x1=\"106\" y1=\"56\" x2=\"174\" y2=\"56\" stroke=\"#94a3b8\"/><path d=\"M106,14 Q122,52 170,55\" fill=\"none\" stroke=\"#fcd34d\" stroke-width=\"2\"/><text x=\"94\" y=\"15\" fill=\"#fcd34d\" font-size=\"9\">a</text><text x=\"168\" y=\"65\" fill=\"#94a3b8\" font-size=\"8\">t</text></svg>",
+      "<svg viewBox=\"0 0 185 68\" width=\"175\" style=\"vertical-align:middle;\"><line x1=\"18\" y1=\"8\" x2=\"18\" y2=\"56\" stroke=\"#94a3b8\"/><line x1=\"18\" y1=\"56\" x2=\"84\" y2=\"56\" stroke=\"#94a3b8\"/><path d=\"M18,14 Q34,52 80,55\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"6\" y=\"15\" fill=\"#7dd3fc\" font-size=\"9\">v</text><text x=\"78\" y=\"65\" fill=\"#94a3b8\" font-size=\"8\">t</text><line x1=\"106\" y1=\"8\" x2=\"106\" y2=\"56\" stroke=\"#94a3b8\"/><line x1=\"106\" y1=\"56\" x2=\"174\" y2=\"56\" stroke=\"#94a3b8\"/><line x1=\"106\" y1=\"28\" x2=\"170\" y2=\"28\" stroke=\"#fcd34d\" stroke-width=\"2\"/><text x=\"94\" y=\"15\" fill=\"#fcd34d\" font-size=\"9\">a</text><text x=\"168\" y=\"65\" fill=\"#94a3b8\" font-size=\"8\">t</text></svg>"
+    ],
+    "answer": 3,
+    "formula": "v(t) = v_T (1 − e^(−kt/m));  a(t) = g e^(−kt/m)",
+    "solution": "Speed increases exponentially from 0 and asymptotically approaches terminal speed v<sub>T</sub>, while net acceleration starts at g and decays exponentially to 0 ⇒ <b>Option (C)</b>."
+  },
+  {
+    "id": 33,
+    "type": "mcq",
+    "exam": "JM 2006",
+    "topic": "Terminal Velocity & Stokes' Law",
+    "text": "If the terminal speed of a sphere of gold (density = 19.5 g/cm<sup>3</sup>) is 0.2 m/s in a viscous liquid (density = 1.5 g/cm<sup>3</sup>), find the terminal speed of a sphere of silver (density = 10.5 g/cm<sup>3</sup>) of the same size in the same liquid:",
+    "options": ["0.4 m/s", "0.133 m/s", "0.1 m/s", "0.2 m/s"],
+    "answer": 3,
+    "formula": "v_T ∝ (ρ − σ)",
+    "solution": "v<sub>Ag</sub> / 0.2 = (10.5 − 1.5) / (19.5 − 1.5) = 9 / 18 = 1/2 ⇒ v<sub>Ag</sub> = <b>0.1 m/s</b> (Option C)."
+  },
+  {
+    "id": 34,
+    "type": "mcq",
+    "exam": "JM 2008",
+    "topic": "Terminal Velocity & Stokes' Law",
+    "text": "A spherical solid ball of volume V and density ρ<sub>1</sub> falls through a liquid of density ρ<sub>2</sub> (ρ<sub>2</sub> &lt; ρ<sub>1</sub>). If the liquid applies a viscous drag F<sub>viscous</sub> = −kv² (k &gt; 0), the terminal speed of the ball is:",
+    "options": ["<span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√</span><span class=\"sqrt-body\"><span class=\"frac\"><span class=\"num\">Vg(ρ₁ − ρ₂)</span><span class=\"den\">k</span></span></span></span>", "<span class=\"frac\"><span class=\"num\">Vgρ₁</span><span class=\"den\">k</span></span>", "<span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√</span><span class=\"sqrt-body\"><span class=\"frac\"><span class=\"num\">Vgρ₁</span><span class=\"den\">k</span></span></span></span>", "<span class=\"frac\"><span class=\"num\">Vg(ρ₁ − ρ₂)</span><span class=\"den\">k</span></span>"],
+    "answer": 1,
+    "formula": "Weight = Buoyancy + Drag ⇒ Vρ₁g = Vρ₂g + k v_t²",
+    "solution": "k v<sub>t</sub>² = Vg(ρ<sub>1</sub> − ρ<sub>2</sub>) ⇒ v<sub>t</sub> = <b>√[Vg(ρ<sub>1</sub> − ρ<sub>2</sub>) / k]</b> (Option A)."
+  },
+  {
+    "id": 35,
+    "type": "mcq",
+    "exam": "JM 2011",
+    "topic": "Terminal Velocity & Stokes' Law",
+    "text": "A steel ball (density ρ = 7.8 g cm<sup>−3</sup>) attains a terminal velocity of 10 cm s<sup>−1</sup> when falling in water (ρ<sub>w</sub> = 1.0 g cm<sup>−3</sup>, η<sub>w</sub> = 8.5 × 10<sup>−4</sup> Pa·s). Its terminal velocity in glycerine (ρ' = 1.2 g cm<sup>−3</sup>, η' = 13.2 Pa·s) would be nearly:",
+    "options": ["6.25 × 10<sup>−4</sup> cm s<sup>−1</sup>", "6.45 × 10<sup>−4</sup> cm s<sup>−1</sup>", "1.5 × 10<sup>−5</sup> cm s<sup>−1</sup>", "1.6 × 10<sup>−5</sup> cm s<sup>−1</sup>"],
+    "answer": 1,
+    "formula": "v_T ∝ (ρ − ρ_l) / η",
+    "solution": "v' = 10 × [(7.8 − 1.2) / (7.8 − 1.0)] × [(8.5 × 10<sup>−4</sup>) / 13.2] = 10 × (6.6 / 6.8) × (8.5 × 10<sup>−4</sup> / 13.2) = <b>6.25 × 10<sup>−4</sup> cm s<sup>−1</sup></b> (Option A)."
+  },
+  {
+    "id": 36,
+    "type": "mcq",
+    "exam": "JM 25 Apr, 2013",
+    "topic": "Terminal Velocity & Stokes' Law",
+    "text": "In an experiment, a small steel ball falls through a liquid at a constant speed of 10 cm/s. If the steel ball is pulled upward with a force equal to twice its effective weight, how fast will it move upward?",
+    "options": ["5 cm/s", "Zero", "10 cm/s", "20 cm/s"],
+    "answer": 3,
+    "formula": "Falling: F_v = W_eff = kv; Pulled up by 2W_eff: F_v' = 2W_eff − W_eff = W_eff",
+    "solution": "The net driving force upward equals 2W<sub>eff</sub> − W<sub>eff</sub> = W<sub>eff</sub>, identical in magnitude to the downward case, so steady upward speed is also <b>10 cm/s</b> (Option C)."
+  },
+  {
+    "id": 37,
+    "type": "mcq",
+    "exam": "JM 12 Apr, 2019 (II)",
+    "topic": "Terminal Velocity & Stokes' Law",
+    "text": "A solid sphere of radius R acquires a terminal velocity v<sub>1</sub> when falling through a viscous fluid. The sphere is broken into 27 identical solid spheres, each acquiring terminal velocity v<sub>2</sub> in the same fluid. The ratio v<sub>1</sub> / v<sub>2</sub> equals:",
+    "options": ["9", "1/27", "1/9", "27"],
+    "answer": 1,
+    "formula": "r = R / 27^(1/3) = R / 3;  v_T ∝ r²",
+    "solution": "v<sub>1</sub> / v<sub>2</sub> = (R / r)² = 3² = <b>9</b> (Option A)."
+  },
+  {
+    "id": 38,
+    "type": "mcq",
+    "exam": "JM 28 Jun, 2022 (II)",
+    "topic": "Terminal Velocity & Stokes' Law",
+    "text": "A water drop of radius 1 μm falls with negligible buoyancy in air (viscosity η = 1.8 × 10<sup>−5</sup> N s m<sup>−2</sup>, water density = 10<sup>6</sup> g m<sup>−3</sup> = 10<sup>3</sup> kg m<sup>−3</sup>, g = 10 m s<sup>−2</sup>). Terminal velocity of the water drop is:",
+    "options": ["145.4 × 10<sup>−6</sup> m s<sup>−1</sup>", "118.0 × 10<sup>−6</sup> m s<sup>−1</sup>", "132.6 × 10<sup>−6</sup> m s<sup>−1</sup>", "123.4 × 10<sup>−6</sup> m s<sup>−1</sup>"],
+    "answer": 4,
+    "formula": "v_T = 2 r² ρ g / (9 η)",
+    "solution": "v<sub>T</sub> = [2 × (10<sup>−6</sup>)² × 10<sup>3</sup> × 10] / (9 × 1.8 × 10<sup>−5</sup>) = (20 / 162) × 10<sup>−3</sup> ≈ <b>123.4 × 10<sup>−6</sup> m s<sup>−1</sup></b> (Option D)."
+  },
+  {
+    "id": 39,
+    "type": "num",
+    "exam": "JM 29 Jun, 2022 (II)",
+    "topic": "Terminal Velocity & Stokes' Law",
+    "text": "A small spherical ball of radius 0.1 mm and density 10<sup>4</sup> kg m<sup>−3</sup> falls freely under gravity through a distance h before entering a tank of water (density 10<sup>3</sup> kg m<sup>−3</sup>, viscosity 1.0 × 10<sup>−5</sup> N s m<sup>−2</sup>, g = 10 m s<sup>−2</sup>). If its velocity does not change after entering water, the value of h (in m) is:",
+    "answer": "20",
+    "formula": "√(2gh) = v_T = 2 r² g (ρ − σ) / (9 η)",
+    "solution": "v<sub>T</sub> = [2 × (10<sup>−4</sup>)² × 10 × (10<sup>4</sup> − 10<sup>3</sup>)] / (9 × 10<sup>−5</sup>) = 20 m/s. Since √(2gh) = 20, 20h = 400 ⇒ h = <b>20 m</b>."
+  },
+  {
+    "id": 40,
+    "type": "num",
+    "exam": "JM 29 Jul, 2022 (II)",
+    "topic": "Terminal Velocity & Stokes' Law",
+    "text": "A small ball of mass 0.3 g and density 8 g/cm<sup>3</sup> dropped in glycerine (density 1.3 g/cm<sup>3</sup>) attains constant velocity (g = 10 m/s<sup>2</sup>). If the viscous force acting on the ball is x × 10<sup>−4</sup> N, find x (nearest integer):",
+    "answer": "25",
+    "formula": "F_v = mg (1 − ρ_l / ρ_b)",
+    "solution": "F<sub>v</sub> = (0.3 × 10<sup>−3</sup> × 10) × (1 − 1.3/8) = 3 × 10<sup>−3</sup> × (6.7 / 8) = 25.125 × 10<sup>−4</sup> N ⇒ x ≈ <b>25</b>."
+  },
+  {
+    "id": 41,
+    "type": "mcq",
+    "exam": "JM 09 Apr, 2024 (II)",
+    "topic": "Terminal Velocity & Stokes' Law",
+    "text": "A spherical ball of radius 1 × 10<sup>−4</sup> m and density 10<sup>5</sup> kg/m<sup>3</sup> falls freely under gravity through a distance h before entering a tank of water (density 10<sup>3</sup> kg/m<sup>3</sup>, viscosity 9.8 × 10<sup>−6</sup> N s/m<sup>2</sup>, g = 10 m/s<sup>2</sup>). If its velocity does not change in water, then h (in m) is approximately:",
+    "options": ["2296", "2249", "2518", "2396"],
+    "answer": 3,
+    "formula": "v_T = 2 r² g (ρ − σ) / (9 η);  h = v_T² / (2g)",
+    "solution": "v<sub>T</sub> = [2 × 10<sup>−8</sup> × 10 × (10<sup>5</sup> − 10<sup>3</sup>)] / (9 × 9.8 × 10<sup>−6</sup>) = 224.5 m/s ⇒ h = (224.5)² / 20 ≈ <b>2518 m</b> (Option C)."
+  },
+  {
+    "id": 42,
+    "type": "num",
+    "exam": "JM 28 Jul, 2022 (I)",
+    "topic": "Terminal Velocity & Stokes' Law",
+    "text": "An air bubble of diameter 2 mm rises steadily through a solution of density 1750 kg m<sup>−3</sup> at the rate of 0.35 cm s<sup>−1</sup> (air density negligible, g = 10 m s<sup>−2</sup>). The coefficient of viscosity of the solution (in poise, nearest integer) is:",
+    "answer": "11",
+    "formula": "η = 2 r² ρ g / (9 v);  1 Pa·s = 10 poise",
+    "solution": "With r = 10<sup>−3</sup> m and v = 3.5 × 10<sup>−3</sup> m/s: η = [2 × 10<sup>−6</sup> × 1750 × 10] / (9 × 3.5 × 10<sup>−3</sup>) = 1.11 Pa·s = 11.1 poise ≈ <b>11</b>."
+  }
+];
+
+// ==================== STATE & STORAGE ====================
+const STORAGE_KEY = "kpp49_fluids_v1";
+const MISTAKE_KEY = "kpp49_fluids_mistakes_v1";
+
+let state = {
+  started: false,
+  submitted: false,
+  currentIdx: 0,
+  stopwatch: false,
+  numNeg: 0,
+  totalDurationSec: 60 * 60,
+  elapsedSec: 0,
+  fontSize: 16,
+  statuses: QUESTIONS.map(() => "not-visited"),
+  responses: QUESTIONS.map(() => null),
+  times: QUESTIONS.map(() => 0)
+};
+
+let timerInterval = null;
+let currentFilter = "all";
+let mistakeTags = JSON.parse(localStorage.getItem(MISTAKE_KEY) || "{}");
+
+(function init() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.started && !parsed.submitted) {
+        document.getElementById("btn-resume").classList.remove("hidden");
+        document.getElementById("btn-reset-save").classList.remove("hidden");
+      }
+    } catch (e) {}
+  }
+})();
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function clearSavedSession() {
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById("btn-resume").classList.add("hidden");
+  document.getElementById("btn-reset-save").classList.add("hidden");
+}
+
+function formatTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+function startTest(resume) {
+  if (resume) {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved) state = saved;
+  } else {
+    const mins = parseInt(document.getElementById("cfg-time").value, 10) || 60;
+    state = {
+      started: true,
+      submitted: false,
+      currentIdx: 0,
+      stopwatch: document.getElementById("cfg-stopwatch").checked,
+      numNeg: parseInt(document.getElementById("cfg-num-neg").value, 10) || 0,
+      totalDurationSec: mins * 60,
+      elapsedSec: 0,
+      fontSize: 16,
+      statuses: QUESTIONS.map(() => "not-visited"),
+      responses: QUESTIONS.map(() => null),
+      times: QUESTIONS.map(() => 0)
+    };
+    state.statuses[0] = "not-answered";
+    saveState();
+  }
+
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("test-screen").classList.remove("hidden");
+  document.getElementById("timer-label").textContent = state.stopwatch ? "Elapsed" : "Time Left";
+  document.documentElement.style.setProperty("--q-font-size", state.fontSize + "px");
+
+  if (window.innerWidth <= 860) {
+    document.getElementById("palette-pane").classList.add("collapsed");
+    document.getElementById("palette-backdrop").classList.remove("show");
+  } else {
+    document.getElementById("palette-pane").classList.remove("collapsed");
+    document.getElementById("palette-backdrop").classList.remove("show");
+  }
+
+  buildPalette();
+  renderQuestion();
+  startClock();
+}
+
+function startClock() {
+  if (timerInterval) clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    if (state.submitted) return;
+    state.elapsedSec++;
+    state.times[state.currentIdx]++;
+    updateTimerDisplay();
+    if (state.elapsedSec % 3 === 0) saveState();
+    if (!state.stopwatch && state.elapsedSec >= state.totalDurationSec) {
+      clearInterval(timerInterval);
+      finalizeTest();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mainEl = document.getElementById("main-timer");
+  const box = document.getElementById("timer-box");
+  if (state.stopwatch) {
+    mainEl.textContent = formatTime(state.elapsedSec);
+    box.classList.remove("low-time");
+  } else {
+    const left = Math.max(0, state.totalDurationSec - state.elapsedSec);
+    mainEl.textContent = formatTime(left);
+    if (left <= 180) box.classList.add("low-time");
+    else box.classList.remove("low-time");
+  }
+  document.getElementById("q-time-lbl").textContent = "⏱ " + formatTime(state.times[state.currentIdx]);
+}
+
+function buildPalette() {
+  const grid = document.getElementById("palette-grid");
+  grid.innerHTML = "";
+  QUESTIONS.forEach((q, i) => {
+    const btn = document.createElement("button");
+    btn.className = `nta-btn st-${state.statuses[i]}` + (i === state.currentIdx ? " current-q" : "");
+    btn.textContent = q.id;
+    btn.title = `Q${q.id} (${q.type === "mcq" ? "MCQ" : "Numerical"})`;
+    btn.onclick = () => jumpTo(i);
+    grid.appendChild(btn);
+  });
+  updatePaletteCounts();
+}
+
+function updatePaletteCounts() {
+  let ans = 0, notAns = 0, notVis = 0, marked = 0, ansMarked = 0;
+  state.statuses.forEach(s => {
+    if (s === "answered") ans++;
+    else if (s === "not-answered") notAns++;
+    else if (s === "not-visited") notVis++;
+    else if (s === "marked") marked++;
+    else if (s === "ans-marked") ansMarked++;
+  });
+  document.getElementById("cnt-ans").textContent = ans;
+  document.getElementById("cnt-not-ans").textContent = notAns;
+  document.getElementById("cnt-not-vis").textContent = notVis;
+  document.getElementById("cnt-marked").textContent = marked;
+  document.getElementById("cnt-ans-marked").textContent = ansMarked;
+}
+
+function renderQuestion() {
+  const idx = state.currentIdx;
+  const q = QUESTIONS[idx];
+  if (state.statuses[idx] === "not-visited") {
+    state.statuses[idx] = "not-answered";
+  }
+
+  document.getElementById("q-number-lbl").textContent = `Question ${q.id} of ${QUESTIONS.length}`;
+  document.getElementById("q-type-badge").textContent = q.type === "mcq" ? "Single Choice MCQ" : "Numerical Input";
+  document.getElementById("q-topic-badge").textContent = q.topic;
+  document.getElementById("q-marks-lbl").textContent = q.type === "mcq"
+    ? "Marks: +4 / −1"
+    : `Marks: +4 / ${state.numNeg === -1 ? "−1" : "0"}`;
+  document.getElementById("q-time-lbl").textContent = "⏱ " + formatTime(state.times[idx]);
+
+  const examTag = q.exam ? `<span class="q-exam-tag">${q.exam}</span>` : "";
+  document.getElementById("q-text").innerHTML = q.text + examTag;
+
+  const diagEl = document.getElementById("q-diagram");
+  if (q.svg) {
+    diagEl.innerHTML = q.svg;
+    diagEl.classList.remove("hidden");
+  } else {
+    diagEl.innerHTML = "";
+    diagEl.classList.add("hidden");
+  }
+
+  const inter = document.getElementById("q-interaction");
+  inter.innerHTML = "";
+
+  if (q.type === "mcq") {
+    const list = document.createElement("div");
+    list.className = "options-list";
+    const letters = ["A", "B", "C", "D"];
+    q.options.forEach((opt, oi) => {
+      const optNum = oi + 1;
+      const isSel = state.responses[idx] === optNum;
+      const card = document.createElement("div");
+      card.className = "opt-card" + (isSel ? " selected" : "");
+      card.onclick = () => selectOption(optNum);
+      card.innerHTML = `<div class="opt-radio">${letters[oi]}</div><div>${opt}</div>`;
+      list.appendChild(card);
+    });
+    inter.appendChild(list);
+  } else {
+    const curVal = state.responses[idx] !== null ? state.responses[idx] : "";
+    inter.innerHTML = `
+      <div class="num-wrap">
+        <div class="num-label">Type your numerical answer (or use keypad):</div>
+        <input type="text" id="num-input" class="num-input" value="${curVal}" placeholder="Enter value..." autocomplete="off">
+        <div class="keypad">
+          <button class="kp-btn" onclick="kpPress('7')">7</button>
+          <button class="kp-btn" onclick="kpPress('8')">8</button>
+          <button class="kp-btn" onclick="kpPress('9')">9</button>
+          <button class="kp-btn" onclick="kpPress('4')">4</button>
+          <button class="kp-btn" onclick="kpPress('5')">5</button>
+          <button class="kp-btn" onclick="kpPress('6')">6</button>
+          <button class="kp-btn" onclick="kpPress('1')">1</button>
+          <button class="kp-btn" onclick="kpPress('2')">2</button>
+          <button class="kp-btn" onclick="kpPress('3')">3</button>
+          <button class="kp-btn" onclick="kpPress('-')">−</button>
+          <button class="kp-btn" onclick="kpPress('0')">0</button>
+          <button class="kp-btn" onclick="kpPress('.')">.</button>
+          <button class="kp-btn kp-act" onclick="kpBack()" style="grid-column: span 2;">⌫ Backspace</button>
+          <button class="kp-btn kp-clear" onclick="kpClear()">Clear</button>
+        </div>
+      </div>
+    `;
+    const inp = document.getElementById("num-input");
+    inp.addEventListener("input", () => {
+      const cleaned = inp.value.replace(/[^0-9.\-]/g, "");
+      inp.value = cleaned;
+      state.responses[idx] = cleaned === "" ? null : cleaned;
+      saveState();
+    });
+  }
+
+  document.getElementById("q-scroll-area").scrollTop = 0;
+  buildPalette();
+  saveState();
+}
+
+function selectOption(optNum) {
+  state.responses[state.currentIdx] = optNum;
+  renderQuestion();
+}
+
+function kpPress(ch) {
+  const inp = document.getElementById("num-input");
+  if (!inp) return;
+  if (ch === "." && inp.value.includes(".")) return;
+  if (ch === "-" && inp.value.length > 0) return;
+  inp.value += ch;
+  state.responses[state.currentIdx] = inp.value;
+  saveState();
+}
+function kpBack() {
+  const inp = document.getElementById("num-input");
+  if (!inp) return;
+  inp.value = inp.value.slice(0, -1);
+  state.responses[state.currentIdx] = inp.value === "" ? null : inp.value;
+  saveState();
+}
+function kpClear() {
+  const inp = document.getElementById("num-input");
+  if (!inp) return;
+  inp.value = "";
+  state.responses[state.currentIdx] = null;
+  saveState();
+}
+
+function hasResponse(idx) {
+  const r = state.responses[idx];
+  return r !== null && String(r).trim() !== "";
+}
+
+function saveAndNext() {
+  const i = state.currentIdx;
+  state.statuses[i] = hasResponse(i) ? "answered" : "not-answered";
+  if (i < QUESTIONS.length - 1) state.currentIdx++;
+  renderQuestion();
+}
+
+function saveAndMark() {
+  const i = state.currentIdx;
+  state.statuses[i] = hasResponse(i) ? "ans-marked" : "marked";
+  if (i < QUESTIONS.length - 1) state.currentIdx++;
+  renderQuestion();
+}
+
+function markAndNext() {
+  const i = state.currentIdx;
+  state.statuses[i] = hasResponse(i) ? "ans-marked" : "marked";
+  if (i < QUESTIONS.length - 1) state.currentIdx++;
+  renderQuestion();
+}
+
+function clearResponse() {
+  const i = state.currentIdx;
+  state.responses[i] = null;
+  state.statuses[i] = "not-answered";
+  renderQuestion();
+}
+
+function goPrev() {
+  if (state.currentIdx > 0) {
+    state.currentIdx--;
+    renderQuestion();
+  }
+}
+
+function jumpTo(idx) {
+  state.currentIdx = idx;
+  renderQuestion();
+  if (window.innerWidth <= 860) closePalette();
+}
+
+function changeFont(delta) {
+  state.fontSize = Math.min(22, Math.max(13, state.fontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", state.fontSize + "px");
+}
+
+function togglePalette() {
+  const pane = document.getElementById("palette-pane");
+  const bd = document.getElementById("palette-backdrop");
+  const isNowCollapsed = pane.classList.toggle("collapsed");
+  if (window.innerWidth <= 860) {
+    if (!isNowCollapsed) bd.classList.add("show");
+    else bd.classList.remove("show");
+  } else {
+    bd.classList.remove("show");
+  }
+}
+
+function closePalette() {
+  document.getElementById("palette-pane").classList.add("collapsed");
+  document.getElementById("palette-backdrop").classList.remove("show");
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!state.started || state.submitted) return;
+  if (!document.getElementById("submit-modal").classList.contains("hidden")) return;
+  const q = QUESTIONS[state.currentIdx];
+  const activeTag = document.activeElement.tagName;
+  if (q.type === "mcq" && ["1", "2", "3", "4"].includes(e.key)) {
+    selectOption(parseInt(e.key, 10));
+  } else if (e.key === "Enter" && activeTag !== "BUTTON") {
+    e.preventDefault();
+    saveAndNext();
+  } else if ((e.key === "m" || e.key === "M") && activeTag !== "INPUT") {
+    markAndNext();
+  }
+});
+
+function openSubmitModal() {
+  let ans = 0, notAns = 0, marked = 0, notVis = 0;
+  state.statuses.forEach(s => {
+    if (s === "answered" || s === "ans-marked") ans++;
+    else if (s === "marked") marked++;
+    else if (s === "not-answered") notAns++;
+    else notVis++;
+  });
+  document.getElementById("m-total").textContent = QUESTIONS.length;
+  document.getElementById("m-ans").textContent = ans;
+  document.getElementById("m-not-ans").textContent = notAns;
+  document.getElementById("m-marked").textContent = marked;
+  document.getElementById("m-not-vis").textContent = notVis;
+  document.getElementById("submit-modal").classList.remove("hidden");
+}
+
+function closeSubmitModal() {
+  document.getElementById("submit-modal").classList.add("hidden");
+}
+
+function isCorrectResponse(q, resp) {
+  if (resp === null || String(resp).trim() === "") return false;
+  if (q.type === "mcq") return Number(resp) === q.answer;
+  const userNum = parseFloat(String(resp).trim());
+  const trueNum = parseFloat(q.answer);
+  if (isNaN(userNum)) return false;
+  return Math.abs(userNum - trueNum) < 0.05;
+}
+
+function finalizeTest() {
+  closeSubmitModal();
+  if (timerInterval) clearInterval(timerInterval);
+  state.submitted = true;
+  localStorage.removeItem(STORAGE_KEY);
+
+  document.getElementById("test-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+  renderDashboard();
+}
+
+function retakeTest() {
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("start-screen").classList.remove("hidden");
+  clearSavedSession();
+}
+
+function renderDashboard() {
+  const FAST_LIMIT = 90;
+  let score = 0, correct = 0, wrong = 0, unattempted = 0;
+  const maxMarks = QUESTIONS.length * 4;
+
+  const evals = QUESTIONS.map((q, i) => {
+    const resp = state.responses[i];
+    const attempted = hasResponse(i);
+    const ok = attempted && isCorrectResponse(q, resp);
+    let marks = 0;
+    if (attempted) {
+      if (ok) { marks = 4; correct++; }
+      else { marks = q.type === "mcq" ? -1 : state.numNeg; wrong++; }
+    } else {
+      unattempted++;
+    }
+    score += marks;
+    const t = state.times[i];
+    let quad = "unattempted";
+    if (attempted) {
+      if (ok && t <= FAST_LIMIT) quad = "fc";
+      else if (ok && t > FAST_LIMIT) quad = "sc";
+      else if (!ok && t <= FAST_LIMIT) quad = "fw";
+      else quad = "sw";
+    }
+    return { q, i, resp, attempted, ok, marks, t, quad, marked: state.statuses[i] === "marked" || state.statuses[i] === "ans-marked" };
+  });
+
+  const attemptedTotal = correct + wrong;
+  const accuracy = attemptedTotal > 0 ? Math.round((correct / attemptedTotal) * 100) : 0;
+  const pct = Math.round((score / maxMarks) * 100);
+  const avgTime = Math.round(state.elapsedSec / QUESTIONS.length);
+
+  document.getElementById("score-grid").innerHTML = `
+    <div class="score-card"><div class="sc-lbl">Total Score</div><div class="sc-val" style="color:var(--accent);">${score} / ${maxMarks}</div><div class="sc-sub">${pct}% of max marks</div></div>
+    <div class="score-card"><div class="sc-lbl">Accuracy</div><div class="sc-val" style="color:${accuracy >= 75 ? 'var(--green)' : accuracy >= 50 ? 'var(--amber)' : 'var(--red)'};">${accuracy}%</div><div class="sc-sub">${correct} correct out of ${attemptedTotal} attempted</div></div>
+    <div class="score-card"><div class="sc-lbl">Correct / Wrong / Skip</div><div class="sc-val"><span style="color:var(--green);">${correct}</span> / <span style="color:var(--red);">${wrong}</span> / <span style="color:var(--text-muted);">${unattempted}</span></div><div class="sc-sub">Total 42 questions</div></div>
+    <div class="score-card"><div class="sc-lbl">Total Time Taken</div><div class="sc-val">${formatTime(state.elapsedSec)}</div><div class="sc-sub">Avg ${avgTime}s per question</div></div>
+  `;
+
+  const quads = { fc: [], sc: [], fw: [], sw: [] };
+  evals.forEach(e => { if (quads[e.quad]) quads[e.quad].push(e); });
+
+  const makeChips = arr => arr.length === 0
+    ? `<span style="font-size:12px; color:var(--text-muted);">None</span>`
+    : arr.map(e => `<button class="q-chip" onclick="jumpToReview(${e.q.id})">Q${e.q.id} (${e.t}s)</button>`).join("");
+
+  document.getElementById("quad-grid").innerHTML = `
+    <div class="quad-box q-fc">
+      <div class="quad-title">⚡ Fast &amp; Correct (${quads.fc.length})</div>
+      <div class="quad-desc">Strong concepts + exam speed. Keep it locked!</div>
+      <div class="q-chips">${makeChips(quads.fc)}</div>
+    </div>
+    <div class="quad-box q-sc">
+      <div class="quad-title">🐢 Slow &amp; Correct (${quads.sc.length})</div>
+      <div class="quad-desc">Concept clear, but took &gt;90s. Build calculation speed.</div>
+      <div class="q-chips">${makeChips(quads.sc)}</div>
+    </div>
+    <div class="quad-box q-fw">
+      <div class="quad-title">⚠️ Fast &amp; Wrong (${quads.fw.length})</div>
+      <div class="quad-desc">Silly mistakes, unit errors, or impulsive guessing.</div>
+      <div class="q-chips">${makeChips(quads.fw)}</div>
+    </div>
+    <div class="quad-box q-sw">
+      <div class="quad-title">🔥 Slow &amp; Wrong (${quads.sw.length})</div>
+      <div class="quad-desc">Ego traps / concept gaps. Highest rank-killer bucket.</div>
+      <div class="q-chips">${makeChips(quads.sw)}</div>
+    </div>
+  `;
+
+  const topics = {};
+  evals.forEach(e => {
+    const t = e.q.topic;
+    if (!topics[t]) topics[t] = { total: 0, correct: 0, wrong: 0, time: 0 };
+    topics[t].total++;
+    topics[t].time += e.t;
+    if (e.ok) topics[t].correct++;
+    else if (e.attempted) topics[t].wrong++;
+  });
+
+  const topicArr = Object.entries(topics).map(([name, d]) => ({
+    name,
+    ...d,
+    acc: Math.round((d.correct / d.total) * 100),
+    avgT: Math.round(d.time / d.total)
+  })).sort((a, b) => a.acc - b.acc);
+
+  document.getElementById("topic-table").innerHTML = `
+    <thead>
+      <tr><th>Sub-Topic</th><th>Questions</th><th>Correct</th><th>Wrong</th><th>Avg Time</th><th>Mastery</th></tr>
+    </thead>
+    <tbody>
+      ${topicArr.map(t => {
+        const col = t.acc >= 75 ? "var(--green)" : t.acc >= 45 ? "var(--amber)" : "var(--red)";
+        return `<tr>
+          <td><b>${t.name}</b></td>
+          <td>${t.total}</td>
+          <td style="color:var(--green);">${t.correct}</td>
+          <td style="color:var(--red);">${t.wrong}</td>
+          <td>${t.avgT}s</td>
+          <td><span class="bar-track"><span class="bar-fill" style="width:${t.acc}%; background:${col};"></span></span><b>${t.acc}%</b></td>
+        </tr>`;
+      }).join("")}
+    </tbody>
+  `;
+
+  const strongTopics = topicArr.filter(t => t.acc >= 70);
+  const weakTopics = topicArr.filter(t => t.acc < 60);
+
+  document.getElementById("sw-grid").innerHTML = `
+    <div class="sw-card">
+      <h3 style="color:var(--green);">✅ Strong Concepts</h3>
+      <ul>${strongTopics.length ? strongTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% mastery (${t.correct}/${t.total})</li>`).join("") : "<li>No topic crossed 70% yet — revise Surface Energy, Excess Pressure (2T/R vs 4T/R), Capillarity &amp; Stokes' Law notes and re-attempt.</li>"}</ul>
+    </div>
+    <div class="sw-card">
+      <h3 style="color:var(--red);">🎯 Weak Points to Fix First</h3>
+      <ul>${weakTopics.length ? weakTopics.map(t => `<li><b>${t.name}</b> — ${t.acc}% (${t.correct}/${t.total}, avg ${t.avgT}s)</li>`).join("") : "<li>Solid all-round performance across all Surface Tension &amp; Viscosity sub-topics!</li>"}</ul>
+    </div>
+  `;
+
+  const tips = [];
+  if (weakTopics.length > 0) {
+    tips.push(`<b>Priority Revision:</b> Focus first on <b>${weakTopics.slice(0, 2).map(t => t.name).join(" &amp; ")}</b>. Re-solve the wrong/skipped questions in these topics without looking at the solution.`);
+  }
+  if (quads.fw.length >= 2) {
+    tips.push(`<b>Cut Silly / Unit Errors (${quads.fw.length} Fast &amp; Wrong):</b> In Surface Tension &amp; Viscosity, most fast mistakes come from mixing soap bubbles (2 free surfaces: 4T/R, 8πR²T) with liquid drops/air bubbles inside liquids (1 surface: 2T/R, 4πR²T), or forgetting 1 Pa·s = 10 poise and 1 N/m = 1000 dyn/cm.`);
+  }
+  if (quads.sw.length >= 1) {
+    tips.push(`<b>Avoid Ego Traps (${quads.sw.length} Slow &amp; Wrong):</b> You spent &gt;90s on Q${quads.sw.map(e => e.q.id).join(", Q")} and still lost marks. In real NEET/JEE, mark and skip if no clean equation forms within 60 seconds.`);
+  }
+  if (quads.sc.length >= 2) {
+    tips.push(`<b>Speed Upgrade (${quads.sc.length} Slow &amp; Correct):</b> Your concepts are right — keep direct scaling ratios handy (ΔE ∝ (n^(1/3) − 1) for splitting drops, V ∝ (1/ΔP)³ for bubbles, and v_T ∝ r²(ρ − σ)/η for Stokes' law) to save 20–30s per question.`);
+  }
+  if (unattempted >= 5) {
+    tips.push(`<b>Attempt Rate:</b> You skipped ${unattempted} questions. Do a rapid Round 1 of direct conceptual &amp; ratio MCQs (Q1, Q6–Q8, Q15, Q23–Q24, Q26–Q31, Q37) to bank easy marks first.`);
+  }
+  if (tips.length === 0) {
+    tips.push(`<b>Top-Tier Fluids Execution:</b> High accuracy with controlled timing across Surface Tension, Capillarity &amp; Terminal Velocity. Re-attempt this KPP next week to lock in top-rank speed.`);
+  }
+  document.getElementById("guidance-list").innerHTML = tips.map(t => `<li class="guidance-item">${t}</li>`).join("");
+
+  window._evals = evals;
+  renderFilterBar();
+  renderReviewList();
+}
+
+function renderFilterBar() {
+  const evals = window._evals;
+  const counts = {
+    all: evals.length,
+    wrong: evals.filter(e => e.attempted && !e.ok).length,
+    unattempted: evals.filter(e => !e.attempted).length,
+    correct: evals.filter(e => e.ok).length,
+    marked: evals.filter(e => e.marked).length,
+    traps: evals.filter(e => e.t > 90).length
+  };
+  const tabs = [
+    ["all", `All (${counts.all})`],
+    ["wrong", `Wrong (${counts.wrong})`],
+    ["unattempted", `Unattempted (${counts.unattempted})`],
+    ["correct", `Correct (${counts.correct})`],
+    ["marked", `Marked (${counts.marked})`],
+    ["traps", `Time Traps >90s (${counts.traps})`]
+  ];
+  document.getElementById("filter-bar").innerHTML = tabs.map(([k, lbl]) =>
+    `<button class="filter-btn ${currentFilter === k ? "active" : ""}" onclick="setFilter('${k}')">${lbl}</button>`
+  ).join("");
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  renderFilterBar();
+  renderReviewList();
+}
+
+function jumpToReview(qId) {
+  currentFilter = "all";
+  renderFilterBar();
+  renderReviewList();
+  const el = document.getElementById("rev-q-" + qId);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function toggleMistakeTag(qId, tag) {
+  if (mistakeTags[qId] === tag) delete mistakeTags[qId];
+  else mistakeTags[qId] = tag;
+  localStorage.setItem(MISTAKE_KEY, JSON.stringify(mistakeTags));
+  renderReviewList();
+}
+
+function renderReviewList() {
+  const letters = ["", "A", "B", "C", "D"];
+  let list = window._evals;
+  if (currentFilter === "wrong") list = list.filter(e => e.attempted && !e.ok);
+  else if (currentFilter === "unattempted") list = list.filter(e => !e.attempted);
+  else if (currentFilter === "correct") list = list.filter(e => e.ok);
+  else if (currentFilter === "marked") list = list.filter(e => e.marked);
+  else if (currentFilter === "traps") list = list.filter(e => e.t > 90);
+
+  if (list.length === 0) {
+    document.getElementById("review-list").innerHTML = `<div style="color:var(--text-muted); padding:16px;">No questions in this filter.</div>`;
+    return;
+  }
+
+  const mOptions = ["Silly Error", "Concept Gap", "Formula Forgot", "Calculation / Unit"];
+
+  document.getElementById("review-list").innerHTML = list.map(e => {
+    const q = e.q;
+    const statusBadge = !e.attempted
+      ? `<span class="badge badge-amber">Unattempted (0)</span>`
+      : e.ok
+        ? `<span class="badge badge-green">Correct (+4)</span>`
+        : `<span class="badge badge-red">Wrong (${e.marks})</span>`;
+
+    const userAnsText = !e.attempted
+      ? `<span style="color:var(--text-muted);">Not Attempted</span>`
+      : q.type === "mcq"
+        ? `Option ${letters[e.resp]} (${q.options[e.resp - 1]})`
+        : `<b>${e.resp}</b>`;
+
+    const corrAnsText = q.type === "mcq"
+      ? `Option ${letters[q.answer]} (${q.options[q.answer - 1]})`
+      : `<b>${q.answer}</b>`;
+
+    const curTag = mistakeTags[q.id] || "";
+
+    return `
+      <div class="rev-card" id="rev-q-${q.id}">
+        <div class="rev-top">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <b style="font-size:16px; color:var(--text-bright);">Q${q.id}.</b>
+            ${statusBadge}
+            <span class="badge badge-purple">${q.topic}</span>
+            ${q.exam ? `<span class="badge badge-blue">${q.exam}</span>` : ""}
+          </div>
+          <span style="font-size:13px; color:var(--accent); font-weight:700;">⏱ Time: ${e.t}s</span>
+        </div>
+
+        <div class="q-text" style="margin-bottom:10px; font-size:15px;">${q.text}</div>
+        ${q.svg ? `<div class="q-diagram">${q.svg}</div>` : ""}
+
+        <div class="rev-ans-row">
+          <div><span style="color:var(--text-muted);">Your Answer:</span> ${userAnsText}</div>
+          <div><span style="color:var(--text-muted);">Correct Answer:</span> <span style="color:var(--green);">${corrAnsText}</span></div>
+        </div>
+
+        <div class="sol-box">
+          <div class="formula-pill">Key Concept: ${q.formula}</div>
+          <div>${q.solution}</div>
+        </div>
+
+        <div class="mistake-row">
+          <span>Tag Mistake:</span>
+          ${mOptions.map(m => `<button class="mtag-btn ${curTag === m ? "active" : ""}" onclick="toggleMistakeTag(${q.id}, '${m}')">${m}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+</script>
+<script data-goatcounter="https://likhith.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="tracker.js"></script>
+</body>
+</html>
