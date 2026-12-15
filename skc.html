@@ -1,46 +1,121 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SKC Question Bank — Saleem Sir Physics Practice Hub</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SKC Question Bank — Physics Practice Hub</title>
 <style>
-:root{--bg:#050a14;--panel:#0f172a;--card:#1e293b;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#a855f7;--cyan:#38bdf8;--green:#22c55e}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;background-image:radial-gradient(ellipse 65% 40% at 20% 0%,rgba(139,92,246,0.2),transparent 60%),radial-gradient(ellipse 55% 40% at 85% 0%,rgba(14,165,233,0.16),transparent 60%)}
-.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
-.hero{background:rgba(15,23,42,0.88);border:1px solid var(--border);border-radius:18px;padding:24px 26px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
-.hero h1{font-size:24px;font-weight:900;color:#fff;margin-bottom:4px}.hero p{font-size:13.5px;color:var(--muted)}
-.stat-row{display:flex;gap:10px;flex-wrap:wrap}.stat-pill{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;text-align:center}.stat-pill b{display:block;font-size:20px;color:var(--cyan)}.stat-pill span{font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700}
-.search-bar{width:100%;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--border);color:#fff;font-size:14px;margin-bottom:20px;outline:none}.search-bar:focus{border-color:var(--accent)}
-.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
-.ch-card{background:rgba(15,23,42,0.9);border:1px solid var(--border);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;transition:transform .16s,border-color .16s}.ch-card:hover{transform:translateY(-2px);border-color:var(--accent)}
-.ch-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.ch-num{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(168,85,247,0.18);color:#e9d5ff;border:1px solid rgba(168,85,247,0.4)}
-.ch-qcnt{font-size:12px;font-weight:800;color:#4ade80}.ch-title{font-size:17px;font-weight:800;color:#fff}
-.sec-pills{display:flex;flex-wrap:wrap;gap:6px}.sec-pill{font-size:11px;padding:3px 8px;border-radius:7px;background:#1e293b;color:#cbd5e1;border:1px solid #334155}
-.ch-btn{margin-top:auto;text-decoration:none;text-align:center;padding:11px 14px;border-radius:10px;background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;font-size:13.5px;font-weight:800}
-</style></head><body>
-<!-- BMD_HUB_SWITCHER_START -->
-<div id="bmd-hub-switcher" style="position:sticky;top:0;z-index:900;background:rgba(5,10,20,0.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(148,163,184,0.18);padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:system-ui,-apple-system,sans-serif;">
-  <a href="index.html" style="text-decoration:none;padding:8px 18px;border-radius:999px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:6px;transition:all .15s;background:rgba(30,41,59,0.85);color:#cbd5e1;border:1px solid rgba(148,163,184,0.25);">📘 KPP Portal</a>
-  <a href="skc.html" style="text-decoration:none;padding:8px 18px;border-radius:999px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:6px;transition:all .15s;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border:1px solid rgba(192,132,252,0.65);box-shadow:0 4px 14px rgba(139,92,246,0.35);">📚 SKC Question Bank</a>
-</div>
-<!-- BMD_HUB_SWITCHER_END -->
+  :root {
+    --bg: #070b14; --panel: #0f172a; --panel2: #131c31; --border: #24324d;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --accent2: #818cf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: radial-gradient(circle at top left, #101b38, #070b14 55%); color: var(--text); min-height: 100vh; padding: 18px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: rgba(15,23,42,0.88); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 18px; }
+  .switcher { display: inline-flex; gap: 6px; background: #070b14; padding: 5px; border-radius: 11px; border: 1px solid var(--border); }
+  .sw-btn { text-decoration: none; padding: 8px 15px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; color: var(--muted); transition: 0.2s; }
+  .sw-btn:hover { color: #fff; }
+  .sw-btn.active { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; }
+  .hero { background: linear-gradient(135deg, #0f172a, #172554); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 18px; }
+  .hero h1 { font-size: 1.6rem; color: #fff; margin-bottom: 6px; }
+  .hero p { color: var(--muted); font-size: 0.92rem; max-width: 720px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .stat { background: rgba(7,11,20,0.65); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .stat .lbl { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .stat .val { font-size: 1.35rem; font-weight: 800; color: #fff; margin-top: 2px; }
+  .search-input { width: 100%; padding: 12px 15px; border-radius: 11px; border: 1px solid var(--border); background: var(--panel); color: #fff; font-size: 0.92rem; margin-bottom: 16px; }
+  .ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  .ch-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.15s, border-color 0.2s; }
+  .ch-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .ch-badge { display: inline-block; padding: 4px 10px; border-radius: 7px; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #38bdf8; font-size: 0.75rem; font-weight: 800; }
+  .ch-title { font-size: 1.12rem; font-weight: 800; color: #fff; margin-top: 8px; }
+  .ch-meta { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+  .sec-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .sec-chip { font-size: 0.72rem; color: #cbd5e1; background: #131c31; border: 1px solid #24324d; padding: 3px 8px; border-radius: 999px; }
+  .open-btn { display: inline-flex; justify-content: center; align-items: center; text-decoration: none; padding: 11px 16px; border-radius: 10px; background: linear-gradient(135deg, #0ea5e9, #4f46e5); color: #fff; font-weight: 700; font-size: 0.9rem; }
+  footer { text-align: center; color: #64748b; font-size: 0.8rem; margin-top: 28px; padding-bottom: 12px; }
+</style>
+</head>
+<body>
 <div class="wrap">
-  <div class="hero">
-    <div><span style="display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(168,85,247,0.18);color:#e9d5ff;border:1px solid rgba(168,85,247,0.4);margin-bottom:8px;">SALEEM SIR NEW BOOK • ZERO-ERROR CBT PRACTICE</span><h1>📚 SKC Question Bank</h1><p>Full 250-question chapter banks split into Easy, Garam Sawal, NEET PYQs, 1-Hr Test, Rank Booster &amp; JEE Adv PYQs.</p></div>
-    <div class="stat-row"><div class="stat-pill"><b id="st-ch">0</b><span>Chapters</span></div><div class="stat-pill"><b id="st-qs">0</b><span>Total Qs</span></div></div>
+  <div class="topbar">
+    <div class="switcher">
+      <a class="sw-btn" href="index.html">📘 KPP Portal</a>
+      <a class="sw-btn active" href="skc.html">📚 SKC Question Bank</a>
+    </div>
+    <div id="skcVaultSlot" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
   </div>
-  <input type="text" id="skc-search" class="search-bar" placeholder="Search chapter name or number (e.g. Simple Harmonic Motion, 13)..." oninput="renderChapters()">
-  <div class="ch-grid" id="skc-grid"></div>
+
+  <div class="hero">
+    <div style="font-size:0.78rem;font-weight:700;color:#38bdf8;letter-spacing:0.06em;margin-bottom:6px;">SALEEM SIR'S QUESTION BANK • NTA CBT MODE</div>
+    <h1>SKC Question Bank</h1>
+    <p>Chapter-wise high-volume practice (~250 questions per chapter) divided into the exact book sections with +4 / −1 marking, NTA Question Palette, Pen Tags, Rough Scratchpad, and step-by-step solutions.</p>
+    <div class="stats">
+      <div class="stat"><div class="lbl">Published Chapters</div><div class="val" id="statCh">1</div></div>
+      <div class="stat"><div class="lbl">Total Questions</div><div class="val" id="statQ">249</div></div>
+      <div class="stat"><div class="lbl">Zero-Error Audited</div><div class="val" style="color:#4ade80;">100%</div></div>
+    </div>
+  </div>
+
+  <input type="text" class="search-input" id="searchInput" placeholder="Search chapter number or topic (e.g. 13, Simple Harmonic Motion)..." />
+  <div class="ch-grid" id="chGrid"></div>
+  <footer>by likhith</footer>
 </div>
+
 <script>
-const SKC_CHAPTERS = [];
-function renderChapters(){
-  const q=(document.getElementById("skc-search").value||"").trim().toLowerCase();
-  const list=SKC_CHAPTERS.filter(c=>!q||String(c.chapterNo).includes(q)||c.title.toLowerCase().includes(q));
-  document.getElementById("st-ch").textContent=SKC_CHAPTERS.length;
-  document.getElementById("st-qs").textContent=SKC_CHAPTERS.reduce((s,c)=>s+(c.totalQuestions||0),0).toLocaleString();
-  const g=document.getElementById("skc-grid");
-  if(!list.length){g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:42px;background:#0f172a;border:1px dashed #334155;border-radius:16px;color:#94a3b8;">No SKC chapters published yet. Upload your first verified chapter JSON from the publisher!</div>`;return;}
-  g.innerHTML=list.map(c=>`<div class="ch-card"><div class="ch-top"><span class="ch-num">CH ${String(c.chapterNo).padStart(2,"0")}</span><span class="ch-qcnt">${c.totalQuestions} Questions</span></div><div class="ch-title">${c.title}</div><div class="sec-pills">${(c.sections||[]).map(s=>`<span class="sec-pill">${s.short}: ${s.count}</span>`).join("")}</div><a class="ch-btn" href="skc_player.html?file=${encodeURIComponent(c.file)}">Open Chapter Bank →</a></div>`).join("");
+const FALLBACK_CHAPTERS = [
+  {
+    chapterNo: 13,
+    chapterTitle: "Simple Harmonic Motion",
+    file: "skc_ch13.json",
+    sections: 6,
+    questions: 249,
+    sectionNames: [
+      "Easy Questions (60)", "NEET Garam Sawal (50)", "NEET PYQs (52)",
+      "1-Hour Full Test (45)", "Improve Your Rank (20)", "JEE Adv PYQs (22)"
+    ]
+  }
+];
+
+let chapters = FALLBACK_CHAPTERS;
+
+function renderChapters(q) {
+  const term = (q || "").trim().toLowerCase();
+  const list = chapters.filter(c => {
+    if (!term) return true;
+    return String(c.chapterNo).includes(term) || (c.chapterTitle || "").toLowerCase().includes(term);
+  }).sort((a, b) => Number(a.chapterNo) - Number(b.chapterNo));
+
+  document.getElementById("statCh").textContent = chapters.length;
+  document.getElementById("statQ").textContent = chapters.reduce((acc, c) => acc + (Number(c.questions) || 0), 0).toLocaleString();
+
+  const grid = document.getElementById("chGrid");
+  if (!list.length) {
+    grid.innerHTML = '<div style="color:#94a3b8;padding:24px;">No matching chapters found.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(c => {
+    const chips = (c.sectionNames || []).slice(0, 6).map(s => `<span class="sec-chip">${s}</span>`).join("");
+    return `<div class="ch-card">
+      <div>
+        <span class="ch-badge">CHAPTER ${String(c.chapterNo).padStart(2, "0")}</span>
+        <div class="ch-title">${c.chapterTitle}</div>
+        <div class="ch-meta">${c.sections} Book Sections &bull; <b>${c.questions} Verified Questions</b></div>
+        <div class="sec-chips">${chips}</div>
+      </div>
+      <a class="open-btn" href="skc_player.html?data=${encodeURIComponent(c.file)}">Open Chapter ${c.chapterNo} Practice &rarr;</a>
+    </div>`;
+  }).join("");
 }
-renderChapters();
+
+document.getElementById("searchInput").addEventListener("input", e => renderChapters(e.target.value));
+
+fetch("skc_index.json?v=" + Date.now())
+  .then(r => { if (!r.ok) throw new Error("no index"); return r.json(); })
+  .then(d => { if (Array.isArray(d.chapters) && d.chapters.length) chapters = d.chapters; renderChapters(""); })
+  .catch(() => renderChapters(""));
 </script>
 <script src="tracker.js"></script>
-</body></html>
+</body>
+</html>
