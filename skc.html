@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SKC Question Bank — Saleem Sir Physics Practice Hub</title>
+<style>
+:root{--bg:#050a14;--panel:#0f172a;--card:#1e293b;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#a855f7;--cyan:#38bdf8;--green:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;background-image:radial-gradient(ellipse 65% 40% at 20% 0%,rgba(139,92,246,0.2),transparent 60%),radial-gradient(ellipse 55% 40% at 85% 0%,rgba(14,165,233,0.16),transparent 60%)}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+.hero{background:rgba(15,23,42,0.88);border:1px solid var(--border);border-radius:18px;padding:24px 26px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.hero h1{font-size:24px;font-weight:900;color:#fff;margin-bottom:4px}.hero p{font-size:13.5px;color:var(--muted)}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap}.stat-pill{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;text-align:center}.stat-pill b{display:block;font-size:20px;color:var(--cyan)}.stat-pill span{font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700}
+.search-bar{width:100%;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--border);color:#fff;font-size:14px;margin-bottom:20px;outline:none}.search-bar:focus{border-color:var(--accent)}
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.ch-card{background:rgba(15,23,42,0.9);border:1px solid var(--border);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;transition:transform .16s,border-color .16s}.ch-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.ch-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.ch-num{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(168,85,247,0.18);color:#e9d5ff;border:1px solid rgba(168,85,247,0.4)}
+.ch-qcnt{font-size:12px;font-weight:800;color:#4ade80}.ch-title{font-size:17px;font-weight:800;color:#fff}
+.sec-pills{display:flex;flex-wrap:wrap;gap:6px}.sec-pill{font-size:11px;padding:3px 8px;border-radius:7px;background:#1e293b;color:#cbd5e1;border:1px solid #334155}
+.ch-btn{margin-top:auto;text-decoration:none;text-align:center;padding:11px 14px;border-radius:10px;background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;font-size:13.5px;font-weight:800}
+</style></head><body>
+<!-- BMD_HUB_SWITCHER_START -->
+<div id="bmd-hub-switcher" style="position:sticky;top:0;z-index:900;background:rgba(5,10,20,0.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(148,163,184,0.18);padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:system-ui,-apple-system,sans-serif;">
+  <a href="index.html" style="text-decoration:none;padding:8px 18px;border-radius:999px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:6px;transition:all .15s;background:rgba(30,41,59,0.85);color:#cbd5e1;border:1px solid rgba(148,163,184,0.25);">📘 KPP Portal</a>
+  <a href="skc.html" style="text-decoration:none;padding:8px 18px;border-radius:999px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:6px;transition:all .15s;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border:1px solid rgba(192,132,252,0.65);box-shadow:0 4px 14px rgba(139,92,246,0.35);">📚 SKC Question Bank</a>
+</div>
+<!-- BMD_HUB_SWITCHER_END -->
+<div class="wrap">
+  <div class="hero">
+    <div><span style="display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(168,85,247,0.18);color:#e9d5ff;border:1px solid rgba(168,85,247,0.4);margin-bottom:8px;">SALEEM SIR NEW BOOK • ZERO-ERROR CBT PRACTICE</span><h1>📚 SKC Question Bank</h1><p>Full 250-question chapter banks split into Easy, Garam Sawal, NEET PYQs, 1-Hr Test, Rank Booster &amp; JEE Adv PYQs.</p></div>
+    <div class="stat-row"><div class="stat-pill"><b id="st-ch">0</b><span>Chapters</span></div><div class="stat-pill"><b id="st-qs">0</b><span>Total Qs</span></div></div>
+  </div>
+  <input type="text" id="skc-search" class="search-bar" placeholder="Search chapter name or number (e.g. Simple Harmonic Motion, 13)..." oninput="renderChapters()">
+  <div class="ch-grid" id="skc-grid"></div>
+</div>
+<script>
+const SKC_CHAPTERS = [];
+function renderChapters(){
+  const q=(document.getElementById("skc-search").value||"").trim().toLowerCase();
+  const list=SKC_CHAPTERS.filter(c=>!q||String(c.chapterNo).includes(q)||c.title.toLowerCase().includes(q));
+  document.getElementById("st-ch").textContent=SKC_CHAPTERS.length;
+  document.getElementById("st-qs").textContent=SKC_CHAPTERS.reduce((s,c)=>s+(c.totalQuestions||0),0).toLocaleString();
+  const g=document.getElementById("skc-grid");
+  if(!list.length){g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:42px;background:#0f172a;border:1px dashed #334155;border-radius:16px;color:#94a3b8;">No SKC chapters published yet. Upload your first verified chapter JSON from the publisher!</div>`;return;}
+  g.innerHTML=list.map(c=>`<div class="ch-card"><div class="ch-top"><span class="ch-num">CH ${String(c.chapterNo).padStart(2,"0")}</span><span class="ch-qcnt">${c.totalQuestions} Questions</span></div><div class="ch-title">${c.title}</div><div class="sec-pills">${(c.sections||[]).map(s=>`<span class="sec-pill">${s.short}: ${s.count}</span>`).join("")}</div><a class="ch-btn" href="skc_player.html?file=${encodeURIComponent(c.file)}">Open Chapter Bank →</a></div>`).join("");
+}
+renderChapters();
+</script>
+<script src="tracker.js"></script>
+</body></html>
