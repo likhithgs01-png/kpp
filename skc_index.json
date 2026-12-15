@@ -1,6 +1,21 @@
 {
   "chapters": [
     {
+      "chapterNo": 1,
+      "chapterTitle": "Units and Measurements",
+      "file": "skc_ch1.json",
+      "sections": 6,
+      "questions": 272,
+      "sectionNames": [
+        "EASY QUESTIONS CLASS KE BA (76)",
+        "NEET KE ACCHE LEVEL KE GAR (50)",
+        "YE LO NEET KE PYQS- SOLVE  (55)",
+        "BHAI MERA MNN NHI BHARA -  (45)",
+        "IMPROVE YOUR RANK - KABHI  (20)",
+        "YE JEE ADVANCED KE WO IMP  (26)"
+      ]
+    },
+    {
       "chapterNo": 13,
       "chapterTitle": "Simple Harmonic Motion",
       "file": "skc_ch13.json",
