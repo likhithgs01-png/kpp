@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KPP 51: Waves — Saleem Bhaiya</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0f172a; --panel2: #131c31; --border: #24324d;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --err: #ef4444; --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .hidden { display: none !important; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 2px; font-size: 0.88em; }
+  .frac .num { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
+  .frac .den { padding: 1px 3px 0; }
+
+  .setup-wrap { max-width: 860px; margin: 22px auto; padding: 0 16px 36px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+  .resume-card { background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(14,165,233,0.12)); border: 1px solid #f59e0b; border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+  .hist-card { background: linear-gradient(135deg, rgba(14,165,233,0.12), rgba(99,102,241,0.12)); border: 1px solid #38bdf8; border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+  .hist-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid rgba(51,65,85,0.6); font-size: 0.84rem; }
+  .hist-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .label-sm { font-size: 0.8rem; color: #38bdf8; font-weight: 700; margin-bottom: 6px; display: block; }
+  input[type="text"], input[type="number"], select {
+    width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); background: #070b14; color: #fff; font-size: 0.92rem;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .scope-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .scope-pill { padding: 7px 12px; border-radius: 9px; border: 1px solid #334155; background: #0b1224; color: #cbd5e1; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .scope-pill.active { border-color: #818cf8; background: rgba(99,102,241,0.22); color: #fff; }
+  .chk-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font-size: 0.84rem; color: #cbd5e1; }
+  .chk-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; font-size: 0.82rem; color: #cbd5e1; }
+  .leg-item { display: flex; align-items: center; gap: 8px; }
+  .leg-dot { width: 26px; height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.78rem; color: #fff; }
+  .btn-start { padding: 12px 24px; border-radius: 10px; border: none; background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; font-weight: 800; font-size: 0.96rem; cursor: pointer; }
+
+  .exam-header { position: sticky; top: 0; z-index: 50; background: #0b1224; border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .hdr-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hbtn { padding: 7px 11px; border-radius: 8px; border: 1px solid #334155; background: #131c31; color: #e2e8f0; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+  .hbtn:hover { border-color: #38bdf8; color: #fff; }
+  .hbtn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .hbtn.submit { background: #16a34a; border-color: #22c55e; color: #fff; }
+  .hbtn.r2 { background: #78350f; border-color: #f59e0b; color: #fde68a; }
+  .hbtn.retry { background: #991b1b; border-color: #ef4444; color: #fff; }
+  .hbtn.pdf { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: #38bdf8; color: #fff; }
+  .hbtn.star { background: #4c1d95; border-color: #8b5cf6; color: #fff; }
+  .autosave-pill { font-size: 0.73rem; color: #86efac; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); padding: 4px 9px; border-radius: 999px; font-weight: 700; }
+  .exam-layout { display: grid; grid-template-columns: 1fr 290px; min-height: calc(100vh - 58px); }
+  @media (max-width: 860px) { .exam-layout { grid-template-columns: 1fr; } .side-panel { border-left: none !important; border-top: 1px solid var(--border); } }
+  .q-main { padding: 18px 22px 92px; display: flex; flex-direction: column; }
+  .q-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid #1e293b; margin-bottom: 10px; }
+  .tag-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: #0b1224; border: 1px solid #1e293b; border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; }
+  .t-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid #334155; background: #111c33; color: #cbd5e1; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+  .t-btn.on { border-color: #a78bfa; background: rgba(139,92,246,0.28); color: #fff; }
+  .q-body { font-size: var(--qfs, 16px); line-height: 1.65; margin-bottom: 14px; color: #f8fafc; }
+  .opt-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; border: 1px solid #24324d; background: #111c33; margin-bottom: 10px; cursor: pointer; transition: 0.15s; font-size: var(--qfs, 15px); }
+  .opt-card:hover { border-color: #38bdf8; }
+  .opt-card.sel { border-color: #38bdf8; background: rgba(14,165,233,0.18); }
+  .opt-badge { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #475569; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; flex-shrink: 0; color: #cbd5e1; }
+  .opt-card.sel .opt-badge { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .margin-note { width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 9px; border: 1px dashed #334155; background: #0b1224; color: #fde68a; font-size: 0.84rem; }
+  .ego-banner { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(245,158,11,0.15); border: 1px solid #f59e0b; color: #fde68a; font-size: 0.84rem; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ego-banner.show { display: flex; }
+  .q-footer { position: fixed; bottom: 0; left: 0; right: 290px; background: #0b1224; border-top: 1px solid var(--border); padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; z-index: 40; }
+  @media (max-width: 860px) { .q-footer { right: 0; } }
+  .side-panel { background: #0b1224; border-left: 1px solid var(--border); padding: 14px; }
+  .pal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+  .pal-btn { position: relative; height: 38px; border-radius: 8px; border: 1px solid #334155; background: #131c31; color: #cbd5e1; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
+  .pal-btn.cur { box-shadow: 0 0 0 2px #38bdf8; }
+  .pal-btn.st-ans { background: #16a34a; border-color: #22c55e; color: #fff; }
+  .pal-btn.st-notans { background: #dc2626; border-color: #ef4444; color: #fff; }
+  .pal-btn.st-mark { background: #7e22ce; border-color: #a855f7; color: #fff; border-radius: 50%; }
+  .pal-btn.st-ansmark { background: #7e22ce; border-color: #22c55e; color: #fff; border-radius: 50%; }
+  .pal-corner { position: absolute; top: -4px; right: -4px; font-size: 10px; line-height: 1; }
+
+  .res-wrap { max-width: 960px; margin: 22px auto; padding: 0 16px 48px; }
+  .res-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+  .r-box { background: #131c31; border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+  .r-box .v { font-size: 1.35rem; font-weight: 800; color: #fff; }
+  .r-box .l { font-size: 0.76rem; color: var(--muted); }
+  .rev-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .res-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; align-items: center; }
+  .bottom-action-card { background: linear-gradient(135deg, #0f172a, #172554); border: 1px solid #38bdf8; border-radius: 14px; padding: 18px 20px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<div id="setupScreen" class="setup-wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+    <a href="index.html" style="color:#38bdf8;text-decoration:none;font-weight:700;font-size:0.9rem;">&larr; Back to KPP Portal</a>
+    <span style="font-size:0.8rem;color:#94a3b8;">Yakeen 2.0 2027 • Saleem Bhaiya • Auto-Save Protected • by likhith</span>
+  </div>
+
+  <div class="card">
+    <h1 style="font-size:1.38rem;color:#fff;">KPP 51: Waves — Saleem Bhaiya</h1>
+    <p style="font-size:0.86rem;color:#94a3b8;margin-top:4px;">25 Verified Questions (19 MCQs + 3 Multi-Correct + 3 Numericals) • 100 Marks • Organ Pipes, Resonance Tube, Beats, Standing Waves &amp; Sound Speed</p>
+  </div>
+
+  <div id="resumeBanner" class="resume-card hidden"></div>
+  <div id="savedHistoryPanel" class="hist-card hidden"></div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span class="label-sm" style="margin:0;">👤 Your Name (Required to Start)</span>
+      <span style="font-size:0.75rem;color:#94a3b8;">Saved automatically on this device</span>
+    </div>
+    <input type="text" id="studentNameInput" placeholder="Enter your name" />
+  </div>
+
+  <div class="grid-2" style="margin-bottom:14px;">
+    <div class="card" style="margin:0;">
+      <span class="label-sm">⏱ Test Duration (Minutes)</span>
+      <input type="number" id="durInput" value="45" min="1" />
+      <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:0.82rem;color:#cbd5e1;cursor:pointer;">
+        <input type="checkbox" id="stopwatchChk" /> Stopwatch Mode (count up, no auto-submit)
+      </label>
+    </div>
+    <div class="card" style="margin:0;">
+      <span class="label-sm">🎯 Marking Scheme</span>
+      <select id="mcqMarkSel" style="margin-bottom:8px;">
+        <option value="4,-1">MCQ / Multi-Correct: +4 Correct / −1 Wrong (Standard)</option>
+        <option value="4,0">MCQ / Multi-Correct: +4 Correct / 0 Wrong (Practice)</option>
+      </select>
+      <select id="numMarkSel">
+        <option value="4,0">Numerical: +4 Correct / 0 Wrong (Standard)</option>
+        <option value="4,-1">Numerical: +4 Correct / −1 Wrong</option>
+      </select>
+      <div style="font-size:0.75rem;color:#94a3b8;margin-top:8px;">Shortcuts: <b>1–4</b> select option, <b>Enter</b> Save &amp; Next, <b>M</b> Mark for Review.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="label-sm">🎯 Practice Scope &amp; Paper-Style Modes</span>
+    <div class="scope-row" id="scopeRow">
+      <button class="scope-pill active" data-scope="all">Full KPP (25 Qs)</button>
+      <button class="scope-pill" data-scope="wrong">❌ Wrong + Skipped</button>
+      <button class="scope-pill" data-scope="star">★ &amp; ★★ Starred</button>
+      <button class="scope-pill" data-scope="tough">🔥 Tough / Parked</button>
+      <button class="scope-pill" data-scope="r1skip">🔄 R1 Skipped</button>
+    </div>
+    <div class="chk-row">
+      <label><input type="checkbox" id="livePtrChk" /> 💡 Show Strategy Pointers Live</label>
+      <label><input type="checkbox" id="egoChk" checked /> 🛡️ Ego-Trap Guardian (120s nudge)</label>
+      <label><input type="checkbox" id="blitzChk" /> ⚡ 20s Rapid-Fire Blitz</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="label-sm">NTA Question Palette Status Legend</span>
+    <div class="legend-grid">
+      <div class="leg-item"><span class="leg-dot" style="background:#334155;">1</span> Not Visited yet</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#dc2626;">2</span> Visited, Not Answered</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#16a34a;">3</span> Answered (Evaluated)</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#7e22ce;border-radius:50%;">4</span> Marked for Review</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#7e22ce;border:2px solid #22c55e;border-radius:50%;">5</span> Answered &amp; Marked</div>
+    </div>
+  </div>
+
+  <button class="btn-start" id="startTestBtn">Start KPP 51 Test</button>
+</div>
+
+<div id="examScreen" class="hidden">
+  <div class="exam-header">
+    <div>
+      <div style="font-weight:800;font-size:0.95rem;color:#fff;">KPP 51: Waves — Saleem Bhaiya</div>
+      <div id="examSub" style="font-size:0.76rem;color:#94a3b8;">Yakeen 2.0 2027 • 25 Questions</div>
+    </div>
+    <div class="hdr-btns">
+      <span class="autosave-pill" id="autoSavePill">✓ Auto-Saved</span>
+      <button class="hbtn" id="pauseBtn">⏸ Save &amp; Pause</button>
+      <button class="hbtn r2" id="roundBtn">Round 1 • Finish R1 &rarr;</button>
+      <button class="hbtn" id="padBtn">✏️ Pad</button>
+      <span class="hbtn" id="mainTimer" style="cursor:default;color:#fbbf24;">Time Left: 45:00</span>
+      <button class="hbtn" id="fsDown">A−</button>
+      <button class="hbtn" id="fsUp">A+</button>
+      <button class="hbtn" id="fullBtn">Fullscreen</button>
+      <button class="hbtn submit" id="submitTopBtn">Submit</button>
+    </div>
+  </div>
+
+  <div class="exam-layout">
+    <div class="q-main">
+      <div class="q-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong id="qNumLabel" style="color:#fff;">Question 1 of 25</strong>
+          <span id="qTypeBadge" style="font-size:0.74rem;padding:3px 9px;border-radius:999px;background:#0c4a6e;color:#7dd3fc;font-weight:700;">Single Choice MCQ</span>
+          <span id="qTopicBadge" style="font-size:0.74rem;padding:3px 9px;border-radius:999px;background:#3b0764;color:#d8b4fe;font-weight:700;">Waves</span>
+          <span id="qPtrBadge" class="hidden" style="font-size:0.74rem;padding:3px 9px;border-radius:999px;background:#14532d;color:#86efac;font-weight:700;"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="qMarkInfo" style="font-size:0.78rem;color:#94a3b8;">Marks: +4 / −1</span>
+          <span id="qClock" style="font-size:0.8rem;font-weight:700;padding:3px 9px;border-radius:8px;background:#131c31;border:1px solid #334155;color:#38bdf8;">⏱ 00:00</span>
+          <button class="hbtn" id="reportBtn" style="border-color:#7f1d1d;color:#fca5a5;">🚩 Report</button>
+        </div>
+      </div>
+
+      <div class="tag-bar">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:0.72rem;color:#64748b;font-weight:800;">PEN TAG:</span>
+          <button class="t-btn" data-tag="fast">⚡ &lt;20s</button>
+          <button class="t-btn" data-tag="r1skip">🔄 R1 Skip</button>
+          <button class="t-btn" data-tag="imp">★ Imp</button>
+          <button class="t-btn" data-tag="master">★★ Master</button>
+          <button class="t-btn" data-tag="tough">🔥 Tough</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="t-btn" id="confSure">🎯 Sure</button>
+          <button class="t-btn" id="confGuess">🎲 Guess</button>
+        </div>
+      </div>
+
+      <div id="qText" class="q-body"></div>
+      <div id="qSvg" style="margin-bottom:12px;"></div>
+      <div id="qOpts"></div>
+      <div id="numWrap" class="hidden" style="margin-bottom:12px;">
+        <label style="font-size:0.82rem;color:#94a3b8;display:block;margin-bottom:6px;">Enter Numerical / Integer Answer:</label>
+        <input type="text" id="numInput" placeholder="Enter value (e.g. 2 or 349)" style="max-width:260px;" />
+      </div>
+
+      <input type="text" id="marginNoteInput" class="margin-note" placeholder="✏️ Pencil margin note for this question (saved automatically on this device)..." />
+
+      <div id="egoBanner" class="ego-banner">
+        <span>🛡️ <b>Ego-Trap Alert:</b> You've spent over 2 minutes here. Don't take it on your ego — park it for Round 2?</span>
+        <button class="hbtn r2" id="egoSkipBtn">🔄 R1 Skip &amp; Next &rarr;</button>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.78rem;margin-bottom:10px;">
+        <div><span style="color:#4ade80;font-weight:800;" id="cntAns">0</span> Answered</div>
+        <div><span style="color:#f87171;font-weight:800;" id="cntNotAns">0</span> Not Answered</div>
+        <div><span style="color:#94a3b8;font-weight:800;" id="cntNotVis">0</span> Not Visited</div>
+        <div><span style="color:#c084fc;font-weight:800;" id="cntMark">0</span> Marked</div>
+      </div>
+      <div style="font-size:0.82rem;font-weight:800;color:#fff;padding-top:8px;border-top:1px solid #1e293b;">Question Palette</div>
+      <div id="palGrid" class="pal-grid"></div>
+    </div>
+  </div>
+
+  <div class="q-footer">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="hbtn" id="prevBtn">&larr; Previous</button>
+      <button class="hbtn" id="clearBtn" style="border-color:#7f1d1d;color:#fca5a5;">Clear Response</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="hbtn" id="markNextBtn" style="background:#6b21a8;border-color:#a855f7;color:#fff;">Mark for Review &amp; Next</button>
+      <button class="hbtn" id="saveMarkBtn" style="background:#b45309;border-color:#f59e0b;color:#fff;">Save &amp; Mark for Review</button>
+      <button class="hbtn submit" id="saveNextBtn">Save &amp; Next &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<div id="resultScreen" class="res-wrap hidden"></div>
+
+<script>
+const KPP_ID = "KPP51";
+const STORAGE_KEY = "kpp51_waves_v1";
+const RESULTS_KEY = "kpp51_waves_results_v1";
+const QUESTIONS = [
+  {
+    "id": 1,
+    "type": "mcq",
+    "topic": "Organ Pipe • Paragraph (Q1–Q3)",
+    "text": "<b>[Paragraph Q1–Q3]:<\/b> In an organ pipe (may be closed or open) of length 1 m, a standing wave is set up whose equation for longitudinal displacement is given by ξ = (0.1 mm) cos(<span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">0.8<\/span><\/span> y) cos(400t), where y is measured from the top of the tube in metres and t in seconds.<br><br>The upper end and the lower end of the tube are respectively:",
+    "options": [
+      "open – closed",
+      "closed – open",
+      "open – open",
+      "closed – closed"
+    ],
+    "answer": 1,
+    "solution": "At the upper end (y = 0): cos(0) = 1 ⇒ displacement amplitude is maximum (antinode → <b>open<\/b>). At the lower end (y = 1 m): cos(<span class=\"frac\"><span class=\"num\">2π × 1<\/span><span class=\"den\">0.8<\/span><\/span>) = cos(2.5π) = 0 ⇒ displacement is always zero (node → <b>closed<\/b>). Thus open – closed.",
+    "svg": "<svg viewBox=\"0 0 180 125\" width=\"180\" height=\"125\" style=\"max-width:100%;background:#0f172a;border-radius:10px;border:1px solid #334155;display:block;margin:8px 0;\">\n  <line x1=\"65\" y1=\"22\" x2=\"65\" y2=\"104\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n  <line x1=\"115\" y1=\"22\" x2=\"115\" y2=\"104\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n  <line x1=\"65\" y1=\"22\" x2=\"115\" y2=\"22\" stroke=\"#94a3b8\" stroke-dasharray=\"4,3\" stroke-width=\"1.5\"/>\n  <line x1=\"90\" y1=\"22\" x2=\"90\" y2=\"66\" stroke=\"#fbbf24\" stroke-width=\"1.8\"/>\n  <polygon points=\"86,60 94,60 90,70\" fill=\"#fbbf24\"/>\n  <text x=\"96\" y=\"54\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"700\">y<\/text>\n  <text x=\"122\" y=\"26\" fill=\"#94a3b8\" font-size=\"9\">Top (y = 0)<\/text>\n  <text x=\"122\" y=\"104\" fill=\"#94a3b8\" font-size=\"9\">Bottom (y = 1 m)<\/text>\n<\/svg>"
+  },
+  {
+    "id": 2,
+    "type": "mcq",
+    "topic": "Organ Pipe • Paragraph (Q1–Q3)",
+    "text": "<b>[Paragraph Q1–Q3]:<\/b> In an organ pipe (may be closed or open) of length 1 m, a standing wave is set up whose equation for longitudinal displacement is given by ξ = (0.1 mm) cos(<span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">0.8<\/span><\/span> y) cos(400t), where y is measured from the top of the tube in metres and t in seconds.<br><br>The air column is vibrating in:",
+    "options": [
+      "First overtone",
+      "Second overtone",
+      "Third harmonic",
+      "Fundamental mode"
+    ],
+    "answer": 2,
+    "solution": "Comparing with cos(ky): k = <span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">λ<\/span><\/span> = <span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">0.8<\/span><\/span> ⇒ λ = 0.8 m. Tube length L = 1 m = <span class=\"frac\"><span class=\"num\">5λ<\/span><span class=\"den\">4<\/span><\/span>. For a closed organ pipe, odd harmonics follow L = (2n − 1)<span class=\"frac\"><span class=\"num\">λ<\/span><span class=\"den\">4<\/span><\/span>, so 2n − 1 = 5 (5<sup>th<\/sup> harmonic), which is the <b>Second overtone<\/b>.",
+    "svg": ""
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "topic": "Excess Pressure • Paragraph (Q1–Q3)",
+    "text": "<b>[Paragraph Q1–Q3]:<\/b> In an organ pipe (may be closed or open) of length 1 m, a standing wave is set up whose equation for longitudinal displacement is given by ξ = (0.1 mm) cos(<span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">0.8<\/span><\/span> y) cos(400t), where y is measured from the top of the tube in metres and t in seconds.<br><br>Equation of the standing wave in terms of excess pressure is (Bulk modulus of air B = 5 × 10⁵ N/m²):",
+    "options": [
+      "P<sub>ex<\/sub> = (125π N/m²) sin(<span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">0.8<\/span><\/span> y) cos(400t)",
+      "P<sub>ex<\/sub> = (125π N/m²) cos(<span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">0.8<\/span><\/span> y) sin(400t)",
+      "P<sub>ex<\/sub> = (225π N/m²) sin(<span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">0.8<\/span><\/span> y) cos(200t)",
+      "P<sub>ex<\/sub> = (225π N/m²) cos(<span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">0.8<\/span><\/span> y) sin(200t)"
+    ],
+    "answer": 1,
+    "solution": "Excess pressure P<sub>ex<\/sub> = −B <span class=\"frac\"><span class=\"num\">∂ξ<\/span><span class=\"den\">∂y<\/span><\/span> = B · A · k sin(ky) cos(ωt) = (5 × 10⁵)(0.1 × 10⁻³)(<span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">0.8<\/span><\/span>) sin(<span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">0.8<\/span><\/span> y) cos(400t) = (125π N/m²) sin(<span class=\"frac\"><span class=\"num\">2π<\/span><span class=\"den\">0.8<\/span><\/span> y) cos(400t).",
+    "svg": ""
+  },
+  {
+    "id": 4,
+    "type": "num",
+    "topic": "Organ Pipe Beats • Numerical",
+    "text": "A closed organ pipe and an open pipe of same length produce 4 beats when they are set into vibrations simultaneously. If the length of each of them were twice their initial lengths, the number of beats produced will be ____. [Assume same mode of vibration in both cases]",
+    "options": [],
+    "answer": "2",
+    "solution": "Both f<sub>open<\/sub> and f<sub>closed<\/sub> are inversely proportional to length L, so beat frequency Δf = |f<sub>open<\/sub> − f<sub>closed<\/sub>| ∝ <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">L<\/span><\/span>. Doubling both lengths halves the beats: <span class=\"frac\"><span class=\"num\">4<\/span><span class=\"den\">2<\/span><\/span> = 2.",
+    "svg": ""
+  },
+  {
+    "id": 5,
+    "type": "mcq",
+    "topic": "Standing Wave Equation • Phase Analysis",
+    "text": "Figure shows a standing wave pattern on a string at t = 0 (with particle velocity arrows pointing towards the x-axis). Find the equation of the standing wave if the amplitude of antinode is 2A:",
+    "options": [
+      "y = 2A sin(kx) sin(ωt + <span class=\"frac\"><span class=\"num\">π<\/span><span class=\"den\">6<\/span><\/span>)",
+      "y = 2A sin(kx) sin(ωt + <span class=\"frac\"><span class=\"num\">5π<\/span><span class=\"den\">6<\/span><\/span>)",
+      "y = 2A sin(kx) cos(ωt + <span class=\"frac\"><span class=\"num\">π<\/span><span class=\"den\">6<\/span><\/span>)",
+      "y = 2A cos(kx) sin(ωt + <span class=\"frac\"><span class=\"num\">5π<\/span><span class=\"den\">6<\/span><\/span>)"
+    ],
+    "answer": 2,
+    "solution": "At x = 0 there is a node ⇒ spatial factor is sin(kx), so y = 2A sin(kx) sin(ωt + φ). At t = 0, y = A sin(kx) ⇒ sin φ = <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span> ⇒ φ = <span class=\"frac\"><span class=\"num\">π<\/span><span class=\"den\">6<\/span><\/span> or <span class=\"frac\"><span class=\"num\">5π<\/span><span class=\"den\">6<\/span><\/span>. Since particles are moving back toward the mean line (∂y/∂t opposite in sign to y), cos φ &lt; 0 ⇒ φ = <span class=\"frac\"><span class=\"num\">5π<\/span><span class=\"den\">6<\/span><\/span>. Thus y = 2A sin(kx) sin(ωt + <span class=\"frac\"><span class=\"num\">5π<\/span><span class=\"den\">6<\/span><\/span>).",
+    "svg": "<svg viewBox=\"0 0 300 135\" width=\"300\" height=\"135\" style=\"max-width:100%;background:#0f172a;border-radius:10px;border:1px solid #334155;display:block;margin:8px 0;\">\n  <line x1=\"36\" y1=\"10\" x2=\"36\" y2=\"126\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"20\" y1=\"68\" x2=\"288\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/>\n  <line x1=\"36\" y1=\"24\" x2=\"280\" y2=\"24\" stroke=\"#475569\" stroke-dasharray=\"4,3\" stroke-width=\"1.2\"/>\n  <line x1=\"36\" y1=\"46\" x2=\"80\" y2=\"46\" stroke=\"#fbbf24\" stroke-dasharray=\"3,2\" stroke-width=\"1.2\"/>\n  <line x1=\"36\" y1=\"112\" x2=\"280\" y2=\"112\" stroke=\"#475569\" stroke-dasharray=\"4,3\" stroke-width=\"1.2\"/>\n  <path d=\"M36,68 Q76,24 116,68 T196,68 T276,68\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.4\"/>\n  <g stroke=\"#f87171\" stroke-width=\"1.4\" fill=\"#f87171\">\n    <line x1=\"60\" y1=\"51\" x2=\"60\" y2=\"63\"/><polygon points=\"57,60 63,60 60,65\"/>\n    <line x1=\"76\" y1=\"46\" x2=\"76\" y2=\"62\"/><polygon points=\"73,59 79,59 76,65\"/>\n    <line x1=\"92\" y1=\"51\" x2=\"92\" y2=\"63\"/><polygon points=\"89,60 95,60 92,65\"/>\n    <line x1=\"140\" y1=\"85\" x2=\"140\" y2=\"73\"/><polygon points=\"137,76 143,76 140,71\"/>\n    <line x1=\"156\" y1=\"90\" x2=\"156\" y2=\"74\"/><polygon points=\"153,77 159,77 156,71\"/>\n    <line x1=\"172\" y1=\"85\" x2=\"172\" y2=\"73\"/><polygon points=\"169,76 175,76 172,71\"/>\n    <line x1=\"220\" y1=\"51\" x2=\"220\" y2=\"63\"/><polygon points=\"217,60 223,60 220,65\"/>\n    <line x1=\"236\" y1=\"46\" x2=\"236\" y2=\"62\"/><polygon points=\"233,59 239,59 236,65\"/>\n    <line x1=\"252\" y1=\"51\" x2=\"252\" y2=\"63\"/><polygon points=\"249,60 255,60 252,65\"/>\n  <\/g>\n  <text x=\"14\" y=\"28\" fill=\"#cbd5e1\" font-size=\"10\">2A<\/text>\n  <text x=\"20\" y=\"50\" fill=\"#fbbf24\" font-size=\"10\" font-weight=\"700\">A<\/text>\n  <text x=\"8\" y=\"116\" fill=\"#cbd5e1\" font-size=\"10\">−2A<\/text>\n  <text x=\"41\" y=\"16\" fill=\"#e2e8f0\" font-size=\"10\">y<\/text>\n  <text x=\"282\" y=\"81\" fill=\"#e2e8f0\" font-size=\"10\">x<\/text>\n  <text x=\"132\" y=\"17\" fill=\"#f87171\" font-size=\"9\">Arrows = particle velocity at t = 0<\/text>\n<\/svg>"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "topic": "Stretched String Fundamental Frequency",
+    "text": "A wire under tension vibrates with a frequency of 450 per second. What would be the fundamental frequency if the wire were half as long, twice as thick and under one-fourth the tension?",
+    "options": [
+      "225 cps",
+      "190 cps",
+      "247 cps",
+      "174 cps"
+    ],
+    "answer": 1,
+    "solution": "f = <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2L<\/span><\/span>√(<span class=\"frac\"><span class=\"num\">T<\/span><span class=\"den\">ρπr²<\/span><\/span>) ∝ <span class=\"frac\"><span class=\"num\">√T<\/span><span class=\"den\">Lr<\/span><\/span>. With L′ = L/2, r′ = 2r, T′ = T/4: f′ = 450 × <span class=\"frac\"><span class=\"num\">√(1/4)<\/span><span class=\"den\">(1/2)(2)<\/span><\/span> = 450 × <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span> = 225 cps.",
+    "svg": ""
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "topic": "Composite String Boundary Conditions",
+    "text": "A heavy string is tied at one end to a movable support and to a light thread at the other end as shown in figure. The thread goes over a fixed pulley and supports a weight to produce a tension. The lowest frequency with which the heavy string resonates is 120 Hz. If the movable support is pushed to the right by 10 cm so that the joint is placed on the pulley, then the minimum frequency at which the heavy string can resonate is:",
+    "options": [
+      "120 Hz",
+      "60 Hz",
+      "240 Hz",
+      "480 Hz"
+    ],
+    "answer": 3,
+    "solution": "Initially, the heavy-to-light joint acts as a free end (antinode) while the support is a fixed node ⇒ f<sub>1<\/sub> = <span class=\"frac\"><span class=\"num\">v<\/span><span class=\"den\">4L<\/span><\/span> = 120 Hz. When the joint rests on the fixed pulley, both ends become nodes ⇒ f<sub>1<\/sub>′ = <span class=\"frac\"><span class=\"num\">v<\/span><span class=\"den\">2L<\/span><\/span> = 2f<sub>1<\/sub> = 240 Hz.",
+    "svg": "<svg viewBox=\"0 0 280 120\" width=\"280\" height=\"120\" style=\"max-width:100%;background:#0f172a;border-radius:10px;border:1px solid #334155;display:block;margin:8px 0;\">\n  <line x1=\"20\" y1=\"68\" x2=\"215\" y2=\"68\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <rect x=\"34\" y=\"34\" width=\"46\" height=\"24\" rx=\"4\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/>\n  <circle cx=\"46\" cy=\"63\" r=\"5\" fill=\"#0f172a\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n  <circle cx=\"68\" cy=\"63\" r=\"5\" fill=\"#0f172a\" stroke=\"#94a3b8\" stroke-width=\"1.6\"/>\n  <line x1=\"80\" y1=\"45\" x2=\"164\" y2=\"45\" stroke=\"#38bdf8\" stroke-width=\"4\"/>\n  <circle cx=\"164\" cy=\"45\" r=\"3.5\" fill=\"#fbbf24\"/>\n  <line x1=\"164\" y1=\"45\" x2=\"222\" y2=\"45\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <circle cx=\"222\" cy=\"54\" r=\"10\" fill=\"#1e293b\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/>\n  <line x1=\"232\" y1=\"54\" x2=\"232\" y2=\"86\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <rect x=\"220\" y=\"86\" width=\"24\" height=\"20\" rx=\"3\" fill=\"#1e293b\" stroke=\"#22c55e\" stroke-width=\"1.8\"/>\n  <line x1=\"164\" y1=\"26\" x2=\"222\" y2=\"26\" stroke=\"#fbbf24\" stroke-width=\"1.2\"/>\n  <line x1=\"164\" y1=\"22\" x2=\"164\" y2=\"30\" stroke=\"#fbbf24\" stroke-width=\"1.2\"/>\n  <line x1=\"222\" y1=\"22\" x2=\"222\" y2=\"30\" stroke=\"#fbbf24\" stroke-width=\"1.2\"/>\n  <text x=\"178\" y=\"21\" fill=\"#fbbf24\" font-size=\"10\" font-weight=\"700\">10 cm<\/text>\n  <text x=\"90\" y=\"37\" fill=\"#38bdf8\" font-size=\"9\">Heavy string<\/text>\n  <text x=\"150\" y=\"61\" fill=\"#fbbf24\" font-size=\"8.5\">Joint<\/text>\n<\/svg>"
+  },
+  {
+    "id": 8,
+    "type": "mmcq",
+    "topic": "Non-Uniform Hanging String • Multiple Correct",
+    "text": "One end of a string of length L is tied to the ceiling of a lift accelerating upwards with an acceleration 2g. The other end of the string is free. The linear mass density of the string varies linearly from 0 to λ from bottom to top. Select ALL correct statements:",
+    "options": [
+      "The velocity of the wave in the string will be zero.",
+      "The acceleration of the wave on the string will be 3g/4 everywhere.",
+      "The time taken by a pulse to reach from bottom to top will be √(8L / 3g).",
+      "The time taken by a pulse to reach from bottom to top will be √(4L / 3g)."
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "solution": "Effective gravity g<sub>eff<\/sub> = g + 2g = 3g. At distance x from bottom: μ(x) = <span class=\"frac\"><span class=\"num\">λ<\/span><span class=\"den\">L<\/span><\/span>x and T(x) = ∫<sub>0<\/sub><sup>x<\/sup> μg<sub>eff<\/sub> dx = <span class=\"frac\"><span class=\"num\">3λg<\/span><span class=\"den\">2L<\/span><\/span>x². Wave speed v = √(<span class=\"frac\"><span class=\"num\">T<\/span><span class=\"den\">μ<\/span><\/span>) = √(<span class=\"frac\"><span class=\"num\">3gx<\/span><span class=\"den\">2<\/span><\/span>). Acceleration a = v<span class=\"frac\"><span class=\"num\">dv<\/span><span class=\"den\">dx<\/span><\/span> = <span class=\"frac\"><span class=\"num\">3g<\/span><span class=\"den\">4<\/span><\/span> (constant everywhere, Option 2). Time from x = 0 to L: t = √(<span class=\"frac\"><span class=\"num\">2L<\/span><span class=\"den\">a<\/span><\/span>) = √(<span class=\"frac\"><span class=\"num\">8L<\/span><span class=\"den\">3g<\/span><\/span>) (Option 3).",
+    "svg": ""
+  },
+  {
+    "id": 9,
+    "type": "mmcq",
+    "topic": "Resonance Tube • JEE Advanced 2018 (Multi-Correct)",
+    "text": "In an experiment to measure the speed of sound by a resonating air column, a tuning fork of frequency 500 Hz is used. The length of the air column is varied by changing the level of water in the resonance tube. Two successive resonances are heard at air columns of length 50.7 cm and 83.9 cm. Which of the following statements is (are) true? [JEE Advanced 2018]",
+    "options": [
+      "The speed of sound determined from this experiment is 332 m s⁻¹.",
+      "The end correction in this experiment is 0.9 cm.",
+      "The wavelength of the sound wave is 66.4 cm.",
+      "The resonance at 50.7 cm corresponds to the fundamental harmonic."
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "solution": "Successive resonance difference: <span class=\"frac\"><span class=\"num\">λ<\/span><span class=\"den\">2<\/span><\/span> = 83.9 − 50.7 = 33.2 cm ⇒ λ = 66.4 cm (Option 3). Speed v = fλ = 500 × 0.664 = 332 m/s (Option 1). Since λ/4 = 16.6 cm, 50.7 cm corresponds to the 3<sup>rd<\/sup> harmonic (3λ/4 = 49.8 cm, NOT fundamental — Option 4 false), with end-correction magnitude 0.9 cm (KPP Answer Key: 1, 2, 3).",
+    "svg": ""
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "topic": "Standing Wave Systems • IIT-JEE 2011 Match",
+    "text": "Column-I shows four systems, each of the same length L, for producing standing waves. Match each system with statements in Column-II describing wave nature and fundamental wavelength λ<sub>f<\/sub>:<br><b>(A)<\/b> Pipe closed at one end &nbsp; <b>(B)<\/b> Pipe open at both ends &nbsp; <b>(C)<\/b> Stretched wire clamped at both ends &nbsp; <b>(D)<\/b> Stretched wire clamped at both ends and mid-point<br><b>Column-II:<\/b> (p) Longitudinal waves, (q) Transverse waves, (r) λ<sub>f<\/sub> = L, (s) λ<sub>f<\/sub> = 2L, (t) λ<sub>f<\/sub> = 4L [IIT-JEE 2011]",
+    "options": [
+      "(A) p, t; (B) p, s; (C) q, s; (D) q, r",
+      "(A) p, s; (B) p, t; (C) q, r; (D) q, s",
+      "(A) q, t; (B) q, s; (C) p, s; (D) p, r",
+      "(A) p, t; (B) p, r; (C) q, s; (D) q, s"
+    ],
+    "answer": 1,
+    "solution": "Organ pipes carry longitudinal sound waves (p): closed pipe has λ<sub>f<\/sub> = 4L (t), open pipe has λ<sub>f<\/sub> = 2L (s). Stretched wires carry transverse waves (q): clamped at ends gives λ<sub>f<\/sub> = 2L (s), clamped at ends & midpoint forces a node at L/2 giving λ<sub>f<\/sub> = L (r).",
+    "svg": "<svg viewBox=\"0 0 320 120\" width=\"320\" height=\"120\" style=\"max-width:100%;background:#0f172a;border-radius:10px;border:1px solid #334155;display:block;margin:8px 0;\">\n  <text x=\"10\" y=\"20\" fill=\"#38bdf8\" font-size=\"10\" font-weight=\"700\">(A) Closed Pipe<\/text>\n  <polyline points=\"118,12 18,12 18,36 118,36\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1.8\" transform=\"translate(0,14)\"/>\n  <text x=\"18\" y=\"61\" fill=\"#94a3b8\" font-size=\"9\">0<\/text><text x=\"112\" y=\"61\" fill=\"#94a3b8\" font-size=\"9\">L<\/text>\n\n  <text x=\"172\" y=\"20\" fill=\"#38bdf8\" font-size=\"10\" font-weight=\"700\">(B) Open Pipe<\/text>\n  <line x1=\"175\" y1=\"26\" x2=\"275\" y2=\"26\" stroke=\"#e2e8f0\" stroke-width=\"1.8\"/>\n  <line x1=\"175\" y1=\"50\" x2=\"275\" y2=\"50\" stroke=\"#e2e8f0\" stroke-width=\"1.8\"/>\n  <text x=\"175\" y=\"61\" fill=\"#94a3b8\" font-size=\"9\">0<\/text><text x=\"270\" y=\"61\" fill=\"#94a3b8\" font-size=\"9\">L<\/text>\n\n  <text x=\"10\" y=\"80\" fill=\"#a78bfa\" font-size=\"10\" font-weight=\"700\">(C) Clamped Ends<\/text>\n  <line x1=\"18\" y1=\"88\" x2=\"18\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n  <line x1=\"118\" y1=\"88\" x2=\"118\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n  <line x1=\"18\" y1=\"98\" x2=\"118\" y2=\"98\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <text x=\"18\" y=\"116\" fill=\"#94a3b8\" font-size=\"9\">0<\/text><text x=\"112\" y=\"116\" fill=\"#94a3b8\" font-size=\"9\">L<\/text>\n\n  <text x=\"172\" y=\"80\" fill=\"#a78bfa\" font-size=\"10\" font-weight=\"700\">(D) Clamped Mid-point<\/text>\n  <line x1=\"175\" y1=\"88\" x2=\"175\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n  <line x1=\"275\" y1=\"88\" x2=\"275\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n  <line x1=\"175\" y1=\"98\" x2=\"275\" y2=\"98\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <circle cx=\"225\" cy=\"98\" r=\"3.5\" fill=\"#fbbf24\"/>\n  <text x=\"175\" y=\"116\" fill=\"#94a3b8\" font-size=\"9\">0<\/text><text x=\"218\" y=\"116\" fill=\"#fbbf24\" font-size=\"9\">L/2<\/text><text x=\"270\" y=\"116\" fill=\"#94a3b8\" font-size=\"9\">L<\/text>\n<\/svg>"
+  },
+  {
+    "id": 11,
+    "type": "mcq",
+    "topic": "Resonance Column & End Correction • JEE 2012",
+    "text": "A student is performing the experiment of Resonance Column. The diameter of the column tube is 4 cm. The frequency of the tuning fork is 512 Hz. The air temperature is 38°C in which the speed of sound is 336 m/s. The zero of the metre scale coincides with the top end of the Resonance column tube. When the first resonance occurs, the reading of the water level in the column is: [JEE 2012]",
+    "options": [
+      "14.0 cm",
+      "15.2 cm",
+      "16.4 cm",
+      "17.6 cm"
+    ],
+    "answer": 2,
+    "solution": "For first resonance: l<sub>1<\/sub> + e = <span class=\"frac\"><span class=\"num\">v<\/span><span class=\"den\">4f<\/span><\/span> = <span class=\"frac\"><span class=\"num\">336<\/span><span class=\"den\">4 × 512<\/span><\/span> = 0.164 m = 16.4 cm. End correction e = 0.3 d = 0.3 × 4 = 1.2 cm. Hence l<sub>1<\/sub> = 16.4 − 1.2 = 15.2 cm.",
+    "svg": ""
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "topic": "Resonance Column Gas Identification • JEE Adv 2014",
+    "text": "A student is performing an experiment using a resonance column and a tuning fork of frequency 244 s⁻¹. The air in the tube is replaced by another gas. If the minimum height at which resonance occurs is (0.350 ± 0.005) m, the gas in the tube is (Given: √(167RT) = 640 J<sup>1/2<\/sup> mol<sup>−1/2<\/sup>; √(140RT) = 590 J<sup>1/2<\/sup> mol<sup>−1/2<\/sup>): [JEE Advanced 2014]",
+    "options": [
+      "Neon (M = 20, √(<span class=\"frac\"><span class=\"num\">10<\/span><span class=\"den\">20<\/span><\/span>) = <span class=\"frac\"><span class=\"num\">7<\/span><span class=\"den\">10<\/span><\/span>)",
+      "Nitrogen (M = 28, √(<span class=\"frac\"><span class=\"num\">10<\/span><span class=\"den\">28<\/span><\/span>) = <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">5<\/span><\/span>)",
+      "Oxygen (M = 32, √(<span class=\"frac\"><span class=\"num\">10<\/span><span class=\"den\">32<\/span><\/span>) = <span class=\"frac\"><span class=\"num\">9<\/span><span class=\"den\">16<\/span><\/span>)",
+      "Argon (M = 36, √(<span class=\"frac\"><span class=\"num\">10<\/span><span class=\"den\">36<\/span><\/span>) = <span class=\"frac\"><span class=\"num\">17<\/span><span class=\"den\">32<\/span><\/span>)"
+    ],
+    "answer": 4,
+    "solution": "Measured speed v = 4fl<sub>1<\/sub> = 4(244)(0.350 ± 0.005) = 341.6 ± 4.9 m/s (336.7 to 346.5 m/s). For monoatomic Argon (γ = 1.67): v = √(167RT) · √(10/M) = 640 × <span class=\"frac\"><span class=\"num\">17<\/span><span class=\"den\">32<\/span><\/span> = 340 m/s, which lies right inside the experimental range!",
+    "svg": ""
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "topic": "End Correction Formula",
+    "text": "If l<sub>1<\/sub> and l<sub>2<\/sub> are the lengths of air column for the first and second resonance when a tuning fork of frequency n is sounded on a resonance tube, then the distance of the displacement antinode from the top end of the resonance tube is:",
+    "options": [
+      "2(l₂ − l₁)",
+      "<span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span>(2l₁ − l₂)",
+      "<span class=\"frac\"><span class=\"num\">l₂ − 3l₁<\/span><span class=\"den\">2<\/span><\/span>",
+      "<span class=\"frac\"><span class=\"num\">l₂ − l₁<\/span><span class=\"den\">2<\/span><\/span>"
+    ],
+    "answer": 3,
+    "solution": "l<sub>1<\/sub> + e = <span class=\"frac\"><span class=\"num\">λ<\/span><span class=\"den\">4<\/span><\/span> and l<sub>2<\/sub> + e = <span class=\"frac\"><span class=\"num\">3λ<\/span><span class=\"den\">4<\/span><\/span>. Eliminating λ: l<sub>2<\/sub> + e = 3(l<sub>1<\/sub> + e) ⇒ 2e = l<sub>2<\/sub> − 3l<sub>1<\/sub> ⇒ e = <span class=\"frac\"><span class=\"num\">l₂ − 3l₁<\/span><span class=\"den\">2<\/span><\/span>.",
+    "svg": ""
+  },
+  {
+    "id": 14,
+    "type": "mmcq",
+    "topic": "Longitudinal Sound Wave • Multiple Correct",
+    "text": "The particle displacement of a travelling longitudinal wave is represented by S = S(x, t). The midpoints of a compression zone and an adjacent rarefaction zone are represented by 'C' and 'R'. Which of the following is/are true?",
+    "options": [
+      "|∂S/∂x|<sub>C<\/sub> = |∂S/∂x|<sub>R<\/sub>",
+      "|∂S/∂t|<sub>C<\/sub> = |∂S/∂t|<sub>R<\/sub> = 0",
+      "(pressure)<sub>C<\/sub> − (pressure)<sub>R<\/sub> = 2 |∂S/∂x|<sub>C<\/sub> × Bulk modulus of air",
+      "Particles of air are stationary mid-way between 'C' and 'R'."
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "solution": "Excess pressure ΔP = −B(∂S/∂x). At C and R, |∂S/∂x| is maximum and equal (1 true), so P<sub>C<\/sub> − P<sub>R<\/sub> = 2B|∂S/∂x|<sub>C<\/sub> (3 true). Since particle velocity v<sub>p<\/sub> = ∂S/∂t = −v(∂S/∂x), velocity is MAXIMUM at C and R (2 false), and ZERO (stationary) mid-way between C and R where strain ∂S/∂x = 0 (4 true).",
+    "svg": ""
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "topic": "Spherical Wave Equation",
+    "text": "Which of the following is the equation of a spherical wave?",
+    "options": [
+      "S = S₀ sin(Kx − ωt)",
+      "S = S₀ cos(Kx − ωt)",
+      "S = (S₀ / x) sin(ωt − Kx)",
+      "S = (S₀ / x²) sin(ωt − Kx)"
+    ],
+    "answer": 3,
+    "solution": "For a spherical wave from a point source, intensity I ∝ <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">x²<\/span><\/span>. Since I ∝ (Amplitude)², amplitude falls off as <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">x<\/span><\/span>, giving S = (<span class=\"frac\"><span class=\"num\">S₀<\/span><span class=\"den\">x<\/span><\/span>) sin(ωt − Kx).",
+    "svg": ""
+  },
+  {
+    "id": 16,
+    "type": "mcq",
+    "topic": "Pitch vs Intensity in Air Column",
+    "text": "A note is produced when you blow air across the top of a test tube. Two students were asked about the effect of blowing harder:<br><b>Student-A:<\/b> The pitch of sound would increase.<br><b>Student-B:<\/b> The intensity of sound would increase.",
+    "options": [
+      "A is correct, B is wrong",
+      "B is correct, A is wrong",
+      "Both are correct",
+      "Both are wrong"
+    ],
+    "answer": 2,
+    "solution": "Blowing harder supplies greater acoustic energy, increasing amplitude and intensity (Student-B is correct). Pitch depends on the natural resonant frequency of the fixed tube length (Student-A is wrong).",
+    "svg": ""
+  },
+  {
+    "id": 17,
+    "type": "mcq",
+    "topic": "Longitudinal vs Transverse Speed in Wire",
+    "text": "The speed of longitudinal wave is 100 times the speed of transverse wave in a taut brass wire. If the Young's modulus of brass is 1.0 × 10¹¹ N/m², the stress in the wire is:",
+    "options": [
+      "1.0 × 10⁷ N/m²",
+      "1.0 × 10⁶ N/m²",
+      "1.0 × 10⁵ N/m²",
+      "1.0 × 10⁸ N/m²"
+    ],
+    "answer": 1,
+    "solution": "v<sub>L<\/sub> = √(<span class=\"frac\"><span class=\"num\">Y<\/span><span class=\"den\">ρ<\/span><\/span>) and v<sub>T<\/sub> = √(<span class=\"frac\"><span class=\"num\">σ<\/span><span class=\"den\">ρ<\/span><\/span>). Given <span class=\"frac\"><span class=\"num\">v<sub>L<\/sub><\/span><span class=\"den\">v<sub>T<\/sub><\/span><\/span> = 100 ⇒ <span class=\"frac\"><span class=\"num\">Y<\/span><span class=\"den\">σ<\/span><\/span> = 10⁴ ⇒ σ = <span class=\"frac\"><span class=\"num\">1.0 × 10¹¹<\/span><span class=\"den\">10⁴<\/span><\/span> = 1.0 × 10⁷ N/m².",
+    "svg": ""
+  },
+  {
+    "id": 18,
+    "type": "mcq",
+    "topic": "Closed Organ Pipe Pressure • IIT-JEE 1998",
+    "text": "The air column in a pipe closed at one end is made to vibrate in its second overtone by a tuning fork of frequency 440 Hz. Speed of sound = 330 m s⁻¹ (neglect end corrections). Let P<sub>0<\/sub> be mean pressure and ΔP<sub>0<\/sub> be maximum pressure amplitude. Find:<br>(a) Length L of air column &nbsp; (b) Pressure amplitude at middle of column<br>(c) Max &amp; min pressure at open end &nbsp; (d) Max &amp; min pressure at closed end [IIT-1998]",
+    "options": [
+      "(a) <span class=\"frac\"><span class=\"num\">15<\/span><span class=\"den\">16<\/span><\/span> m, &nbsp;(b) <span class=\"frac\"><span class=\"num\">ΔP₀<\/span><span class=\"den\">√2<\/span><\/span>, &nbsp;(c) P₀ (mean pressure), &nbsp;(d) P₀ + ΔP₀, P₀ − ΔP₀",
+      "(a) <span class=\"frac\"><span class=\"num\">9<\/span><span class=\"den\">16<\/span><\/span> m, &nbsp;(b) <span class=\"frac\"><span class=\"num\">ΔP₀<\/span><span class=\"den\">2<\/span><\/span>, &nbsp;(c) P₀ + ΔP₀, &nbsp;(d) P₀ (mean pressure)",
+      "(a) <span class=\"frac\"><span class=\"num\">15<\/span><span class=\"den\">16<\/span><\/span> m, &nbsp;(b) ΔP₀, &nbsp;(c) P₀ (mean pressure), &nbsp;(d) P₀ + ΔP₀, P₀ − ΔP₀",
+      "(a) <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">4<\/span><\/span> m, &nbsp;(b) <span class=\"frac\"><span class=\"num\">ΔP₀<\/span><span class=\"den\">√2<\/span><\/span>, &nbsp;(c) P₀ ± ΔP₀, &nbsp;(d) P₀ (mean pressure)"
+    ],
+    "answer": 1,
+    "solution": "(a) 2nd overtone = 5th harmonic: f = <span class=\"frac\"><span class=\"num\">5v<\/span><span class=\"den\">4L<\/span><\/span> ⇒ L = <span class=\"frac\"><span class=\"num\">5 × 330<\/span><span class=\"den\">4 × 440<\/span><\/span> = <span class=\"frac\"><span class=\"num\">15<\/span><span class=\"den\">16<\/span><\/span> m.<br>(b) ΔP(x) = ΔP<sub>0<\/sub>|sin(kx)| with kL = <span class=\"frac\"><span class=\"num\">5π<\/span><span class=\"den\">2<\/span><\/span>. At x = L/2: |sin(<span class=\"frac\"><span class=\"num\">5π<\/span><span class=\"den\">4<\/span><\/span>)| = <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">√2<\/span><\/span> ⇒ <span class=\"frac\"><span class=\"num\">ΔP₀<\/span><span class=\"den\">√2<\/span><\/span>.<br>(c) Open end is a pressure node ⇒ max &amp; min pressure both equal P<sub>0<\/sub>.<br>(d) Closed end is a pressure antinode ⇒ P<sub>0<\/sub> + ΔP<sub>0<\/sub> and P<sub>0<\/sub> − ΔP<sub>0<\/sub>.",
+    "svg": ""
+  },
+  {
+    "id": 19,
+    "type": "num",
+    "topic": "Sonometer Beats & Tension • Numerical",
+    "text": "A stretched uniform wire of a sonometer between two fixed knife edges, when vibrating in its second harmonic, gives 1 beat per second with a vibrating tuning fork of frequency 200 Hz. Find the percentage change in the tension of the wire to be in unison with the tuning fork (in %):",
+    "options": [],
+    "answer": "1",
+    "solution": "Beat frequency Δf = 1 Hz with f = 200 Hz ⇒ <span class=\"frac\"><span class=\"num\">Δf<\/span><span class=\"den\">f<\/span><\/span> × 100% = <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">200<\/span><\/span> × 100% = 0.5%. Since f ∝ √T, percentage change in tension <span class=\"frac\"><span class=\"num\">ΔT<\/span><span class=\"den\">T<\/span><\/span> × 100% = 2(<span class=\"frac\"><span class=\"num\">Δf<\/span><span class=\"den\">f<\/span><\/span> × 100%) = 2 × 0.5% = 1%.",
+    "svg": ""
+  },
+  {
+    "id": 20,
+    "type": "mcq",
+    "topic": "Gas-Filled Organ Pipes • JEE 2002",
+    "text": "Two narrow cylindrical pipes A and B have the same length. Pipe A (open at both ends) is filled with a monoatomic gas of molar mass M<sub>A<\/sub>. Pipe B (open at one end, closed at the other) is filled with a diatomic gas of molar mass M<sub>B<\/sub>. Both gases are at the same temperature.<br>(a) If the 2<sup>nd<\/sup> harmonic of pipe A equals the 3<sup>rd<\/sup> harmonic of pipe B, find M<sub>A<\/sub>/M<sub>B<\/sub>.<br>(b) Now the open end of pipe B is also closed. Find the ratio of fundamental frequency of pipe A to pipe B: [JEE 2002]",
+    "options": [
+      "(a) 2.116, &nbsp;(b) <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">4<\/span><\/span>",
+      "(a) 1.587, &nbsp;(b) <span class=\"frac\"><span class=\"num\">4<\/span><span class=\"den\">3<\/span><\/span>",
+      "(a) 2.116, &nbsp;(b) <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">2<\/span><\/span>",
+      "(a) 0.472, &nbsp;(b) <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">4<\/span><\/span>"
+    ],
+    "answer": 1,
+    "solution": "(a) 2(<span class=\"frac\"><span class=\"num\">v<sub>A<\/sub><\/span><span class=\"den\">2L<\/span><\/span>) = 3(<span class=\"frac\"><span class=\"num\">v<sub>B<\/sub><\/span><span class=\"den\">4L<\/span><\/span>) ⇒ <span class=\"frac\"><span class=\"num\">v<sub>A<\/sub><\/span><span class=\"den\">v<sub>B<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">4<\/span><\/span>. Since v = √(γRT/M), <span class=\"frac\"><span class=\"num\">M<sub>A<\/sub><\/span><span class=\"den\">M<sub>B<\/sub><\/span><\/span> = (<span class=\"frac\"><span class=\"num\">v<sub>B<\/sub><\/span><span class=\"den\">v<sub>A<\/sub><\/span><\/span>)²(<span class=\"frac\"><span class=\"num\">γ<sub>A<\/sub><\/span><span class=\"den\">γ<sub>B<\/sub><\/span><\/span>) = (<span class=\"frac\"><span class=\"num\">16<\/span><span class=\"den\">9<\/span><\/span>)(<span class=\"frac\"><span class=\"num\">5/3<\/span><span class=\"den\">7/5<\/span><\/span>) = <span class=\"frac\"><span class=\"num\">400<\/span><span class=\"den\">189<\/span><\/span> ≈ 2.116.<br>(b) With both ends of B closed, fundamental f<sub>B<\/sub>′ = <span class=\"frac\"><span class=\"num\">v<sub>B<\/sub><\/span><span class=\"den\">2L<\/span><\/span>, so <span class=\"frac\"><span class=\"num\">f<sub>A<\/sub><\/span><span class=\"den\">f<sub>B<\/sub>′<\/span><\/span> = <span class=\"frac\"><span class=\"num\">v<sub>A<\/sub><\/span><span class=\"den\">v<sub>B<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"num\">3<\/span><span class=\"den\">4<\/span><\/span>.",
+    "svg": ""
+  },
+  {
+    "id": 21,
+    "type": "mcq",
+    "topic": "Open & Closed Pipes in Different Gases",
+    "text": "An open organ pipe filled with air has a fundamental frequency 500 Hz. The first harmonic of another organ pipe closed at one end and filled with carbon dioxide has the same frequency as that of the first harmonic of the open organ pipe. Calculate the length of each pipe (v<sub>air<\/sub> = 330 m/s, v<sub>CO₂<\/sub> = 264 m/s):",
+    "options": [
+      "33 cm and 13.2 cm",
+      "33 cm and 26.4 cm",
+      "66 cm and 13.2 cm",
+      "16.5 cm and 13.2 cm"
+    ],
+    "answer": 1,
+    "solution": "Open pipe (air): L<sub>open<\/sub> = <span class=\"frac\"><span class=\"num\">v<sub>air<\/sub><\/span><span class=\"den\">2f<\/span><\/span> = <span class=\"frac\"><span class=\"num\">330<\/span><span class=\"den\">2 × 500<\/span><\/span> = 0.33 m = 33 cm. Closed pipe (CO₂): L<sub>closed<\/sub> = <span class=\"frac\"><span class=\"num\">v<sub>CO₂<\/sub><\/span><span class=\"den\">4f<\/span><\/span> = <span class=\"frac\"><span class=\"num\">264<\/span><span class=\"den\">4 × 500<\/span><\/span> = 0.132 m = 13.2 cm.",
+    "svg": ""
+  },
+  {
+    "id": 22,
+    "type": "mcq",
+    "topic": "Longitudinal Vibration of Clamped Rod",
+    "text": "A steel rod having a length of 1 m is fastened at its middle. Assuming Young's modulus Y = 2 × 10¹¹ Pa and density ρ = 8 g/cm³, find the fundamental frequency of longitudinal vibration and the frequency of its first overtone:",
+    "options": [
+      "2.5 kHz, 5.0 kHz",
+      "2.5 kHz, 7.5 kHz",
+      "5.0 kHz, 10.0 kHz",
+      "1.25 kHz, 3.75 kHz"
+    ],
+    "answer": 2,
+    "solution": "Speed of longitudinal waves v = √(<span class=\"frac\"><span class=\"num\">Y<\/span><span class=\"den\">ρ<\/span><\/span>) = √(<span class=\"frac\"><span class=\"num\">2 × 10¹¹<\/span><span class=\"den\">8000<\/span><\/span>) = 5000 m/s. Clamped at midpoint (node at centre, antinodes at both free ends): f<sub>1<\/sub> = <span class=\"frac\"><span class=\"num\">v<\/span><span class=\"den\">2L<\/span><\/span> = <span class=\"frac\"><span class=\"num\">5000<\/span><span class=\"den\">2<\/span><\/span> = 2.5 kHz. Only odd harmonics occur, so first overtone = 3f<sub>1<\/sub> = 7.5 kHz.",
+    "svg": ""
+  },
+  {
+    "id": 23,
+    "type": "mcq",
+    "topic": "Sound Speed vs RMS Speed of Gas",
+    "text": "In a mixture of gases, the average number of degrees of freedom per molecule is 6. The rms speed of the molecules of the gas is c. Find the velocity of sound in the gas:",
+    "options": [
+      "<span class=\"frac\"><span class=\"num\">c<\/span><span class=\"den\">√3<\/span><\/span>",
+      "<span class=\"frac\"><span class=\"num\">2c<\/span><span class=\"den\">3<\/span><\/span>",
+      "<span class=\"frac\"><span class=\"num\">√2 c<\/span><span class=\"den\">3<\/span><\/span>",
+      "<span class=\"frac\"><span class=\"num\">c<\/span><span class=\"den\">2<\/span><\/span>"
+    ],
+    "answer": 2,
+    "solution": "For f = 6, γ = 1 + <span class=\"frac\"><span class=\"num\">2<\/span><span class=\"den\">f<\/span><\/span> = <span class=\"frac\"><span class=\"num\">4<\/span><span class=\"den\">3<\/span><\/span>. Since c = √(<span class=\"frac\"><span class=\"num\">3RT<\/span><span class=\"den\">M<\/span><\/span>) and v<sub>s<\/sub> = √(<span class=\"frac\"><span class=\"num\">γRT<\/span><span class=\"den\">M<\/span><\/span>), we get v<sub>s<\/sub> = c√(<span class=\"frac\"><span class=\"num\">γ<\/span><span class=\"den\">3<\/span><\/span>) = c√(<span class=\"frac\"><span class=\"num\">4<\/span><span class=\"den\">9<\/span><\/span>) = <span class=\"frac\"><span class=\"num\">2c<\/span><span class=\"den\">3<\/span><\/span>.",
+    "svg": ""
+  },
+  {
+    "id": 24,
+    "type": "mcq",
+    "topic": "Sound Wave Intensity",
+    "text": "Find the intensity of a sound wave whose frequency is 250 Hz, displacement amplitude is 1 × 10⁻⁸ m, density of the medium is 1 kg/m³, and bulk modulus of elasticity of the medium is 400 N/m²:",
+    "options": [
+      "<span class=\"frac\"><span class=\"num\">π² × 10⁻⁹<\/span><span class=\"den\">4<\/span><\/span> W/m²",
+      "<span class=\"frac\"><span class=\"num\">π² × 10⁻⁹<\/span><span class=\"den\">2<\/span><\/span> W/m²",
+      "<span class=\"frac\"><span class=\"num\">π² × 10⁻¹⁰<\/span><span class=\"den\">4<\/span><\/span> W/m²",
+      "π² × 10⁻⁹ W/m²"
+    ],
+    "answer": 1,
+    "solution": "Wave speed v = √(<span class=\"frac\"><span class=\"num\">B<\/span><span class=\"den\">ρ<\/span><\/span>) = √(<span class=\"frac\"><span class=\"num\">400<\/span><span class=\"den\">1<\/span><\/span>) = 20 m/s, ω = 2πf = 500π rad/s. Intensity I = <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span>ρω²A²v = <span class=\"frac\"><span class=\"num\">1<\/span><span class=\"den\">2<\/span><\/span>(1)(500π)²(10⁻⁸)²(20) = 2.5 × 10⁻¹⁰ π² = <span class=\"frac\"><span class=\"num\">π² × 10⁻⁹<\/span><span class=\"den\">4<\/span><\/span> W/m².",
+    "svg": ""
+  },
+  {
+    "id": 25,
+    "type": "num",
+    "topic": "Temperature Dependence of Sound Speed • Numerical",
+    "text": "The speed of sound as measured by a student in the laboratory on a winter day is 340 m/s when the room temperature is 17°C. What speed (in m/s, nearest integer) will another student measure repeating the experiment on a day when the room temperature is 32°C?",
+    "options": [],
+    "answer": "349",
+    "solution": "v ∝ √T (in Kelvin). v<sub>2<\/sub> = 340 × √(<span class=\"frac\"><span class=\"num\">273 + 32<\/span><span class=\"den\">273 + 17<\/span><\/span>) = 340 × √(<span class=\"frac\"><span class=\"num\">305<\/span><span class=\"den\">290<\/span><\/span>) = 340 × 1.0255 ≈ 348.7 ≈ 349 m/s.",
+    "svg": ""
+  }
+];
+const NAME_KEY = "kpp_student_name";
+
+let selectedScope = "all", pool = [], idx = 0, roundNum = 1, fontSize = 16, examActive = false, currentLabel = "Yakeen 2.0 2027";
+let answers = {}, visited = {}, marked = {}, qTime = {}, conf = {};
+let mainSec = 0, durSec = 2700, stopwatch = false, blitz = false, egoOn = true, livePtr = false;
+let mcqPos = 4, mcqNeg = -1, numPos = 4, numNeg = 0;
+let mainTimerId = null, qClockId = null, blitzLeft = 20;
+
+document.getElementById("studentNameInput").value = localStorage.getItem(NAME_KEY) || "";
+document.getElementById("studentNameInput").addEventListener("input", e => localStorage.setItem(NAME_KEY, e.target.value.trim()));
+
+function safeJson(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+function getVaultObj() { return window.KPPTracker ? window.KPPTracker.getVault() : safeJson("kpp_global_vault_v2", {}); }
+function upsertVault(key, patch) {
+  if (window.KPPTracker) return window.KPPTracker.upsertItem(key, patch);
+  const v = getVaultObj();
+  v[key] = Object.assign({}, v[key] || { tags: [], note: "", wrong: false }, patch);
+  try { localStorage.setItem("kpp_global_vault_v2", JSON.stringify(v)); } catch (e) {}
+  return v[key];
+}
+function vKey(q) { return KPP_ID + "::Q" + q.id; }
+
+function saveDraft() {
+  if (!examActive || !pool.length) return;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      started: true, submitted: false, label: currentLabel,
+      poolIds: pool.map(q => q.id), idx, roundNum, answers, visited, marked, qTime, conf,
+      mainSec, durSec, stopwatch, blitz, egoOn, livePtr, mcqPos, mcqNeg, numPos, numNeg, updatedAt: Date.now()
+    }));
+    const p = document.getElementById("autoSavePill");
+    if (p) p.textContent = "✓ Saved " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {}
+}
+function clearDraft() { try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} }
+function getSavedResults() { return safeJson(RESULTS_KEY, []); }
+function saveResults(arr) { try { localStorage.setItem(RESULTS_KEY, JSON.stringify(arr.slice(0, 20))); } catch (e) {} }
+
+function classifyStrategy(q) {
+  if (q.type === "mmcq") return { label: "⚡ Multi-Correct (Careful!)", target: 75 };
+  if (q.type === "num") return { label: "🔢 Numerical / Precision", target: 60 };
+  const len = (q.text || "").replace(/<[^>]+>/g, "").length;
+  if (len < 160) return { label: "⚡ Fast Sitter", target: 30 };
+  return { label: "🎯 High-Yield Waves Concept", target: 55 };
+}
+
+function fmtClock(s) {
+  s = Math.max(0, Number(s) || 0);
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+
+function renderSetupPanels() {
+  const dr = safeJson(STORAGE_KEY, null);
+  const rb = document.getElementById("resumeBanner");
+  if (dr && dr.started && !dr.submitted && Array.isArray(dr.poolIds) && dr.poolIds.length) {
+    const ansCnt = Object.keys(dr.answers || {}).filter(i => {
+      const a = dr.answers[i]; return Array.isArray(a) ? a.length > 0 : (a !== undefined && a !== null && String(a).trim() !== "");
+    }).length;
+    rb.classList.remove("hidden");
+    rb.innerHTML = `<div style="font-size:0.75rem;font-weight:800;color:#fbbf24;letter-spacing:0.05em;margin-bottom:6px;">⏳ UNFINISHED KPP 51 AUTO-SAVED</div>
+      <div class="hist-row">
+        <div><b style="color:#fff;">${dr.label || "KPP 51"}</b> &bull; <span style="color:#fde68a;">${ansCnt}/${dr.poolIds.length} answered • At Q${(dr.idx || 0) + 1} • Elapsed ${fmtClock(dr.mainSec)}</span></div>
+        <div style="display:flex;gap:8px;">
+          <button class="hbtn r2" id="resumeNowBtn">▶ Resume Test</button>
+          <button class="hbtn" id="discardDrBtn" style="border-color:#7f1d1d;color:#fca5a5;">✕ Discard</button>
+        </div>
+      </div>`;
+    document.getElementById("resumeNowBtn").addEventListener("click", () => {
+      const rebuilt = dr.poolIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      if (rebuilt.length) startWithPool(rebuilt, dr.label || "Resumed KPP 51", dr);
+    });
+    document.getElementById("discardDrBtn").addEventListener("click", () => { clearDraft(); renderSetupPanels(); });
+  } else {
+    rb.classList.add("hidden");
+  }
+
+  const list = getSavedResults();
+  const hp = document.getElementById("savedHistoryPanel");
+  if (!list.length) { hp.classList.add("hidden"); return; }
+  hp.classList.remove("hidden");
+  hp.innerHTML = `<div style="font-size:0.75rem;font-weight:800;color:#38bdf8;letter-spacing:0.05em;margin-bottom:6px;">📊 SAVED KPP 51 SCORE &amp; ANALYSIS REPORTS</div>` +
+    list.slice(0, 6).map(r => {
+      const dt = r.ts ? new Date(r.ts).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+      return `<div class="hist-row">
+        <div><b style="color:#fff;">${r.label}</b> <span style="color:#94a3b8;font-size:0.76rem;">(${dt})</span><br>
+        <b style="color:#38bdf8;">${r.score}/${r.maxMarks}</b> &bull; <span style="color:#4ade80;">✓${r.correct}</span> <span style="color:#f87171;">✕${r.wrong}</span> <span style="color:#fbbf24;">⏭${r.skipped}</span> &bull; <b>${r.acc}%</b></div>
+        <button class="hbtn pdf" data-vr="${r.id}">📊 View Analysis</button>
+      </div>`;
+    }).join("");
+  hp.querySelectorAll("[data-vr]").forEach(b => b.addEventListener("click", () => openSavedResult(b.dataset.vr)));
+}
+
+document.getElementById("scopeRow").querySelectorAll(".scope-pill").forEach(p => {
+  p.addEventListener("click", () => {
+    document.getElementById("scopeRow").querySelectorAll(".scope-pill").forEach(x => x.classList.remove("active"));
+    p.classList.add("active");
+    selectedScope = p.dataset.scope;
+  });
+});
+
+function showSetup() {
+  examActive = false;
+  clearInterval(mainTimerId); clearInterval(qClockId);
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("setupScreen").classList.remove("hidden");
+  renderSetupPanels();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function startWithPool(customPool, label, restored) {
+  pool = customPool;
+  currentLabel = label;
+  if (!pool.length) { alert("No questions match this filter yet. Try Full KPP first!"); return; }
+
+  if (restored) {
+    idx = Math.min(restored.idx || 0, pool.length - 1);
+    roundNum = restored.roundNum || 1;
+    answers = restored.answers || {};
+    visited = restored.visited || {};
+    marked = restored.marked || {};
+    qTime = restored.qTime || {};
+    conf = restored.conf || {};
+    mainSec = restored.mainSec || 0;
+    durSec = restored.durSec || 2700;
+    stopwatch = !!restored.stopwatch; blitz = !!restored.blitz; egoOn = restored.egoOn !== false; livePtr = !!restored.livePtr;
+    mcqPos = restored.mcqPos || 4; mcqNeg = restored.mcqNeg !== undefined ? restored.mcqNeg : -1;
+    numPos = restored.numPos || 4; numNeg = restored.numNeg || 0;
+  } else {
+    idx = 0; roundNum = 1; answers = {}; visited = {}; marked = {}; qTime = {}; conf = {};
+    mainSec = 0;
+    stopwatch = document.getElementById("stopwatchChk").checked;
+    blitz = document.getElementById("blitzChk").checked;
+    egoOn = document.getElementById("egoChk").checked;
+    livePtr = document.getElementById("livePtrChk").checked;
+    durSec = Math.max(60, (Number(document.getElementById("durInput").value) || 45) * 60);
+    const mm = document.getElementById("mcqMarkSel").value.split(",").map(Number);
+    const nm = document.getElementById("numMarkSel").value.split(",").map(Number);
+    mcqPos = mm[0]; mcqNeg = mm[1]; numPos = nm[0]; numNeg = nm[1];
+  }
+
+  examActive = true;
+  document.getElementById("examSub").textContent = label + " • " + pool.length + " Questions";
+  document.getElementById("roundBtn").textContent = roundNum === 1 ? "Round 1 • Finish R1 →" : "Round 2 Active (R1 Skips & Marked)";
+  document.getElementById("setupScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "instant" });
+
+  renderQuestion(); saveDraft();
+  clearInterval(mainTimerId); clearInterval(qClockId);
+
+  mainTimerId = setInterval(() => {
+    mainSec++;
+    if (stopwatch) document.getElementById("mainTimer").textContent = "Elapsed: " + fmtClock(mainSec);
+    else {
+      const rem = Math.max(0, durSec - mainSec);
+      document.getElementById("mainTimer").textContent = "Time Left: " + fmtClock(rem);
+      if (rem === 0) submitTest(true);
+    }
+    if (mainSec % 5 === 0) saveDraft();
+  }, 1000);
+
+  blitzLeft = 20;
+  qClockId = setInterval(() => {
+    qTime[idx] = (qTime[idx] || 0) + 1;
+    const t = qTime[idx];
+    const clk = document.getElementById("qClock");
+    if (blitz) {
+      blitzLeft--;
+      clk.textContent = "⚡ " + blitzLeft + "s";
+      if (blitzLeft <= 0) { blitzLeft = 20; if (idx < pool.length - 1) { idx++; renderQuestion(); saveDraft(); } }
+    } else clk.textContent = "⏱ " + fmtClock(t);
+    if (egoOn && t >= 120) document.getElementById("egoBanner").classList.add("show");
+  }, 1000);
+}
+
+document.getElementById("startTestBtn").addEventListener("click", () => {
+  const name = document.getElementById("studentNameInput").value.trim();
+  if (!name) { alert("Please enter your name to start."); return; }
+  localStorage.setItem(NAME_KEY, name);
+  const v = getVaultObj();
+  let list = QUESTIONS.slice();
+  if (selectedScope !== "all") {
+    list = list.filter(q => {
+      const it = v[vKey(q)] || {};
+      const tg = it.tags || [];
+      if (selectedScope === "wrong") return it.wrong;
+      if (selectedScope === "star") return tg.indexOf("imp") > -1 || tg.indexOf("master") > -1;
+      if (selectedScope === "tough") return tg.indexOf("tough") > -1;
+      if (selectedScope === "r1skip") return tg.indexOf("r1skip") > -1;
+      return true;
+    });
+  }
+  startWithPool(list, "Yakeen 2.0 2027", null);
+});
+
+function isAns(i) {
+  const a = answers[i];
+  if (a === undefined || a === null) return false;
+  if (Array.isArray(a)) return a.length > 0;
+  return String(a).trim() !== "";
+}
+
+function renderPalette() {
+  const v = getVaultObj();
+  let cA = 0, cNA = 0, cNV = 0, cM = 0;
+  const grid = document.getElementById("palGrid");
+  grid.innerHTML = pool.map((q, i) => {
+    const ans = isAns(i), vis = !!visited[i], mk = !!marked[i];
+    let cls = "";
+    if (ans && mk) { cls = "st-ansmark"; cA++; cM++; }
+    else if (mk) { cls = "st-mark"; cM++; }
+    else if (ans) { cls = "st-ans"; cA++; }
+    else if (vis) { cls = "st-notans"; cNA++; }
+    else cNV++;
+    const tg = (v[vKey(q)] && v[vKey(q)].tags) || [];
+    let c = "";
+    if (tg.indexOf("master") > -1) c = "★★";
+    else if (tg.indexOf("imp") > -1) c = "★";
+    else if (tg.indexOf("tough") > -1) c = "🔥";
+    else if (tg.indexOf("r1skip") > -1) c = "🔄";
+    else if (tg.indexOf("fast") > -1) c = "⚡";
+    return `<button class="pal-btn ${cls} ${i === idx ? 'cur' : ''}" data-i="${i}">${i + 1}${c ? `<span class="pal-corner">${c}</span>` : ''}</button>`;
+  }).join("");
+  document.getElementById("cntAns").textContent = cA;
+  document.getElementById("cntNotAns").textContent = cNA;
+  document.getElementById("cntNotVis").textContent = cNV;
+  document.getElementById("cntMark").textContent = cM;
+  grid.querySelectorAll(".pal-btn").forEach(b => b.addEventListener("click", () => { idx = Number(b.dataset.i); blitzLeft = 20; renderQuestion(); saveDraft(); }));
+}
+
+function renderQuestion() {
+  visited[idx] = true;
+  const q = pool[idx];
+  const saved = getVaultObj()[vKey(q)] || { tags: [], note: "" };
+
+  document.getElementById("qNumLabel").textContent = `Question ${idx + 1} of ${pool.length} (KPP Q${q.id})`;
+  document.getElementById("qTypeBadge").textContent = q.type === "mmcq" ? "Multiple Correct (Select All)" : (q.type === "num" ? "Numerical / Integer" : "Single Choice MCQ");
+  document.getElementById("qTopicBadge").textContent = q.topic;
+  document.getElementById("qMarkInfo").textContent = q.type === "num" ? `Marks: +${numPos} / ${numNeg}` : `Marks: +${mcqPos} / ${mcqNeg}`;
+  document.getElementById("qClock").textContent = blitz ? ("⚡ " + blitzLeft + "s") : ("⏱ " + fmtClock(qTime[idx] || 0));
+  document.getElementById("egoBanner").classList.toggle("show", egoOn && (qTime[idx] || 0) >= 120);
+
+  const ptr = classifyStrategy(q);
+  const pEl = document.getElementById("qPtrBadge");
+  if (livePtr) { pEl.textContent = ptr.label; pEl.classList.remove("hidden"); }
+  else pEl.classList.add("hidden");
+
+  document.getElementById("qText").innerHTML = q.text;
+  document.getElementById("qSvg").innerHTML = q.svg || "";
+  document.querySelectorAll("[data-tag]").forEach(b => b.classList.toggle("on", (saved.tags || []).indexOf(b.dataset.tag) > -1));
+  document.getElementById("confSure").classList.toggle("on", conf[idx] === "sure");
+  document.getElementById("confGuess").classList.toggle("on", conf[idx] === "guess");
+  document.getElementById("marginNoteInput").value = saved.note || "";
+
+  const optsWrap = document.getElementById("qOpts");
+  const numWrap = document.getElementById("numWrap");
+  if (q.type === "num") {
+    optsWrap.innerHTML = "";
+    numWrap.classList.remove("hidden");
+    document.getElementById("numInput").value = answers[idx] || "";
+  } else {
+    numWrap.classList.add("hidden");
+    const chosen = Array.isArray(answers[idx]) ? answers[idx] : (answers[idx] ? [answers[idx]] : []);
+    const letters = ["A", "B", "C", "D"];
+    optsWrap.innerHTML = q.options.map((opt, oi) => {
+      const val = oi + 1;
+      const sel = chosen.includes(val) ? "sel" : "";
+      return `<div class="opt-card ${sel}" data-val="${val}"><span class="opt-badge">${letters[oi]}</span><div>${opt}</div></div>`;
+    }).join("");
+    optsWrap.querySelectorAll(".opt-card").forEach(el => {
+      el.addEventListener("click", () => {
+        const val = Number(el.dataset.val);
+        if (q.type === "mmcq") {
+          const prev = Array.isArray(answers[idx]) ? [...answers[idx]] : [];
+          answers[idx] = prev.includes(val) ? prev.filter(x => x !== val) : [...prev, val].sort();
+        } else answers[idx] = val;
+        renderQuestion(); saveDraft();
+      });
+    });
+  }
+  renderPalette();
+}
+
+document.querySelectorAll("[data-tag]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const q = pool[idx];
+    const cur = getVaultObj()[vKey(q)] || { tags: [] };
+    const tg = new Set(cur.tags || []);
+    if (tg.has(btn.dataset.tag)) tg.delete(btn.dataset.tag); else tg.add(btn.dataset.tag);
+    upsertVault(vKey(q), {
+      tags: Array.from(tg), label: "KPP 51 (Waves) • Q" + q.id,
+      preview: q.text.replace(/<[^>]+>/g, "").slice(0, 140), solution: q.solution, url: "kpp51.html"
+    });
+    renderQuestion();
+  });
+});
+
+document.getElementById("confSure").addEventListener("click", () => { conf[idx] = conf[idx] === "sure" ? null : "sure"; renderQuestion(); saveDraft(); });
+document.getElementById("confGuess").addEventListener("click", () => { conf[idx] = conf[idx] === "guess" ? null : "guess"; renderQuestion(); saveDraft(); });
+document.getElementById("marginNoteInput").addEventListener("input", e => {
+  const q = pool[idx];
+  upsertVault(vKey(q), { note: e.target.value, label: "KPP 51 (Waves) • Q" + q.id, preview: q.text.replace(/<[^>]+>/g, "").slice(0, 140), solution: q.solution, url: "kpp51.html" });
+});
+document.getElementById("numInput").addEventListener("input", e => { answers[idx] = e.target.value.trim(); renderPalette(); saveDraft(); });
+document.getElementById("pauseBtn").addEventListener("click", () => { saveDraft(); showSetup(); });
+document.getElementById("prevBtn").addEventListener("click", () => { if (idx > 0) { idx--; blitzLeft = 20; renderQuestion(); saveDraft(); } });
+document.getElementById("clearBtn").addEventListener("click", () => { delete answers[idx]; delete marked[idx]; renderQuestion(); saveDraft(); });
+document.getElementById("saveNextBtn").addEventListener("click", () => { if (idx < pool.length - 1) { idx++; blitzLeft = 20; renderQuestion(); saveDraft(); } });
+document.getElementById("markNextBtn").addEventListener("click", () => { marked[idx] = true; if (idx < pool.length - 1) { idx++; blitzLeft = 20; } renderQuestion(); saveDraft(); });
+document.getElementById("saveMarkBtn").addEventListener("click", () => { marked[idx] = true; renderQuestion(); saveDraft(); });
+document.getElementById("egoSkipBtn").addEventListener("click", () => {
+  const q = pool[idx];
+  const tg = new Set((getVaultObj()[vKey(q)] && getVaultObj()[vKey(q)].tags) || []); tg.add("r1skip");
+  upsertVault(vKey(q), { tags: Array.from(tg), label: "KPP 51 (Waves) • Q" + q.id, preview: q.text.replace(/<[^>]+>/g, "").slice(0, 140), solution: q.solution, url: "kpp51.html" });
+  if (idx < pool.length - 1) { idx++; blitzLeft = 20; }
+  renderQuestion(); saveDraft();
+});
+document.getElementById("roundBtn").addEventListener("click", () => {
+  roundNum = roundNum === 1 ? 2 : 1;
+  document.getElementById("roundBtn").textContent = roundNum === 1 ? "Round 1 • Finish R1 →" : "Round 2 Active (R1 Skips & Marked)";
+  if (roundNum === 2) {
+    const v = getVaultObj();
+    const n2 = pool.findIndex((q, i) => marked[i] || ((v[vKey(q)] && v[vKey(q)].tags || []).indexOf("r1skip") > -1));
+    if (n2 > -1) { idx = n2; renderQuestion(); }
+  }
+  saveDraft();
+});
+document.getElementById("padBtn").addEventListener("click", () => { if (window.toggleRoughPad) window.toggleRoughPad(); });
+document.getElementById("fsUp").addEventListener("click", () => { fontSize = Math.min(22, fontSize + 1); document.documentElement.style.setProperty("--qfs", fontSize + "px"); });
+document.getElementById("fsDown").addEventListener("click", () => { fontSize = Math.max(13, fontSize - 1); document.documentElement.style.setProperty("--qfs", fontSize + "px"); });
+document.getElementById("fullBtn").addEventListener("click", () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+});
+document.getElementById("reportBtn").addEventListener("click", () => {
+  const q = pool[idx];
+  const issue = prompt("Report an error in KPP 51 Q" + q.id + ":");
+  if (issue && issue.trim()) {
+    if (window.KPPTracker) window.KPPTracker.reportError("KPP 51 Waves", "Q" + q.id, issue.trim());
+    alert("Error report submitted. Thank you!");
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (!examActive) return;
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  const q = pool[idx];
+  if (["1", "2", "3", "4"].includes(e.key) && q.type !== "num") {
+    const val = Number(e.key);
+    if (q.type === "mmcq") {
+      const prev = Array.isArray(answers[idx]) ? [...answers[idx]] : [];
+      answers[idx] = prev.includes(val) ? prev.filter(x => x !== val) : [...prev, val].sort();
+    } else answers[idx] = val;
+    renderQuestion(); saveDraft();
+  } else if (e.key === "Enter") {
+    if (idx < pool.length - 1) { idx++; blitzLeft = 20; renderQuestion(); saveDraft(); }
+  } else if (e.key.toLowerCase() === "m") {
+    marked[idx] = !marked[idx]; renderPalette(); saveDraft();
+  }
+});
+
+function evalQ(q, u) {
+  let attempted = false, correct = false;
+  if (q.type === "num") {
+    attempted = u !== undefined && String(u).trim() !== "";
+    if (attempted) {
+      const a = parseFloat(u), b = parseFloat(q.answer);
+      correct = (!isNaN(a) && !isNaN(b) && Math.abs(a - b) <= 0.1) || String(u).trim() === String(q.answer).trim();
+    }
+  } else if (q.type === "mmcq") {
+    attempted = Array.isArray(u) && u.length > 0;
+    if (attempted) correct = [...q.answer].sort().join(",") === [...u].sort().join(",");
+  } else {
+    attempted = u !== undefined && u !== null;
+    if (attempted) correct = Number(u) === Number(q.answer);
+  }
+  return { attempted, correct };
+}
+
+function printPdf(mode, evaluated, summary) {
+  const v = getVaultObj();
+  const items = mode === "mistakes"
+    ? evaluated.filter(it => !it.correct || ((v[vKey(it.q)] && v[vKey(it.q)].tags) || []).some(t => t === "imp" || t === "master" || t === "tough"))
+    : evaluated;
+  if (!items.length) { alert("Zero mistakes or starred items to export!"); return; }
+  const letters = ["A", "B", "C", "D"];
+  const fmt = (val, type) => {
+    if (val === undefined || val === null || (Array.isArray(val) && !val.length)) return "Skipped";
+    if (type === "num") return String(val);
+    if (Array.isArray(val)) return val.map(x => letters[x - 1] || x).join(", ");
+    return letters[val - 1] || String(val);
+  };
+  const student = localStorage.getItem(NAME_KEY) || "NEET Aspirant";
+  const title = mode === "mistakes" ? "KPP 51: Waves — Mistakes & Starred Revision PDF" : "KPP 51: Waves — Complete Solutions PDF";
+  const rows = items.map(it => {
+    const q = it.q, saved = v[vKey(q)] || {};
+    const stTxt = !it.attempted ? "SKIPPED" : (it.correct ? "CORRECT" : "WRONG");
+    const stCol = !it.attempted ? "#b45309" : (it.correct ? "#15803d" : "#b91c1c");
+    const opts = (q.options && q.options.length) ? '<div class="opts">' + q.options.map((o, oi) => `<div><b>(${letters[oi]})</b> ${o}</div>`).join("") + '</div>' : '';
+    return `<div class="q-item"><div class="q-head"><span><b>Q${it.i + 1}</b> (KPP Q${q.id}) • <b style="color:${stCol};">${stTxt}</b></span><span>Time: ${it.t}s</span></div>
+      <div class="q-txt">${q.text}</div>${q.svg || ""}${opts}
+      <div class="ans-row"><span><b>Your Answer:</b> <span style="color:${stCol};">${fmt(it.user, q.type)}</span></span><span><b>Correct Key:</b> <span style="color:#15803d;">${fmt(q.answer, q.type)}</span></span></div>
+      <div class="sol"><b>Solution:</b> ${q.solution}</div>${saved.note ? `<div class="note"><b>My Note:</b> ${saved.note}</div>` : ""}</div>`;
+  }).join("");
+
+  let frame = document.getElementById("kppPdfFrame");
+  if (frame) frame.remove();
+  frame = document.createElement("iframe");
+  frame.id = "kppPdfFrame";
+  frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
+  document.body.appendChild(frame);
+  const doc = frame.contentWindow.document;
+  doc.open();
+  doc.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${title}</title><style>
+    *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+    body{font-family:system-ui,sans-serif;color:#0f172a;max-width:820px;margin:18px auto;padding:0 14px;font-size:13px;line-height:1.5;}
+    .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 2px;font-size:0.88em;}
+    .frac .num{border-bottom:1px solid currentColor;padding:0 3px 1px;}.frac .den{padding:1px 3px 0;}
+    .hdr{border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;}.hdr h1{font-size:18px;margin:0 0 4px;}
+    .stats{display:flex;gap:14px;flex-wrap:wrap;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:8px;padding:8px 12px;margin-bottom:14px;font-size:12px;}
+    .q-item{border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;margin-bottom:10px;break-inside:avoid;page-break-inside:avoid;}
+    .q-head{display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px;}.q-txt{font-weight:600;margin-bottom:6px;}
+    .opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:6px 0;font-size:12px;color:#334155;}
+    .ans-row{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0;font-size:12px;}
+    .sol{background:#f8fafc;border-left:3px solid #0284c7;padding:6px 9px;font-size:12px;}
+    .note{margin-top:5px;background:#fefce8;border-left:3px solid #eab308;padding:5px 8px;font-size:12px;}
+    @page{margin:12mm;}
+  </style></head><body>
+    <div class="hdr"><h1>${title}</h1><div style="font-size:12px;color:#475569;">Student: <b>${student}</b> • Date: ${summary.dateStr} • by likhith</div></div>
+    <div class="stats"><span><b>Score:</b> ${summary.score}/${summary.maxMarks}</span><span><b>Correct:</b> ${summary.correct}</span><span><b>Wrong:</b> ${summary.wrong}</span><span><b>Skipped:</b> ${summary.skipped}</span><span><b>Accuracy:</b> ${summary.acc}%</span><span><b>Time:</b> ${summary.timeStr}</span></div>
+    ${rows}
+  </body></html>`);
+  doc.close();
+  setTimeout(() => { frame.contentWindow.focus(); frame.contentWindow.print(); }, 250);
+}
+
+function renderAnalysis(evaluated, summary, originPool) {
+  examActive = false;
+  clearInterval(mainTimerId); clearInterval(qClockId);
+  const mistakeQs = evaluated.filter(it => !it.correct).map(it => it.q);
+  const vNow = getVaultObj();
+  const starredQs = evaluated.filter(it => {
+    const tg = (vNow[vKey(it.q)] && vNow[vKey(it.q)].tags) || [];
+    return tg.indexOf("imp") > -1 || tg.indexOf("master") > -1;
+  }).map(it => it.q);
+
+  document.getElementById("setupScreen").classList.add("hidden");
+  document.getElementById("examScreen").classList.add("hidden");
+  const res = document.getElementById("resultScreen");
+  res.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "instant" });
+
+  let revFilter = "all";
+  function renderReview() {
+    const v = getVaultObj();
+    const list = evaluated.filter(it => {
+      if (revFilter === "wrong") return it.attempted && !it.correct;
+      if (revFilter === "skip") return !it.attempted;
+      if (revFilter === "correct") return it.correct;
+      const tg = (v[vKey(it.q)] && v[vKey(it.q)].tags) || [];
+      if (revFilter === "star") return tg.indexOf("imp") > -1 || tg.indexOf("master") > -1;
+      if (revFilter === "tough") return tg.indexOf("tough") > -1;
+      return true;
+    });
+    const letters = ["A", "B", "C", "D"];
+    const fmt = (val, type) => {
+      if (val === undefined || val === null || (Array.isArray(val) && !val.length)) return "Skipped";
+      if (type === "num") return String(val);
+      if (Array.isArray(val)) return val.map(x => letters[x - 1] || x).join(", ");
+      return letters[val - 1] || String(val);
+    };
+    document.getElementById("revCards").innerHTML = list.map(it => {
+      const q = it.q, ptr = classifyStrategy(q);
+      const col = !it.attempted ? "#fbbf24" : (it.correct ? "#4ade80" : "#f87171");
+      const txt = !it.attempted ? "SKIPPED" : (it.correct ? "CORRECT" : "WRONG");
+      const saved = v[vKey(q)] || {};
+      return `<div class="rev-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <span style="font-weight:800;color:${col};">Q${it.i + 1} (KPP Q${q.id}) • ${txt}</span>
+          <span style="font-size:0.78rem;color:#94a3b8;">${ptr.label} &bull; Your Time: <b>${it.t}s</b> (Target: ${ptr.target}s)</span>
+        </div>
+        <div style="margin-bottom:8px;font-size:0.95rem;">${q.text}</div>
+        ${q.svg || ""}
+        <div style="font-size:0.86rem;margin:8px 0;color:#cbd5e1;">
+          <b>Your Answer:</b> <span style="color:${col};">${fmt(it.user, q.type)}</span> &nbsp;|&nbsp;
+          <b>Correct Answer:</b> <span style="color:#4ade80;">${fmt(q.answer, q.type)}</span>
+        </div>
+        <div style="background:#0b1224;border:1px solid #1e293b;border-radius:9px;padding:10px 12px;font-size:0.88rem;color:#e2e8f0;">
+          <b style="color:#38bdf8;">Solution:</b> ${q.solution}
+        </div>
+        ${saved.note ? `<div style="margin-top:8px;font-size:0.82rem;color:#fde68a;">✏️ <b>Your Margin Note:</b> ${saved.note}</div>` : ""}
+      </div>`;
+    }).join("") || '<div class="card" style="text-align:center;color:#94a3b8;">No questions in this filter.</div>';
+  }
+
+  const acts = `
+    <button class="hbtn retry js-retry-m" ${mistakeQs.length ? '' : 'disabled'}>🔁 ${mistakeQs.length ? `Retry Mistakes (${mistakeQs.length} Qs)` : '🎉 0 Mistakes!'}</button>
+    <button class="hbtn star js-retry-s" ${starredQs.length ? '' : 'disabled'}>★ Retry Starred (${starredQs.length})</button>
+    <button class="hbtn pdf js-pdf-a">🖨️ Get Full Solutions PDF</button>
+    <button class="hbtn pdf js-pdf-m" style="background:linear-gradient(135deg,#9333ea,#db2777);border-color:#c084fc;">📄 Get Mistakes PDF</button>
+    <button class="hbtn js-reatt">🔄 Re-Attempt</button>
+    <button class="hbtn js-setup">← Back (Analysis Saved ✓)</button>
+    <a href="index.html" class="hbtn">📘 KPP Portal</a>`;
+
+  res.innerHTML = `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+      <div><h2 style="color:#fff;">KPP 51: Waves — Score &amp; Analysis</h2><div style="font-size:0.82rem;color:#94a3b8;">${summary.label} • ${summary.dateStr}</div></div>
+      <span class="autosave-pill">✓ Saved on Device</span>
+    </div>
+    <div class="res-stats">
+      <div class="r-box"><div class="v" style="color:#38bdf8;">${summary.score} / ${summary.maxMarks}</div><div class="l">Score</div></div>
+      <div class="r-box"><div class="v" style="color:#4ade80;">${summary.correct}</div><div class="l">Correct</div></div>
+      <div class="r-box"><div class="v" style="color:#f87171;">${summary.wrong}</div><div class="l">Wrong</div></div>
+      <div class="r-box"><div class="v" style="color:#fbbf24;">${summary.skipped}</div><div class="l">Skipped</div></div>
+      <div class="r-box"><div class="v">${summary.acc}%</div><div class="l">Accuracy</div></div>
+      <div class="r-box"><div class="v">${summary.timeStr}</div><div class="l">Time Taken</div></div>
+    </div>
+    <div style="font-size:0.82rem;color:#cbd5e1;background:#0b1224;border:1px solid #1e293b;border-radius:9px;padding:9px 12px;">
+      🎯 <b>Confidence Check:</b> Overconfident Traps: <b style="color:#f87171;">${summary.overConf}</b> &nbsp;|&nbsp; Lucky Guesses: <b style="color:#fbbf24;">${summary.lucky}</b>
+    </div>
+    <div class="res-actions">${acts}</div>
+    <div class="scope-row" style="margin-top:12px;">
+      <button class="scope-pill active" data-rf="all">All (${evaluated.length})</button>
+      <button class="scope-pill" data-rf="wrong">❌ Wrong (${summary.wrong})</button>
+      <button class="scope-pill" data-rf="skip">⏭ Skipped (${summary.skipped})</button>
+      <button class="scope-pill" data-rf="correct">✅ Correct (${summary.correct})</button>
+      <button class="scope-pill" data-rf="star">★ Starred (${starredQs.length})</button>
+      <button class="scope-pill" data-rf="tough">🔥 Tough</button>
+    </div>
+  </div>
+  <div id="revCards"></div>
+  <div class="bottom-action-card">
+    <div style="font-weight:800;font-size:1rem;color:#fff;margin-bottom:4px;">🚀 Finished Reviewing KPP 51?</div>
+    <div style="font-size:0.84rem;color:#94a3b8;margin-bottom:10px;">Retry only your mistakes immediately or export a clean A4 PDF for offline revision.</div>
+    <div class="res-actions">${acts}</div>
+  </div>`;
+
+  res.querySelectorAll("[data-rf]").forEach(b => b.addEventListener("click", () => {
+    res.querySelectorAll("[data-rf]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); revFilter = b.dataset.rf; renderReview();
+  }));
+  res.querySelectorAll(".js-retry-m").forEach(b => b.addEventListener("click", () => { if (mistakeQs.length) startWithPool(mistakeQs, "Retry Mistakes (KPP 51)", null); }));
+  res.querySelectorAll(".js-retry-s").forEach(b => b.addEventListener("click", () => { if (starredQs.length) startWithPool(starredQs, "Retry Starred (KPP 51)", null); }));
+  res.querySelectorAll(".js-reatt").forEach(b => b.addEventListener("click", () => startWithPool(originPool.slice(), summary.label, null)));
+  res.querySelectorAll(".js-setup").forEach(b => b.addEventListener("click", () => showSetup()));
+  res.querySelectorAll(".js-pdf-a").forEach(b => b.addEventListener("click", () => printPdf("all", evaluated, summary)));
+  res.querySelectorAll(".js-pdf-m").forEach(b => b.addEventListener("click", () => printPdf("mistakes", evaluated, summary)));
+  renderReview();
+}
+
+function openSavedResult(id) {
+  const rec = getSavedResults().find(r => r.id === id);
+  if (!rec) return;
+  const orig = [], evList = [];
+  (rec.items || []).forEach((it, i) => {
+    const q = QUESTIONS.find(x => x.id === it.qid);
+    if (!q) return;
+    orig.push(q);
+    evList.push(Object.assign({ q, i, user: it.u, t: it.t || 0 }, evalQ(q, it.u)));
+  });
+  renderAnalysis(evList, {
+    label: rec.label, score: rec.score, maxMarks: rec.maxMarks, correct: rec.correct, wrong: rec.wrong, skipped: rec.skipped,
+    acc: rec.acc, timeStr: fmtClock(rec.mainSec), overConf: rec.overConf || 0, lucky: rec.lucky || 0,
+    dateStr: rec.ts ? new Date(rec.ts).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : ""
+  }, orig);
+}
+
+function submitTest(auto) {
+  if (!auto && !confirm("Submit KPP 51 and save your Score & Analysis?")) return;
+  examActive = false;
+  clearInterval(mainTimerId); clearInterval(qClockId);
+  clearDraft();
+
+  let score = 0, maxMarks = 0, cCount = 0, wCount = 0, sCount = 0, lucky = 0, overConf = 0;
+  const evaluated = pool.map((q, i) => {
+    const pos = q.type === "num" ? numPos : mcqPos;
+    const neg = q.type === "num" ? numNeg : mcqNeg;
+    maxMarks += pos;
+    const ev = evalQ(q, answers[i]);
+    if (!ev.attempted) sCount++;
+    else if (ev.correct) {
+      cCount++; score += pos;
+      if (conf[i] === "guess") lucky++;
+      upsertVault(vKey(q), { wrong: false });
+    } else {
+      wCount++; score += neg;
+      if (conf[i] === "sure") overConf++;
+      upsertVault(vKey(q), {
+        wrong: true, label: "KPP 51 (Waves) • Q" + q.id,
+        preview: q.text.replace(/<[^>]+>/g, "").slice(0, 140), solution: q.solution, url: "kpp51.html"
+      });
+    }
+    return Object.assign({ q, i, user: answers[i], t: qTime[i] || 0 }, ev);
+  });
+
+  const acc = (cCount + wCount) ? Math.round((cCount / (cCount + wCount)) * 100) : 0;
+  const rec = {
+    id: "r_" + Date.now(), ts: Date.now(), label: currentLabel,
+    score, maxMarks, correct: cCount, wrong: wCount, skipped: sCount, acc, mainSec, overConf, lucky,
+    items: pool.map((q, i) => ({ qid: q.id, u: answers[i], t: qTime[i] || 0 }))
+  };
+  const all = getSavedResults(); all.unshift(rec); saveResults(all);
+
+  if (window.KPPTracker) {
+    window.KPPTracker.logResult({ test: "KPP 51: Waves", score, maxMarks, correct: cCount, wrong: wCount, skipped: sCount, accuracy: acc, timeSec: mainSec });
+  }
+  renderAnalysis(evaluated, {
+    label: currentLabel, score, maxMarks, correct: cCount, wrong: wCount, skipped: sCount, acc,
+    timeStr: fmtClock(mainSec), overConf, lucky,
+    dateStr: new Date().toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+  }, pool.slice());
+}
+
+document.getElementById("submitTopBtn").addEventListener("click", () => submitTest(false));
+renderSetupPanels();
+</script>
+<script src="tracker.js"></script>
+</body>
+</html>
