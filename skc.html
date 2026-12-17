@@ -17,13 +17,18 @@
   .sw-btn { text-decoration: none; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 0.86rem; color: #cbd5e1; background: #131c31; border: 1px solid #334155; white-space: nowrap; transition: 0.2s; }
   .sw-btn:hover { color: #fff; border-color: #38bdf8; }
   .sw-btn.active { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border-color: transparent; box-shadow: 0 2px 12px rgba(14,165,233,0.3); }
-  .hero { background: linear-gradient(135deg, #0f172a, #172554); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 18px; }
+  .hero { background: linear-gradient(135deg, #0f172a, #172554); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
   .hero h1 { font-size: 1.6rem; color: #fff; margin-bottom: 6px; }
-  .hero p { color: var(--muted); font-size: 0.92rem; max-width: 720px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 18px; }
+  .hero p { color: var(--muted); font-size: 0.92rem; max-width: 740px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-top: 16px; }
   .stat { background: rgba(7,11,20,0.65); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
   .stat .lbl { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   .stat .val { font-size: 1.35rem; font-weight: 800; color: #fff; margin-top: 2px; }
+  .saved-bar { background: rgba(15,23,42,0.95); border: 1px solid #38bdf8; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; display: none; }
+  .saved-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid #1e293b; font-size: 0.84rem; }
+  .saved-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .mini-btn { text-decoration: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 0.78rem; color: #fff; background: #0284c7; border: 1px solid #38bdf8; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+  .mini-btn.warn { background: #92400e; border-color: #f59e0b; color: #fef3c7; }
   .search-input { width: 100%; padding: 12px 15px; border-radius: 11px; border: 1px solid var(--border); background: var(--panel); color: #fff; font-size: 0.92rem; margin-bottom: 16px; }
   .ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
   .ch-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.15s, border-color 0.2s; }
@@ -33,7 +38,9 @@
   .ch-meta { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
   .sec-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
   .sec-chip { font-size: 0.72rem; color: #cbd5e1; background: #131c31; border: 1px solid #24324d; padding: 3px 8px; border-radius: 999px; }
-  .open-btn { display: inline-flex; justify-content: center; align-items: center; text-decoration: none; padding: 11px 16px; border-radius: 10px; background: linear-gradient(135deg, #0ea5e9, #4f46e5); color: #fff; font-weight: 700; font-size: 0.9rem; }
+  .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .open-btn { flex: 1; display: inline-flex; justify-content: center; align-items: center; text-decoration: none; padding: 11px 14px; border-radius: 10px; background: linear-gradient(135deg, #0ea5e9, #4f46e5); color: #fff; font-weight: 700; font-size: 0.88rem; }
+  .anl-btn { display: inline-flex; justify-content: center; align-items: center; text-decoration: none; padding: 11px 12px; border-radius: 10px; background: #131c31; border: 1px solid #38bdf8; color: #7dd3fc; font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
   footer { text-align: center; color: #64748b; font-size: 0.8rem; margin-top: 28px; padding-bottom: 12px; }
 </style>
 </head>
@@ -48,15 +55,18 @@
   </div>
 
   <div class="hero">
-    <div style="font-size:0.78rem;font-weight:700;color:#38bdf8;letter-spacing:0.06em;margin-bottom:6px;">SALEEM SIR'S QUESTION BANK • NTA CBT MODE</div>
+    <div style="font-size:0.78rem;font-weight:700;color:#38bdf8;letter-spacing:0.06em;margin-bottom:6px;">SALEEM SIR'S QUESTION BANK • AUTO-SAVE &amp; SAVED ANALYSIS</div>
     <h1>SKC Question Bank</h1>
-    <p>Chapter-wise high-volume practice (~250 questions per chapter) divided into exact book sections with +4 / −1 marking, NTA Palette, Pen Tags, Retry Mistakes, and printable PDF reports.</p>
+    <p>Chapter-wise high-volume practice divided into exact book sections. Your in-progress answers auto-save after every click, and every submitted Score &amp; Analysis stays saved here permanently.</p>
     <div class="stats">
       <div class="stat"><div class="lbl">Published Chapters</div><div class="val" id="statCh">2</div></div>
       <div class="stat"><div class="lbl">Total Questions</div><div class="val" id="statQ">521</div></div>
-      <div class="stat"><div class="lbl">Zero-Error Audited</div><div class="val" style="color:#4ade80;">100%</div></div>
+      <div class="stat"><div class="lbl">Saved Analyses</div><div class="val" id="statSaved" style="color:#38bdf8;">0</div></div>
+      <div class="stat"><div class="lbl">Auto-Save Guard</div><div class="val" style="color:#4ade80;">ON ✓</div></div>
     </div>
   </div>
+
+  <div id="savedBar" class="saved-bar"></div>
 
   <input type="text" class="search-input" id="searchInput" placeholder="Search chapter number or topic (e.g. 1, Units, 13, Simple Harmonic Motion)..." />
   <div class="ch-grid" id="chGrid"></div>
@@ -90,8 +100,49 @@ const FALLBACK_CHAPTERS = [
 ];
 
 let chapters = FALLBACK_CHAPTERS;
+function safeLoad(k, fb) { try { return JSON.parse(localStorage.getItem(k) || ""); } catch (e) { return fb; } }
+
+function renderSavedSummary() {
+  const results = safeLoad("skc_results_v1", []);
+  const draftsObj = safeLoad("skc_drafts_v1", {});
+  const drafts = Object.keys(draftsObj).map(k => Object.assign({ _k: k }, draftsObj[k])).filter(d => d && d.pool && d.pool.length);
+  document.getElementById("statSaved").textContent = results.length;
+
+  const bar = document.getElementById("savedBar");
+  if (!drafts.length && !results.length) { bar.style.display = "none"; return; }
+  bar.style.display = "block";
+  let html = "";
+  if (drafts.length) {
+    html += '<div style="font-size:0.74rem;font-weight:800;color:#fbbf24;letter-spacing:0.06em;margin-bottom:4px;">⏳ UNFINISHED TESTS (AUTO-SAVED — RESUME ANYTIME)</div>';
+    html += drafts.slice(0, 3).map(d => {
+      const ansCnt = Object.keys(d.answers || {}).filter(i => {
+        const a = d.answers[i];
+        return Array.isArray(a) ? a.length > 0 : (a !== undefined && a !== null && String(a).trim() !== "");
+      }).length;
+      const href = `skc_player.html?data=${encodeURIComponent(d.file)}&resumeDraft=${encodeURIComponent(d._k)}`;
+      return `<div class="saved-row">
+        <div><b style="color:#fff;">Ch ${d.chapterNo}: ${d.chapterTitle}</b> &bull; <span style="color:#cbd5e1;">${d.label}</span> &bull; <b style="color:#fbbf24;">${ansCnt}/${d.pool.length} answered</b></div>
+        <a class="mini-btn warn" href="${href}">▶ Resume Test &rarr;</a>
+      </div>`;
+    }).join("");
+  }
+  if (results.length) {
+    html += `<div style="font-size:0.74rem;font-weight:800;color:#38bdf8;letter-spacing:0.06em;margin:${drafts.length ? '10px' : '0'} 0 4px;">📊 YOUR RECENT SAVED SCORE &amp; ANALYSIS REPORTS</div>`;
+    html += results.slice(0, 4).map(r => {
+      const dt = r.ts ? new Date(r.ts).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+      const href = `skc_player.html?data=${encodeURIComponent(r.file)}&viewResult=${encodeURIComponent(r.id)}`;
+      return `<div class="saved-row">
+        <div><b style="color:#fff;">Ch ${r.chapterNo}: ${r.chapterTitle}</b> &bull; <span style="color:#94a3b8;">${r.label}</span> &bull; <b style="color:#4ade80;">${r.score}/${r.maxMarks} (${r.acc}%)</b> <span style="color:#64748b;font-size:0.76rem;">${dt}</span></div>
+        <a class="mini-btn" href="${href}">📊 View Analysis &rarr;</a>
+      </div>`;
+    }).join("");
+  }
+  bar.innerHTML = html;
+}
 
 function renderChapters(q) {
+  const results = safeLoad("skc_results_v1", []);
+  const draftsObj = safeLoad("skc_drafts_v1", {});
   const term = (q || "").trim().toLowerCase();
   const list = chapters.filter(c => {
     if (!term) return true;
@@ -108,19 +159,31 @@ function renderChapters(q) {
   }
   grid.innerHTML = list.map(c => {
     const chips = (c.sectionNames || []).slice(0, 6).map(s => `<span class="sec-chip">${s}</span>`).join("");
+    const lastRes = results.find(r => r.file === c.file || Number(r.chapterNo) === Number(c.chapterNo));
+    const draftEntry = Object.keys(draftsObj).map(k => Object.assign({ _k: k }, draftsObj[k])).find(d => d && d.file === c.file);
+    let statusBadge = "";
+    if (draftEntry) {
+      statusBadge = `<span class="ch-badge" style="background:rgba(245,158,11,0.16);border-color:#f59e0b;color:#fde68a;margin-left:6px;">⏳ Draft Saved</span>`;
+    } else if (lastRes) {
+      statusBadge = `<span class="ch-badge" style="background:rgba(34,197,94,0.14);border-color:#22c55e;color:#86efac;margin-left:6px;">Last: ${lastRes.score}/${lastRes.maxMarks}</span>`;
+    }
     return `<div class="ch-card">
       <div>
-        <span class="ch-badge">CHAPTER ${String(c.chapterNo).padStart(2, "0")}</span>
+        <div><span class="ch-badge">CHAPTER ${String(c.chapterNo).padStart(2, "0")}</span>${statusBadge}</div>
         <div class="ch-title">${c.chapterTitle}</div>
         <div class="ch-meta">${c.sections} Book Sections &bull; <b>${c.questions} Verified Questions</b></div>
         <div class="sec-chips">${chips}</div>
       </div>
-      <a class="open-btn" href="skc_player.html?data=${encodeURIComponent(c.file)}">Open Chapter ${c.chapterNo} Practice &rarr;</a>
+      <div class="card-actions">
+        <a class="open-btn" href="skc_player.html?data=${encodeURIComponent(c.file)}">Open Ch ${c.chapterNo} &rarr;</a>
+        ${lastRes ? `<a class="anl-btn" href="skc_player.html?data=${encodeURIComponent(c.file)}&viewResult=${encodeURIComponent(lastRes.id)}">📊 Analysis</a>` : ''}
+      </div>
     </div>`;
   }).join("");
 }
 
 document.getElementById("searchInput").addEventListener("input", e => renderChapters(e.target.value));
+renderSavedSummary();
 
 fetch("skc_index.json?v=" + Date.now())
   .then(r => { if (!r.ok) throw new Error("no index"); return r.json(); })
