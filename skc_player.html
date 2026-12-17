@@ -18,6 +18,10 @@
 
   .setup-wrap { max-width: 880px; margin: 22px auto; padding: 0 16px 36px; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+  .resume-card { background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(14,165,233,0.12)); border: 1px solid #f59e0b; border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+  .hist-card { background: linear-gradient(135deg, rgba(14,165,233,0.12), rgba(99,102,241,0.12)); border: 1px solid #38bdf8; border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+  .hist-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 0; border-bottom: 1px solid rgba(51,65,85,0.6); font-size: 0.84rem; }
+  .hist-row:last-child { border-bottom: none; padding-bottom: 0; }
   .label-sm { font-size: 0.8rem; color: #38bdf8; font-weight: 700; margin-bottom: 6px; display: block; }
   input[type="text"], input[type="number"], select {
     width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); background: #070b14; color: #fff; font-size: 0.92rem;
@@ -25,13 +29,16 @@
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
   .sec-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
   .sec-opt {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel2);
     cursor: pointer; transition: 0.15s; text-align: left; color: var(--text); width: 100%;
   }
   .sec-opt:hover { border-color: #38bdf8; }
   .sec-opt.active { border-color: #38bdf8; background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(99,102,241,0.18)); }
+  .sec-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .sec-cnt { flex-shrink: 0; padding: 4px 10px; border-radius: 999px; background: #070b14; border: 1px solid #334155; font-size: 0.78rem; font-weight: 700; color: #38bdf8; }
+  .sec-mini-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid #38bdf8; background: rgba(2,132,199,0.22); color: #7dd3fc; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+  .sec-mini-btn.warn { border-color: #f59e0b; background: rgba(245,158,11,0.22); color: #fde68a; }
   .scope-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .scope-pill { padding: 7px 12px; border-radius: 9px; border: 1px solid #334155; background: #0b1224; color: #cbd5e1; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
   .scope-pill.active { border-color: #818cf8; background: rgba(99,102,241,0.22); color: #fff; }
@@ -52,6 +59,7 @@
   .hbtn.retry { background: #991b1b; border-color: #ef4444; color: #fff; }
   .hbtn.pdf { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: #38bdf8; color: #fff; }
   .hbtn.star { background: #4c1d95; border-color: #8b5cf6; color: #fff; }
+  .autosave-pill { font-size: 0.73rem; color: #86efac; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); padding: 4px 9px; border-radius: 999px; font-weight: 700; }
   .exam-layout { display: grid; grid-template-columns: 1fr 290px; min-height: calc(100vh - 58px); }
   @media (max-width: 860px) { .exam-layout { grid-template-columns: 1fr; } .side-panel { border-left: none !important; border-top: 1px solid var(--border); } }
   .q-main { padding: 18px 22px 92px; display: flex; flex-direction: column; }
@@ -96,13 +104,19 @@
 <div id="setupScreen" class="setup-wrap">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
     <a href="skc.html" style="color:#38bdf8;text-decoration:none;font-weight:700;font-size:0.9rem;">&larr; Back to SKC Question Bank</a>
-    <span style="font-size:0.8rem;color:#94a3b8;">NTA CBT Practice Player &bull; by likhith</span>
+    <span style="font-size:0.8rem;color:#94a3b8;">Auto-Save Protected &bull; Saved Analysis History &bull; by likhith</span>
   </div>
 
   <div class="card">
     <h1 id="chHeading" style="font-size:1.35rem;color:#fff;">Loading Chapter...</h1>
     <p id="chMeta" style="font-size:0.86rem;color:#94a3b8;margin-top:4px;"></p>
   </div>
+
+  <!-- RESUME UNFINISHED DRAFT BANNER -->
+  <div id="resumeBanner" class="resume-card hidden"></div>
+
+  <!-- SAVED SCORE & ANALYSIS HISTORY FOR THIS CHAPTER -->
+  <div id="savedHistoryPanel" class="hist-card hidden"></div>
 
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -114,7 +128,7 @@
 
   <div class="card">
     <span class="label-sm">📚 Choose Exact Book Section to Practice</span>
-    <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:8px;">Divided exactly as in Saleem Sir's SKC Question Bank. Pick one section or practice the Full Chapter.</div>
+    <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:8px;">Every click auto-saves so pressing Back never loses your progress. Completed sections show a 1-click <b>View Analysis</b> button!</div>
     <div id="sectionPicker" class="sec-grid"></div>
   </div>
 
@@ -178,6 +192,8 @@
       <div id="examSub" style="font-size:0.76rem;color:#94a3b8;"></div>
     </div>
     <div class="hdr-btns">
+      <span class="autosave-pill" id="autoSavePill">✓ Auto-Saved</span>
+      <button class="hbtn" id="pauseExitBtn" title="Save draft and return to section menu">⏸ Save &amp; Pause</button>
       <button class="hbtn r2" id="roundBtn">Round 1 • Finish R1 &rarr;</button>
       <button class="hbtn" id="padBtn">✏️ Pad</button>
       <span class="hbtn" id="mainTimer" style="cursor:default;color:#fbbf24;">Time Left: 60:00</span>
@@ -230,7 +246,7 @@
       <input type="text" id="marginNoteInput" class="margin-note" placeholder="✏️ Pencil margin note for this question (saved automatically on this device)..." />
 
       <div id="egoBanner" class="ego-banner">
-        <span>🛡️ <b>Ego-Trap Alert:</b> You've spent over 2 minutes on this question. Park it for Round 2?</span>
+        <span>🛡️ <b>Ego-Trap Alert:</b> You've spent over 2 minutes on this question. Don't take it on your ego — park it for Round 2?</span>
         <button class="hbtn r2" id="egoSkipBtn">🔄 R1 Skip &amp; Next &rarr;</button>
       </div>
     </div>
@@ -267,9 +283,11 @@
 const params = new URLSearchParams(location.search);
 const dataFile = params.get("data") || "skc_ch13.json";
 const NAME_KEY = "kpp_student_name";
+const DRAFTS_KEY = "skc_drafts_v1";
+const RESULTS_KEY = "skc_results_v1";
 
-let bookData = null, selectedSec = "0", selectedScope = "all", currentRunLabel = "";
-let pool = [], idx = 0, roundNum = 1, fontSize = 16;
+let bookData = null, selectedSec = "0", selectedScope = "all", currentRunLabel = "", currentDraftKey = "";
+let pool = [], idx = 0, roundNum = 1, fontSize = 16, examActive = false;
 let answers = {}, visited = {}, marked = {}, qTime = {}, conf = {};
 let mainSec = 0, durSec = 3600, stopwatch = false, blitz = false, egoOn = true, livePtr = false;
 let mcqPos = 4, mcqNeg = -1, numPos = 4, numNeg = 0;
@@ -280,48 +298,219 @@ document.getElementById("studentNameInput").addEventListener("input", e => {
   localStorage.setItem(NAME_KEY, e.target.value.trim());
 });
 
-function getVaultObj() {
-  return window.KPPTracker ? window.KPPTracker.getVault() : JSON.parse(localStorage.getItem("kpp_global_vault_v2") || "{}");
-}
+function safeJson(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
+function getVaultObj() { return window.KPPTracker ? window.KPPTracker.getVault() : safeJson("kpp_global_vault_v2", {}); }
 function upsertVault(key, patch) {
   if (window.KPPTracker) return window.KPPTracker.upsertItem(key, patch);
   const v = getVaultObj();
   v[key] = Object.assign({}, v[key] || { tags: [], note: "", wrong: false }, patch);
-  localStorage.setItem("kpp_global_vault_v2", JSON.stringify(v));
+  try { localStorage.setItem("kpp_global_vault_v2", JSON.stringify(v)); } catch (e) {}
   return v[key];
 }
 function vKey(q) { return `${dataFile}::${q._secId}::Q${q.id}`; }
 
+function getDrafts() { return safeJson(DRAFTS_KEY, {}); }
+function saveDrafts(obj) { try { localStorage.setItem(DRAFTS_KEY, JSON.stringify(obj)); } catch (e) {} }
+function getSavedResults() { return safeJson(RESULTS_KEY, []); }
+function saveResultsList(arr) { try { localStorage.setItem(RESULTS_KEY, JSON.stringify(arr.slice(0, 45))); } catch (e) {} }
+
+function saveActiveDraft() {
+  if (!examActive || !bookData || !pool.length || !currentDraftKey) return;
+  const drafts = getDrafts();
+  drafts[currentDraftKey] = {
+    file: dataFile,
+    chapterNo: bookData.chapterNo,
+    chapterTitle: bookData.chapterTitle,
+    secKey: selectedSec,
+    label: currentRunLabel,
+    pool: pool.map(q => ({ secId: q._secId, qid: q.id })),
+    idx, roundNum, answers, visited, marked, qTime, conf,
+    mainSec, durSec, stopwatch, blitz, egoOn, livePtr,
+    mcqPos, mcqNeg, numPos, numNeg,
+    updatedAt: Date.now()
+  };
+  saveDrafts(drafts);
+  const pill = document.getElementById("autoSavePill");
+  if (pill) pill.textContent = "✓ Saved " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+function clearDraft(dKey) {
+  if (!dKey) return;
+  const drafts = getDrafts();
+  if (drafts[dKey]) { delete drafts[dKey]; saveDrafts(drafts); }
+}
+
+function resolveQuestionByRef(secId, qid) {
+  if (!bookData) return null;
+  const sec = bookData.sections.find(s => s.id === secId) || bookData.sections[0];
+  if (!sec) return null;
+  const q = sec.questions.find(x => Number(x.id) === Number(qid));
+  return q ? Object.assign({}, q, { _secId: sec.id, _secTitle: sec.title }) : null;
+}
+
+// === ACCIDENTAL BACK-BUTTON & TAB-CLOSE GUARD ===
+window.addEventListener("popstate", () => {
+  if (examActive) {
+    saveActiveDraft();
+    const leave = confirm("Hold on! Your progress is AUTO-SAVED.\n\nPress Cancel to continue solving right here, or OK to pause and go back to Sections (you can Resume anytime!).");
+    if (!leave) {
+      try { history.pushState({ skcExamGuard: true }, ""); } catch (e) {}
+    } else {
+      pauseAndReturnToSetup();
+    }
+  } else if (!document.getElementById("resultScreen").classList.contains("hidden")) {
+    // Cleanly go back to setup screen with Saved Analysis intact
+    showSetupScreen();
+  }
+});
+
+window.addEventListener("beforeunload", e => {
+  if (examActive) {
+    saveActiveDraft();
+    e.preventDefault();
+    e.returnValue = "Your progress is auto-saved. Leave test?";
+    return e.returnValue;
+  }
+});
+
+function showSetupScreen() {
+  examActive = false;
+  clearInterval(mainTimerId);
+  clearInterval(qClockId);
+  document.getElementById("examScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("setupScreen").classList.remove("hidden");
+  try { history.replaceState({}, "", "skc_player.html?data=" + encodeURIComponent(dataFile)); } catch (e) {}
+  renderResumeBanner();
+  renderSavedHistoryPanel();
+  renderSectionPicker();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function pauseAndReturnToSetup() {
+  saveActiveDraft();
+  showSetupScreen();
+}
+
 function classifyStrategy(q) {
   const txt = (q.text || "").replace(/<[^>]+>/g, "");
-  if (/PYQ|NEET|AIPMT|IIT-JEE|JEE Adv/i.test(q.topic + " " + txt)) return { label: "🎯 High-Yield PYQ", target: 45 };
+  if (/PYQ|NEET|AIPMT|IIT-JEE|JEE Adv/i.test((q.topic || "") + " " + txt)) return { label: "🎯 High-Yield PYQ", target: 45 };
   if (q.type === "mmcq" || q.type === "num" || txt.length > 230 || q.svg) return { label: "🔗 Multi-Concept / Careful", target: 75 };
   if (/Assertion|Statement-I|Match/i.test(txt)) return { label: "🧠 Core Concept Revisor", target: 40 };
   if (txt.length < 120) return { label: "⚡ Speed Sitter (<20s)", target: 20 };
   return { label: "🧠 Core Concept Revisor", target: 45 };
 }
 
+function renderResumeBanner() {
+  const box = document.getElementById("resumeBanner");
+  const drafts = getDrafts();
+  const mine = Object.keys(drafts)
+    .map(k => Object.assign({ _k: k }, drafts[k]))
+    .filter(d => d && d.file === dataFile && d.pool && d.pool.length)
+    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+  if (!mine.length) { box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  box.innerHTML = `<div style="font-size:0.76rem;font-weight:800;color:#fbbf24;letter-spacing:0.06em;margin-bottom:6px;">⏳ UNFINISHED TEST AUTO-SAVED — ZERO PROGRESS LOST!</div>` +
+    mine.map(d => {
+      const ansCnt = Object.keys(d.answers || {}).filter(i => {
+        const a = d.answers[i];
+        return Array.isArray(a) ? a.length > 0 : (a !== undefined && a !== null && String(a).trim() !== "");
+      }).length;
+      const ago = d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+      return `<div class="hist-row">
+        <div>
+          <b style="color:#fff;">${d.label}</b><br>
+          <span style="color:#fde68a;font-size:0.8rem;">${ansCnt} / ${d.pool.length} answered &bull; At Q${(d.idx || 0) + 1} &bull; Elapsed ${fmtClock(d.mainSec || 0)} &bull; Saved ${ago}</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="hbtn r2" data-resume="${d._k}">▶ Resume Where I Left Off</button>
+          <button class="hbtn" data-discard="${d._k}" style="border-color:#7f1d1d;color:#fca5a5;">✕ Discard</button>
+        </div>
+      </div>`;
+    }).join("");
+
+  box.querySelectorAll("[data-resume]").forEach(b => b.addEventListener("click", () => resumeSavedDraft(b.dataset.resume)));
+  box.querySelectorAll("[data-discard]").forEach(b => b.addEventListener("click", () => {
+    if (confirm("Discard this unfinished draft?")) { clearDraft(b.dataset.discard); renderResumeBanner(); renderSectionPicker(); }
+  }));
+}
+
+function renderSavedHistoryPanel() {
+  const box = document.getElementById("savedHistoryPanel");
+  const list = getSavedResults().filter(r => r.file === dataFile);
+  if (!list.length) { box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  box.innerHTML = `<div style="font-size:0.76rem;font-weight:800;color:#38bdf8;letter-spacing:0.06em;margin-bottom:6px;">📊 SAVED SCORE &amp; ANALYSIS REPORTS (ALWAYS AVAILABLE EVEN AFTER BACK / REFRESH)</div>` +
+    list.slice(0, 8).map(r => {
+      const dt = r.ts ? new Date(r.ts).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+      return `<div class="hist-row">
+        <div>
+          <b style="color:#fff;">${r.label}</b> <span style="font-size:0.76rem;color:#94a3b8;">(${dt})</span><br>
+          <span style="font-size:0.8rem;"><b style="color:#38bdf8;">Score: ${r.score}/${r.maxMarks}</b> &bull; <span style="color:#4ade80;">✓ ${r.correct}</span> &bull; <span style="color:#f87171;">✕ ${r.wrong}</span> &bull; <span style="color:#fbbf24;">⏭ ${r.skipped}</span> &bull; <b>${r.acc}%</b> &bull; ${fmtClock(r.mainSec)}</span>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button class="hbtn pdf" data-viewres="${r.id}">📊 View Score &amp; Analysis</button>
+          <button class="hbtn" data-delres="${r.id}" style="padding:7px 9px;border-color:#7f1d1d;color:#fca5a5;">🗑️</button>
+        </div>
+      </div>`;
+    }).join("");
+
+  box.querySelectorAll("[data-viewres]").forEach(b => b.addEventListener("click", () => openSavedResultById(b.dataset.viewres)));
+  box.querySelectorAll("[data-delres]").forEach(b => b.addEventListener("click", () => {
+    if (!confirm("Delete this saved attempt record?")) return;
+    saveResultsList(getSavedResults().filter(x => x.id !== b.dataset.delres));
+    renderSavedHistoryPanel();
+    renderSectionPicker();
+  }));
+}
+
 function renderSectionPicker() {
+  if (!bookData) return;
   const wrap = document.getElementById("sectionPicker");
   const totalQ = bookData.sections.reduce((a, s) => a + s.questions.length, 0);
+  const savedRes = getSavedResults().filter(r => r.file === dataFile);
+  const drafts = getDrafts();
+
+  function extraBadges(secKey) {
+    const dKey = dataFile + "::sec_" + secKey;
+    const dr = drafts[dKey];
+    const lastR = savedRes.find(r => String(r.secKey) === String(secKey));
+    let out = "";
+    if (dr) {
+      out += `<span class="sec-mini-btn warn" data-sec-resume="${dKey}">▶ Resume Draft</span>`;
+    }
+    if (lastR) {
+      out += `<span class="sec-mini-btn" data-sec-view="${lastR.id}">📊 ${lastR.score}/${lastR.maxMarks} • Analysis</span>`;
+    }
+    return out;
+  }
+
   let html = bookData.sections.map((s, i) => `
-    <button type="button" class="sec-opt ${selectedSec === String(i) ? 'active' : ''}" data-sec="${i}">
+    <div class="sec-opt ${selectedSec === String(i) ? 'active' : ''}" data-sec="${i}">
       <div>
         <div style="font-size:0.72rem;color:#38bdf8;font-weight:800;">SECTION ${i + 1}</div>
         <div style="font-weight:700;font-size:0.9rem;color:#fff;margin-top:2px;">${s.title}</div>
       </div>
-      <span class="sec-cnt">${s.questions.length} Qs</span>
-    </button>
+      <div class="sec-right">
+        ${extraBadges(String(i))}
+        <span class="sec-cnt">${s.questions.length} Qs</span>
+      </div>
+    </div>
   `).join("");
   html += `
-    <button type="button" class="sec-opt ${selectedSec === 'ALL' ? 'active' : ''}" data-sec="ALL">
+    <div class="sec-opt ${selectedSec === 'ALL' ? 'active' : ''}" data-sec="ALL">
       <div>
         <div style="font-size:0.72rem;color:#a78bfa;font-weight:800;">COMPLETE CHAPTER</div>
         <div style="font-weight:700;font-size:0.9rem;color:#fff;margin-top:2px;">All ${bookData.sections.length} Sections Combined</div>
       </div>
-      <span class="sec-cnt">${totalQ} Qs</span>
-    </button>`;
+      <div class="sec-right">
+        ${extraBadges("ALL")}
+        <span class="sec-cnt">${totalQ} Qs</span>
+      </div>
+    </div>`;
   wrap.innerHTML = html;
+
   wrap.querySelectorAll(".sec-opt").forEach(btn => {
     btn.addEventListener("click", () => {
       selectedSec = btn.dataset.sec;
@@ -330,6 +519,14 @@ function renderSectionPicker() {
       renderSectionPicker();
     });
   });
+  wrap.querySelectorAll("[data-sec-resume]").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    resumeSavedDraft(b.dataset.secResume);
+  }));
+  wrap.querySelectorAll("[data-sec-view]").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    openSavedResultById(b.dataset.secView);
+  }));
 }
 
 document.getElementById("scopeRow").querySelectorAll(".scope-pill").forEach(p => {
@@ -340,42 +537,60 @@ document.getElementById("scopeRow").querySelectorAll(".scope-pill").forEach(p =>
   });
 });
 
-fetch(dataFile + "?v=" + Date.now()).then(r => {
-  if (!r.ok) throw new Error("Failed to load " + dataFile);
-  return r.json();
-}).then(d => {
-  bookData = d;
-  const totalQ = d.sections.reduce((a, s) => a + s.questions.length, 0);
-  document.getElementById("chHeading").textContent = `Chapter ${d.chapterNo}: ${d.chapterTitle}`;
-  document.getElementById("chMeta").textContent = `SKC Question Bank • ${d.sections.length} Exact Book Sections • ${totalQ} Verified Questions`;
-  document.getElementById("durInput").value = Math.max(15, d.sections[0].questions.length);
-  renderSectionPicker();
-}).catch(err => {
-  document.getElementById("chHeading").textContent = "Chapter Data Not Found";
-  document.getElementById("chMeta").textContent = err.message + " — Publish this chapter from KPP Publisher Tab 6 first.";
-});
+function fmtClock(s) {
+  s = Math.max(0, Number(s) || 0);
+  const m = String(Math.floor(s / 60)).padStart(2, "0");
+  const sec = String(s % 60).padStart(2, "0");
+  return m + ":" + sec;
+}
 
-function startTestWithPool(customPool, customLabel) {
+function launchExamRuntime(customPool, customLabel, draftKey, restoredState) {
   pool = customPool;
   currentRunLabel = customLabel;
+  currentDraftKey = draftKey;
   if (!pool.length) {
     alert("No questions match that filter yet! Try Full Section first.");
     return;
   }
-  idx = 0; roundNum = 1; answers = {}; visited = {}; marked = {}; qTime = {}; conf = {};
-  mainSec = 0;
-  stopwatch = document.getElementById("stopwatchChk").checked;
-  blitz = document.getElementById("blitzChk").checked;
-  egoOn = document.getElementById("egoChk").checked;
-  livePtr = document.getElementById("livePtrChk").checked;
-  durSec = Math.max(60, (Number(document.getElementById("durInput").value) || 60) * 60);
-  const mm = document.getElementById("mcqMarkSel").value.split(",").map(Number);
-  const nm = document.getElementById("numMarkSel").value.split(",").map(Number);
-  mcqPos = mm[0]; mcqNeg = mm[1]; numPos = nm[0]; numNeg = nm[1];
+
+  if (restoredState) {
+    idx = Math.min(restoredState.idx || 0, pool.length - 1);
+    roundNum = restoredState.roundNum || 1;
+    answers = restoredState.answers || {};
+    visited = restoredState.visited || {};
+    marked = restoredState.marked || {};
+    qTime = restoredState.qTime || {};
+    conf = restoredState.conf || {};
+    mainSec = restoredState.mainSec || 0;
+    durSec = restoredState.durSec || 3600;
+    stopwatch = !!restoredState.stopwatch;
+    blitz = !!restoredState.blitz;
+    egoOn = restoredState.egoOn !== false;
+    livePtr = !!restoredState.livePtr;
+    mcqPos = restoredState.mcqPos || 4;
+    mcqNeg = restoredState.mcqNeg !== undefined ? restoredState.mcqNeg : -1;
+    numPos = restoredState.numPos || 4;
+    numNeg = restoredState.numNeg || 0;
+  } else {
+    idx = 0; roundNum = 1; answers = {}; visited = {}; marked = {}; qTime = {}; conf = {};
+    mainSec = 0;
+    stopwatch = document.getElementById("stopwatchChk").checked;
+    blitz = document.getElementById("blitzChk").checked;
+    egoOn = document.getElementById("egoChk").checked;
+    livePtr = document.getElementById("livePtrChk").checked;
+    durSec = Math.max(60, (Number(document.getElementById("durInput").value) || 60) * 60);
+    const mm = document.getElementById("mcqMarkSel").value.split(",").map(Number);
+    const nm = document.getElementById("numMarkSel").value.split(",").map(Number);
+    mcqPos = mm[0]; mcqNeg = mm[1]; numPos = nm[0]; numNeg = nm[1];
+  }
+
+  examActive = true;
+  try { history.pushState({ skcExamGuard: true }, ""); } catch (e) {}
 
   document.getElementById("examTitle").textContent = `Ch ${bookData.chapterNo}: ${bookData.chapterTitle}`;
   document.getElementById("examSub").textContent = customLabel + ` • ${pool.length} Questions`;
-  document.getElementById("roundBtn").textContent = "Round 1 • Finish R1 →";
+  document.getElementById("roundBtn").textContent = roundNum === 1 ? "Round 1 • Finish R1 →" : "Round 2 Active (R1 Skips & Marked)";
+  document.getElementById("mainTimer").textContent = stopwatch ? ("Elapsed: " + fmtClock(mainSec)) : ("Time Left: " + fmtClock(Math.max(0, durSec - mainSec)));
 
   document.getElementById("setupScreen").classList.add("hidden");
   document.getElementById("resultScreen").classList.add("hidden");
@@ -383,6 +598,7 @@ function startTestWithPool(customPool, customLabel) {
   window.scrollTo({ top: 0, behavior: "instant" });
 
   renderQuestion();
+  saveActiveDraft();
   clearInterval(mainTimerId);
   clearInterval(qClockId);
 
@@ -395,6 +611,7 @@ function startTestWithPool(customPool, customLabel) {
       document.getElementById("mainTimer").textContent = "Time Left: " + fmtClock(rem);
       if (rem === 0) submitTest(true);
     }
+    if (mainSec % 5 === 0) saveActiveDraft();
   }, 1000);
 
   blitzLeft = 20;
@@ -407,7 +624,7 @@ function startTestWithPool(customPool, customLabel) {
       clk.textContent = "⚡ " + blitzLeft + "s";
       if (blitzLeft <= 0) {
         blitzLeft = 20;
-        if (idx < pool.length - 1) { idx++; renderQuestion(); }
+        if (idx < pool.length - 1) { idx++; renderQuestion(); saveActiveDraft(); }
       }
     } else {
       clk.textContent = "⏱ " + fmtClock(t);
@@ -418,10 +635,13 @@ function startTestWithPool(customPool, customLabel) {
   }, 1000);
 }
 
-function fmtClock(s) {
-  const m = String(Math.floor(s / 60)).padStart(2, "0");
-  const sec = String(s % 60).padStart(2, "0");
-  return m + ":" + sec;
+function resumeSavedDraft(dKey) {
+  const dr = getDrafts()[dKey];
+  if (!dr || !dr.pool) { alert("Draft not found."); return; }
+  const rebuilt = dr.pool.map(ref => resolveQuestionByRef(ref.secId, ref.qid)).filter(Boolean);
+  if (!rebuilt.length) { alert("Could not rebuild draft questions."); return; }
+  selectedSec = dr.secKey || "0";
+  launchExamRuntime(rebuilt, dr.label || "Resumed Section", dKey, dr);
 }
 
 document.getElementById("startTestBtn").addEventListener("click", () => {
@@ -449,7 +669,8 @@ document.getElementById("startTestBtn").addEventListener("click", () => {
     });
   }
   const secLabel = selectedSec === "ALL" ? "All Sections" : bookData.sections[Number(selectedSec)].title;
-  startTestWithPool(base, secLabel);
+  const dKey = dataFile + "::sec_" + selectedSec + (selectedScope === "all" ? "" : "_" + selectedScope);
+  launchExamRuntime(base, secLabel, dKey, null);
 });
 
 function isAnswered(i) {
@@ -487,7 +708,7 @@ function renderPalette() {
   document.getElementById("cntMark").textContent = cMark;
 
   grid.querySelectorAll(".pal-btn").forEach(b => {
-    b.addEventListener("click", () => { idx = Number(b.dataset.i); blitzLeft = 20; renderQuestion(); });
+    b.addEventListener("click", () => { idx = Number(b.dataset.i); blitzLeft = 20; renderQuestion(); saveActiveDraft(); });
   });
 }
 
@@ -548,6 +769,7 @@ function renderQuestion() {
           answers[idx] = val;
         }
         renderQuestion();
+        saveActiveDraft();
       });
     });
   }
@@ -567,14 +789,14 @@ document.querySelectorAll("[data-tag]").forEach(btn => {
       label: `SKC Ch${bookData.chapterNo} • ${q._secId.toUpperCase()} Q${q.id}`,
       preview: (q.text || "").replace(/<[^>]+>/g, "").slice(0, 140),
       solution: q.solution || "",
-      url: location.pathname.split("/").pop() + location.search
+      url: "skc_player.html?data=" + encodeURIComponent(dataFile)
     });
     renderQuestion();
   });
 });
 
-document.getElementById("confSure").addEventListener("click", () => { conf[idx] = conf[idx] === "sure" ? null : "sure"; renderQuestion(); });
-document.getElementById("confGuess").addEventListener("click", () => { conf[idx] = conf[idx] === "guess" ? null : "guess"; renderQuestion(); });
+document.getElementById("confSure").addEventListener("click", () => { conf[idx] = conf[idx] === "sure" ? null : "sure"; renderQuestion(); saveActiveDraft(); });
+document.getElementById("confGuess").addEventListener("click", () => { conf[idx] = conf[idx] === "guess" ? null : "guess"; renderQuestion(); saveActiveDraft(); });
 document.getElementById("marginNoteInput").addEventListener("input", e => {
   const q = pool[idx];
   upsertVault(vKey(q), {
@@ -582,23 +804,26 @@ document.getElementById("marginNoteInput").addEventListener("input", e => {
     label: `SKC Ch${bookData.chapterNo} • ${q._secId.toUpperCase()} Q${q.id}`,
     preview: (q.text || "").replace(/<[^>]+>/g, "").slice(0, 140),
     solution: q.solution || "",
-    url: location.pathname.split("/").pop() + location.search
+    url: "skc_player.html?data=" + encodeURIComponent(dataFile)
   });
 });
-document.getElementById("numInput").addEventListener("input", e => { answers[idx] = e.target.value.trim(); renderPalette(); });
+document.getElementById("numInput").addEventListener("input", e => { answers[idx] = e.target.value.trim(); renderPalette(); saveActiveDraft(); });
 
-document.getElementById("prevBtn").addEventListener("click", () => { if (idx > 0) { idx--; blitzLeft = 20; renderQuestion(); } });
-document.getElementById("clearBtn").addEventListener("click", () => { delete answers[idx]; delete marked[idx]; renderQuestion(); });
-document.getElementById("saveNextBtn").addEventListener("click", () => { if (idx < pool.length - 1) { idx++; blitzLeft = 20; renderQuestion(); } });
-document.getElementById("markNextBtn").addEventListener("click", () => { marked[idx] = true; if (idx < pool.length - 1) { idx++; blitzLeft = 20; } renderQuestion(); });
-document.getElementById("saveMarkBtn").addEventListener("click", () => { marked[idx] = true; renderQuestion(); });
+document.getElementById("pauseExitBtn").addEventListener("click", () => {
+  pauseAndReturnToSetup();
+});
+document.getElementById("prevBtn").addEventListener("click", () => { if (idx > 0) { idx--; blitzLeft = 20; renderQuestion(); saveActiveDraft(); } });
+document.getElementById("clearBtn").addEventListener("click", () => { delete answers[idx]; delete marked[idx]; renderQuestion(); saveActiveDraft(); });
+document.getElementById("saveNextBtn").addEventListener("click", () => { if (idx < pool.length - 1) { idx++; blitzLeft = 20; renderQuestion(); saveActiveDraft(); } });
+document.getElementById("markNextBtn").addEventListener("click", () => { marked[idx] = true; if (idx < pool.length - 1) { idx++; blitzLeft = 20; } renderQuestion(); saveActiveDraft(); });
+document.getElementById("saveMarkBtn").addEventListener("click", () => { marked[idx] = true; renderQuestion(); saveActiveDraft(); });
 document.getElementById("egoSkipBtn").addEventListener("click", () => {
   const q = pool[idx];
   const cur = getVaultObj()[vKey(q)] || { tags: [] };
   const tg = new Set(cur.tags || []); tg.add("r1skip");
   upsertVault(vKey(q), { tags: Array.from(tg), label: `SKC Ch${bookData.chapterNo} • ${q._secId.toUpperCase()} Q${q.id}`, preview: (q.text || "").replace(/<[^>]+>/g, "").slice(0, 140), solution: q.solution || "" });
   if (idx < pool.length - 1) { idx++; blitzLeft = 20; }
-  renderQuestion();
+  renderQuestion(); saveActiveDraft();
 });
 document.getElementById("roundBtn").addEventListener("click", () => {
   roundNum = roundNum === 1 ? 2 : 1;
@@ -608,6 +833,7 @@ document.getElementById("roundBtn").addEventListener("click", () => {
     const nextR2 = pool.findIndex((q, i) => marked[i] || ((v[vKey(q)] && v[vKey(q)].tags || []).indexOf("r1skip") > -1));
     if (nextR2 > -1) { idx = nextR2; renderQuestion(); }
   }
+  saveActiveDraft();
 });
 document.getElementById("padBtn").addEventListener("click", () => { if (window.toggleRoughPad) window.toggleRoughPad(); });
 document.getElementById("fsUp").addEventListener("click", () => { fontSize = Math.min(22, fontSize + 1); document.documentElement.style.setProperty("--qfs", fontSize + "px"); });
@@ -626,7 +852,7 @@ document.getElementById("reportBtn").addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", e => {
-  if (document.getElementById("examScreen").classList.contains("hidden")) return;
+  if (!examActive) return;
   if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
   const q = pool[idx];
   if (["1", "2", "3", "4"].includes(e.key) && q.type !== "num") {
@@ -635,11 +861,11 @@ document.addEventListener("keydown", e => {
       const prev = Array.isArray(answers[idx]) ? [...answers[idx]] : [];
       answers[idx] = prev.includes(val) ? prev.filter(x => x !== val) : [...prev, val].sort();
     } else answers[idx] = val;
-    renderQuestion();
+    renderQuestion(); saveActiveDraft();
   } else if (e.key === "Enter") {
-    if (idx < pool.length - 1) { idx++; blitzLeft = 20; renderQuestion(); }
+    if (idx < pool.length - 1) { idx++; blitzLeft = 20; renderQuestion(); saveActiveDraft(); }
   } else if (e.key.toLowerCase() === "m") {
-    marked[idx] = !marked[idx]; renderPalette();
+    marked[idx] = !marked[idx]; renderPalette(); saveActiveDraft();
   }
 });
 
@@ -653,9 +879,7 @@ function evalQuestion(q, u) {
     }
   } else if (q.type === "mmcq") {
     attempted = Array.isArray(u) && u.length > 0;
-    if (attempted) {
-      correct = [...q.answer].sort().join(",") === [...u].sort().join(",");
-    }
+    if (attempted) correct = [...q.answer].sort().join(",") === [...u].sort().join(",");
   } else {
     attempted = u !== undefined && u !== null;
     if (attempted) correct = Number(u) === Number(q.answer);
@@ -733,7 +957,7 @@ function printSkcReportPdf(mode, evaluated, summary) {
   </style></head><body>
     <div class="hdr">
       <h1>${reportTitle}</h1>
-      <div class="meta">Student: <b>${student}</b> &bull; Section: <b>${summary.section}</b> &bull; Date: ${new Date().toLocaleDateString()} &bull; by likhith</div>
+      <div class="meta">Student: <b>${student}</b> &bull; Section: <b>${summary.section}</b> &bull; Date: ${summary.dateStr} &bull; by likhith</div>
     </div>
     <div class="stats">
       <span><b>Score:</b> ${summary.score} / ${summary.maxMarks}</span>
@@ -757,45 +981,14 @@ function printSkcReportPdf(mode, evaluated, summary) {
   doc.open();
   doc.write(pdfHtml);
   doc.close();
-  setTimeout(() => {
-    frame.contentWindow.focus();
-    frame.contentWindow.print();
-  }, 260);
+  setTimeout(() => { frame.contentWindow.focus(); frame.contentWindow.print(); }, 260);
 }
 
-function submitTest(auto) {
-  if (!auto && !confirm("Submit this SKC practice test and view your score & solutions?")) return;
+function renderAnalysisView(evaluated, summary, originPool) {
+  examActive = false;
   clearInterval(mainTimerId);
   clearInterval(qClockId);
 
-  let score = 0, maxMarks = 0, cCount = 0, wCount = 0, sCount = 0;
-  let luckyGuesses = 0, overConfTraps = 0;
-  const evaluated = pool.map((q, i) => {
-    const pos = q.type === "num" ? numPos : mcqPos;
-    const neg = q.type === "num" ? numNeg : mcqNeg;
-    maxMarks += pos;
-    const ev = evalQuestion(q, answers[i]);
-    if (!ev.attempted) {
-      sCount++;
-    } else if (ev.correct) {
-      cCount++; score += pos;
-      if (conf[i] === "guess") luckyGuesses++;
-      upsertVault(vKey(q), { wrong: false });
-    } else {
-      wCount++; score += neg;
-      if (conf[i] === "sure") overConfTraps++;
-      upsertVault(vKey(q), {
-        wrong: true,
-        label: `SKC Ch${bookData.chapterNo} • ${q._secId.toUpperCase()} Q${q.id}`,
-        preview: (q.text || "").replace(/<[^>]+>/g, "").slice(0, 140),
-        solution: q.solution || "",
-        url: location.pathname.split("/").pop() + location.search
-      });
-    }
-    return Object.assign({ q, i, user: answers[i], t: qTime[i] || 0 }, ev);
-  });
-
-  const acc = (cCount + wCount) ? Math.round((cCount / (cCount + wCount)) * 100) : 0;
   const mistakeQs = evaluated.filter(it => !it.correct).map(it => it.q);
   const vNow = getVaultObj();
   const starredQs = evaluated.filter(it => {
@@ -803,18 +996,7 @@ function submitTest(auto) {
     return tg.indexOf("imp") > -1 || tg.indexOf("master") > -1;
   }).map(it => it.q);
 
-  const summary = {
-    section: currentRunLabel || "Section",
-    score, maxMarks, correct: cCount, wrong: wCount, skipped: sCount, acc, timeStr: fmtClock(mainSec)
-  };
-
-  if (window.KPPTracker) {
-    window.KPPTracker.logResult({
-      test: `SKC Ch${bookData.chapterNo} (${selectedSec === 'ALL' ? 'Full' : 'Sec ' + (Number(selectedSec) + 1)})`,
-      score, maxMarks, correct: cCount, wrong: wCount, skipped: sCount, accuracy: acc, timeSec: mainSec
-    });
-  }
-
+  document.getElementById("setupScreen").classList.add("hidden");
   document.getElementById("examScreen").classList.add("hidden");
   const res = document.getElementById("resultScreen");
   res.classList.remove("hidden");
@@ -871,33 +1053,36 @@ function submitTest(auto) {
     <button class="hbtn pdf js-pdf-all">🖨️ Get Full Solutions PDF</button>
     <button class="hbtn pdf js-pdf-mistakes" style="background:linear-gradient(135deg,#9333ea,#db2777);border-color:#c084fc;">📄 Get Mistakes PDF</button>
     <button class="hbtn js-retry-same">🔄 Re-Attempt Section</button>
-    <button class="hbtn" onclick="location.reload()">← Choose Another Section</button>
+    <button class="hbtn js-back-setup">← Back to Sections (Analysis Saved ✓)</button>
     <a class="hbtn" href="skc.html">📚 SKC Chapters</a>`;
 
   res.innerHTML = `
     <div class="card">
-      <div>
-        <h2 style="color:#fff;">Ch ${bookData.chapterNo}: ${bookData.chapterTitle} — Result &amp; Analysis</h2>
-        <div style="font-size:0.82rem;color:#94a3b8;margin-top:2px;">${document.getElementById("examSub").textContent}</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+        <div>
+          <h2 style="color:#fff;">Ch ${bookData.chapterNo}: ${bookData.chapterTitle} — Score &amp; Analysis</h2>
+          <div style="font-size:0.82rem;color:#94a3b8;margin-top:2px;">${summary.section} &bull; ${evaluated.length} Questions &bull; ${summary.dateStr}</div>
+        </div>
+        <span class="autosave-pill">✓ Permanently Saved on Device</span>
       </div>
       <div class="res-stats">
-        <div class="r-box"><div class="v" style="color:#38bdf8;">${score} / ${maxMarks}</div><div class="l">Score</div></div>
-        <div class="r-box"><div class="v" style="color:#4ade80;">${cCount}</div><div class="l">Correct</div></div>
-        <div class="r-box"><div class="v" style="color:#f87171;">${wCount}</div><div class="l">Wrong</div></div>
-        <div class="r-box"><div class="v" style="color:#fbbf24;">${sCount}</div><div class="l">Skipped</div></div>
-        <div class="r-box"><div class="v">${acc}%</div><div class="l">Accuracy</div></div>
-        <div class="r-box"><div class="v">${fmtClock(mainSec)}</div><div class="l">Time Taken</div></div>
+        <div class="r-box"><div class="v" style="color:#38bdf8;">${summary.score} / ${summary.maxMarks}</div><div class="l">Score</div></div>
+        <div class="r-box"><div class="v" style="color:#4ade80;">${summary.correct}</div><div class="l">Correct</div></div>
+        <div class="r-box"><div class="v" style="color:#f87171;">${summary.wrong}</div><div class="l">Wrong</div></div>
+        <div class="r-box"><div class="v" style="color:#fbbf24;">${summary.skipped}</div><div class="l">Skipped</div></div>
+        <div class="r-box"><div class="v">${summary.acc}%</div><div class="l">Accuracy</div></div>
+        <div class="r-box"><div class="v">${summary.timeStr}</div><div class="l">Time Taken</div></div>
       </div>
       <div style="font-size:0.82rem;color:#cbd5e1;background:#0b1224;border:1px solid #1e293b;border-radius:9px;padding:9px 12px;">
-        🎯 <b>Confidence Reality Check:</b> Overconfident Traps (Marked Sure, Got Wrong): <b style="color:#f87171;">${overConfTraps}</b> &nbsp;|&nbsp;
-        Lucky Guesses (Marked Guess, Got Right): <b style="color:#fbbf24;">${luckyGuesses}</b>
+        🎯 <b>Confidence Reality Check:</b> Overconfident Traps (Marked Sure, Got Wrong): <b style="color:#f87171;">${summary.overConfTraps}</b> &nbsp;|&nbsp;
+        Lucky Guesses (Marked Guess, Got Right): <b style="color:#fbbf24;">${summary.luckyGuesses}</b>
       </div>
       <div class="res-actions">${actionButtonsHtml}</div>
       <div class="scope-row" id="revFilters" style="margin-top:14px;">
-        <button class="scope-pill active" data-rf="all">All (${pool.length})</button>
-        <button class="scope-pill" data-rf="wrong">❌ Wrong (${wCount})</button>
-        <button class="scope-pill" data-rf="skip">⏭ Skipped (${sCount})</button>
-        <button class="scope-pill" data-rf="correct">✅ Correct (${cCount})</button>
+        <button class="scope-pill active" data-rf="all">All (${evaluated.length})</button>
+        <button class="scope-pill" data-rf="wrong">❌ Wrong (${summary.wrong})</button>
+        <button class="scope-pill" data-rf="skip">⏭ Skipped (${summary.skipped})</button>
+        <button class="scope-pill" data-rf="correct">✅ Correct (${summary.correct})</button>
         <button class="scope-pill" data-rf="star">★ Starred (${starredQs.length})</button>
         <button class="scope-pill" data-rf="tough">🔥 Tough</button>
       </div>
@@ -906,40 +1091,156 @@ function submitTest(auto) {
     <div id="revCards"></div>
 
     <div class="bottom-action-card">
-      <div style="font-weight:800;font-size:1rem;color:#fff;margin-bottom:4px;">🚀 Finished Reviewing? Lock In Your Weak Spots!</div>
-      <div style="font-size:0.84rem;color:#94a3b8;margin-bottom:10px;">Retry only your wrong &amp; skipped questions immediately, or save a clean A4 PDF report for offline revision.</div>
+      <div style="font-weight:800;font-size:1rem;color:#fff;margin-bottom:4px;">🚀 Finished Reviewing? Your Analysis Is Safely Saved!</div>
+      <div style="font-size:0.84rem;color:#94a3b8;margin-bottom:10px;">Come back to this report anytime from the Chapter Page or the top <b>📊 Analysis</b> button — or retry your mistakes right now!</div>
       <div class="res-actions">${actionButtonsHtml}</div>
     </div>`;
 
-  res.querySelectorAll("[data-rf]").forEach(b => {
-    b.addEventListener("click", () => {
-      res.querySelectorAll("[data-rf]").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      revFilter = b.dataset.rf;
-      renderReview();
-    });
-  });
-
+  res.querySelectorAll("[data-rf]").forEach(b => b.addEventListener("click", () => {
+    res.querySelectorAll("[data-rf]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    revFilter = b.dataset.rf;
+    renderReview();
+  }));
   res.querySelectorAll(".js-retry-mistakes").forEach(b => b.addEventListener("click", () => {
-    if (mistakeQs.length) startTestWithPool(mistakeQs, "Retry Mistakes (Wrong & Skipped)");
+    if (mistakeQs.length) launchExamRuntime(mistakeQs, "Retry Mistakes (Wrong & Skipped)", dataFile + "::retry_mistakes", null);
   }));
   res.querySelectorAll(".js-retry-starred").forEach(b => b.addEventListener("click", () => {
-    if (starredQs.length) startTestWithPool(starredQs, "Retry Starred (★ & ★★)");
+    if (starredQs.length) launchExamRuntime(starredQs, "Retry Starred (★ & ★★)", dataFile + "::retry_starred", null);
   }));
   res.querySelectorAll(".js-retry-same").forEach(b => b.addEventListener("click", () => {
-    startTestWithPool(pool.slice(), currentRunLabel);
+    launchExamRuntime(originPool.slice(), summary.section, dataFile + "::sec_" + selectedSec, null);
   }));
-  res.querySelectorAll(".js-pdf-all").forEach(b => b.addEventListener("click", () => {
-    printSkcReportPdf("all", evaluated, summary);
-  }));
-  res.querySelectorAll(".js-pdf-mistakes").forEach(b => b.addEventListener("click", () => {
-    printSkcReportPdf("mistakes", evaluated, summary);
-  }));
+  res.querySelectorAll(".js-back-setup").forEach(b => b.addEventListener("click", () => showSetupScreen()));
+  res.querySelectorAll(".js-pdf-all").forEach(b => b.addEventListener("click", () => printSkcReportPdf("all", evaluated, summary)));
+  res.querySelectorAll(".js-pdf-mistakes").forEach(b => b.addEventListener("click", () => printSkcReportPdf("mistakes", evaluated, summary)));
 
   renderReview();
 }
 
+function openSavedResultById(resId) {
+  const rec = getSavedResults().find(r => r.id === resId);
+  if (!rec || !bookData) { alert("Saved analysis not found."); return; }
+  const rebuiltPool = [];
+  const evaluated = [];
+  (rec.items || []).forEach((it, i) => {
+    const q = resolveQuestionByRef(it.secId, it.qid);
+    if (!q) return;
+    rebuiltPool.push(q);
+    const ev = evalQuestion(q, it.u);
+    evaluated.push(Object.assign({ q, i, user: it.u, t: it.t || 0 }, ev));
+  });
+  const summary = {
+    section: rec.label || "Saved Section",
+    score: rec.score, maxMarks: rec.maxMarks, correct: rec.correct, wrong: rec.wrong, skipped: rec.skipped,
+    acc: rec.acc, timeStr: fmtClock(rec.mainSec || 0),
+    overConfTraps: rec.overConfTraps || 0, luckyGuesses: rec.luckyGuesses || 0,
+    dateStr: rec.ts ? new Date(rec.ts).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : ""
+  };
+  try { history.replaceState({ viewResult: rec.id }, "", "skc_player.html?data=" + encodeURIComponent(dataFile) + "&viewResult=" + encodeURIComponent(rec.id)); } catch (e) {}
+  renderAnalysisView(evaluated, summary, rebuiltPool);
+}
+
+function submitTest(auto) {
+  if (!auto && !confirm("Submit this SKC practice test and save your Score & Analysis?")) return;
+  examActive = false;
+  clearInterval(mainTimerId);
+  clearInterval(qClockId);
+  clearDraft(currentDraftKey);
+
+  let score = 0, maxMarks = 0, cCount = 0, wCount = 0, sCount = 0;
+  let luckyGuesses = 0, overConfTraps = 0;
+  const evaluated = pool.map((q, i) => {
+    const pos = q.type === "num" ? numPos : mcqPos;
+    const neg = q.type === "num" ? numNeg : mcqNeg;
+    maxMarks += pos;
+    const ev = evalQuestion(q, answers[i]);
+    if (!ev.attempted) {
+      sCount++;
+    } else if (ev.correct) {
+      cCount++; score += pos;
+      if (conf[i] === "guess") luckyGuesses++;
+      upsertVault(vKey(q), { wrong: false });
+    } else {
+      wCount++; score += neg;
+      if (conf[i] === "sure") overConfTraps++;
+      upsertVault(vKey(q), {
+        wrong: true,
+        label: `SKC Ch${bookData.chapterNo} • ${q._secId.toUpperCase()} Q${q.id}`,
+        preview: (q.text || "").replace(/<[^>]+>/g, "").slice(0, 140),
+        solution: q.solution || "",
+        url: "skc_player.html?data=" + encodeURIComponent(dataFile)
+      });
+    }
+    return Object.assign({ q, i, user: answers[i], t: qTime[i] || 0 }, ev);
+  });
+
+  const acc = (cCount + wCount) ? Math.round((cCount / (cCount + wCount)) * 100) : 0;
+  const resId = "r_" + Date.now();
+  const savedRecord = {
+    id: resId,
+    ts: Date.now(),
+    file: dataFile,
+    chapterNo: bookData.chapterNo,
+    chapterTitle: bookData.chapterTitle,
+    secKey: selectedSec,
+    label: currentRunLabel || "Section",
+    score, maxMarks, correct: cCount, wrong: wCount, skipped: sCount, acc, mainSec,
+    overConfTraps, luckyGuesses,
+    items: pool.map((q, i) => ({ secId: q._secId, qid: q.id, u: answers[i], t: qTime[i] || 0, c: conf[i] || null }))
+  };
+  const allRes = getSavedResults();
+  allRes.unshift(savedRecord);
+  saveResultsList(allRes);
+
+  const analysisUrl = "skc_player.html?data=" + encodeURIComponent(dataFile) + "&viewResult=" + encodeURIComponent(resId);
+  try { history.replaceState({ viewResult: resId }, "", analysisUrl); } catch (e) {}
+
+  if (window.KPPTracker) {
+    window.KPPTracker.logResult({
+      test: `SKC Ch${bookData.chapterNo} (${selectedSec === 'ALL' ? 'Full' : 'Sec ' + (Number(selectedSec) + 1)})`,
+      score, maxMarks, correct: cCount, wrong: wCount, skipped: sCount, accuracy: acc, timeSec: mainSec,
+      analysisUrl: analysisUrl
+    });
+  }
+
+  const summary = {
+    section: currentRunLabel || "Section",
+    score, maxMarks, correct: cCount, wrong: wCount, skipped: sCount, acc,
+    timeStr: fmtClock(mainSec), overConfTraps, luckyGuesses,
+    dateStr: new Date().toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+  };
+  renderAnalysisView(evaluated, summary, pool.slice());
+}
+
 document.getElementById("submitTopBtn").addEventListener("click", () => submitTest(false));
+
+// === LOAD CHAPTER DATA & CHECK DEEP LINKS (?viewResult= or ?resumeDraft=) ===
+fetch(dataFile + "?v=" + Date.now()).then(r => {
+  if (!r.ok) throw new Error("Failed to load " + dataFile);
+  return r.json();
+}).then(d => {
+  bookData = d;
+  const totalQ = d.sections.reduce((a, s) => a + s.questions.length, 0);
+  document.getElementById("chHeading").textContent = `Chapter ${d.chapterNo}: ${d.chapterTitle}`;
+  document.getElementById("chMeta").textContent = `SKC Question Bank • ${d.sections.length} Exact Book Sections • ${totalQ} Verified Questions`;
+  document.getElementById("durInput").value = Math.max(15, d.sections[0].questions.length);
+
+  const viewId = params.get("viewResult");
+  const resumeKey = params.get("resumeDraft");
+  if (viewId && getSavedResults().some(r => r.id === viewId)) {
+    openSavedResultById(viewId);
+  } else if (resumeKey && getDrafts()[resumeKey]) {
+    resumeSavedDraft(resumeKey);
+  } else {
+    renderResumeBanner();
+    renderSavedHistoryPanel();
+    renderSectionPicker();
+  }
+}).catch(err => {
+  document.getElementById("chHeading").textContent = "Chapter Data Not Found";
+  document.getElementById("chMeta").textContent = err.message + " — Publish this chapter from KPP Publisher Tab 6 first.";
+});
 </script>
 <script src="tracker.js"></script>
 </body>
